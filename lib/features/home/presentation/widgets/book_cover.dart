@@ -7,13 +7,13 @@ class BookCover extends StatelessWidget {
   const BookCover({
     super.key,
     required this.book,
-    required this.isFavorite,
-    required this.onFavoriteTap,
+    this.isFavorite = false,
+    this.onFavoriteTap,
   });
 
   final Book book;
   final bool isFavorite;
-  final VoidCallback onFavoriteTap;
+  final VoidCallback? onFavoriteTap;
 
   @override
   Widget build(BuildContext context) {
@@ -23,20 +23,15 @@ class BookCover extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           _CoverBackground(book: book),
-          const PositionedDirectional(top: 8, start: 8, child: _LogoBadge()),
-          PositionedDirectional(
-            top: 8,
-            end: 8,
-            child: _FavoriteButton(
-              isFavorite: isFavorite,
-              onTap: onFavoriteTap,
+          if (onFavoriteTap != null)
+            PositionedDirectional(
+              top: 8,
+              end: 8,
+              child: _FavoriteButton(
+                isFavorite: isFavorite,
+                onTap: onFavoriteTap!,
+              ),
             ),
-          ),
-          PositionedDirectional(
-            bottom: 8,
-            end: 8,
-            child: _RatingBadge(rating: book.rating),
-          ),
         ],
       ),
     );
@@ -62,7 +57,6 @@ class _CoverBackground extends StatelessWidget {
   }
 }
 
-/// غلاف بتدرج لوني لما ما يكون في صورة من الباك اند.
 class _GeneratedCover extends StatelessWidget {
   const _GeneratedCover({required this.book});
 
@@ -113,16 +107,13 @@ class _GeneratedCover extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 52),
-                  child: Text(
-                    book.author,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: smallTextStyle.copyWith(
-                      fontSize: 11,
-                      color: Colors.white70,
-                    ),
+                Text(
+                  book.author,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: smallTextStyle.copyWith(
+                    fontSize: 11,
+                    color: Colors.white70,
                   ),
                 ),
               ],
@@ -152,32 +143,6 @@ class _Ring extends StatelessWidget {
   }
 }
 
-class _LogoBadge extends StatelessWidget {
-  const _LogoBadge();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 30,
-      height: 30,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: Colors.white24,
-        shape: BoxShape.circle,
-        border: Border.all(color: Colors.white54),
-      ),
-      child: Text(
-        'ص',
-        style: smallTextStyle.copyWith(
-          fontSize: 14,
-          fontWeight: FontWeight.w800,
-          color: Colors.white,
-          height: 1.1,
-        ),
-      ),
-    );
-  }
-}
 
 class _FavoriteButton extends StatelessWidget {
   const _FavoriteButton({required this.isFavorite, required this.onTap});
@@ -206,39 +171,6 @@ class _FavoriteButton extends StatelessWidget {
             color: isFavorite ? appErrorColor : appSecondaryColor500,
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _RatingBadge extends StatelessWidget {
-  const _RatingBadge({required this.rating});
-
-  final double rating;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-      decoration: BoxDecoration(
-        color: appAccentColor,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.star_rounded, size: 12, color: appNavyColor),
-          const SizedBox(width: 2),
-          Text(
-            rating.toStringAsFixed(1),
-            style: smallTextStyle.copyWith(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: appNavyColor,
-              height: 1.2,
-            ),
-          ),
-        ],
       ),
     );
   }

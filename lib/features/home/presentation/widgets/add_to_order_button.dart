@@ -1,0 +1,65 @@
+import 'package:flutter/material.dart';
+import 'package:safahat/core/resources/colors_and_styles.dart';
+
+class AddToOrderButton extends StatelessWidget {
+  const AddToOrderButton({
+    super.key,
+    required this.isAvailable,
+    this.onTap,
+  });
+
+  final bool isAvailable;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+      decoration: const BoxDecoration(
+        color: appWhiteColor,
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x14000000),
+            blurRadius: 12,
+            offset: Offset(0, -4),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: GestureDetector(
+          onTap: isAvailable ? onTap : null,
+          child: Container(
+            height: 56,
+            decoration: BoxDecoration(
+              gradient: isAvailable
+                  ? LinearGradient(
+                colors: [const Color(0xFFFF9E5C), appSecondaryColor500],
+              )
+                  : null,
+              color: isAvailable ? null : const Color(0xFFD9DBE3),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  isAvailable ? 'إضافة إلى الطلبية' : 'غير متوفر حالياً',
+                  style: smallTextStyle.copyWith(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
+                  ),
+                ),
+                if (isAvailable) ...[
+                  const SizedBox(width: 8),
+                  const Icon(Icons.add, color: Colors.white, size: 22),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

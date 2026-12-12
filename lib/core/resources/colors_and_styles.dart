@@ -9,6 +9,10 @@ const Color appPrimaryColor500 = Color(0xFF5A52D5);
 const Color appPrimaryColorShadow = Color(0xFF242A6B);
 const Color appPrimaryBorderColor = Color.fromRGBO(219, 219, 219, 1);
 
+ const Color top = Color(0xFFEFEDFB);
+ const Color bottom = Color(0xFFE4F5F1);
+ const Color green = Color(0xFF1E9E6A);
+
 // Secondary:
 const Color appSecondaryColor600 = Color(0xFFE8603C);
 const Color appSecondaryColor500 = Color(0xFFFF7F5C);

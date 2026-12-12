@@ -1,25 +1,27 @@
 class Book {
   final int id;
   final int categoryId;
+  final String? categoryName;
   final String title;
   final String author;
+  final String description;
 
-  /// السعر كما يرجع من الباك اند (التنسيق والعملة بطبقة العرض).
   final num price;
-  final double rating;
-  final bool isAvailable;
+  final int quantity;
 
-  /// رابط صورة الغلاف من الباك اند. إذا null بيتولد غلاف بتدرج لوني.
   final String? coverUrl;
 
   const Book({
     required this.id,
     required this.categoryId,
+    this.categoryName,
     required this.title,
     required this.author,
+    required this.description,
     required this.price,
-    required this.rating,
-    required this.isAvailable,
+    required this.quantity,
     this.coverUrl,
   });
+
+  bool get isAvailable => quantity > 0;
 }

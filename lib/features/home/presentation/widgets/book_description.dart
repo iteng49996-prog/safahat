@@ -1,0 +1,52 @@
+import 'package:flutter/material.dart';
+import 'package:safahat/core/resources/colors_and_styles.dart';
+
+class BookDescription extends StatefulWidget {
+  const BookDescription({super.key, required this.description});
+
+  final String description;
+
+  @override
+  State<BookDescription> createState() => _BookDescriptionState();
+}
+
+class _BookDescriptionState extends State<BookDescription> {
+  bool _showFull = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = widget.description.trim();
+    final isLong = text.length > 110;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          text.isEmpty ? 'لا يوجد وصف لهذا الكتاب' : text,
+          maxLines: _showFull ? null : 3,
+          overflow: _showFull ? TextOverflow.visible : TextOverflow.ellipsis,
+          style: smallTextStyle.copyWith(
+            fontSize: 13,
+            height: 1.8,
+            color: appTextGreyColor,
+          ),
+        ),
+        if (isLong)
+          GestureDetector(
+            onTap: () => setState(() => _showFull = !_showFull),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                _showFull ? 'عرض أقل' : 'قراءة المزيد',
+                style: smallTextStyle.copyWith(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: appPrimaryColor600,
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
