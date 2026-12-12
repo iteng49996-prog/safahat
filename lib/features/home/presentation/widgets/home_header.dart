@@ -1,0 +1,181 @@
+import 'package:flutter/material.dart';
+import 'package:safahat/core/resources/colors_and_styles.dart';
+
+class HomeHeader extends StatelessWidget {
+  const HomeHeader({
+    super.key,
+    required this.userName,
+    this.cartCount = 0,
+    this.hasUnreadNotifications = false,
+    this.onCartTap,
+    this.onNotificationsTap,
+  });
+
+  final String userName;
+  final int cartCount;
+  final bool hasUnreadNotifications;
+  final VoidCallback? onCartTap;
+  final VoidCallback? onNotificationsTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final initial = userName.trim().isEmpty ? '؟' : userName.trim()[0];
+
+    return Container(
+      decoration: BoxDecoration(
+        gradient: buildGradient(
+          const [appNavyColor, appPrimaryColor600],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
+          child: Row(
+            children: [
+              _Avatar(initial: initial),
+              const SizedBox(width: 12),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'أهلاً،',
+                    style: smallTextStyle.copyWith(
+                      fontSize: 13,
+                      color: Colors.white70,
+                    ),
+                  ),
+                  Text(
+                    userName,
+                    style: mainTextStyle.copyWith(
+                      fontSize: 19,
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
+              ),
+              const Spacer(),
+              _HeaderIconButton(
+                icon: Icons.notifications_none_rounded,
+                onTap: onNotificationsTap,
+                badge: hasUnreadNotifications
+                    ? PositionedDirectional(
+                        top: 11,
+                        start: 12,
+                        child: Container(
+                          width: 9,
+                          height: 9,
+                          decoration: const BoxDecoration(
+                            color: appErrorColor,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      )
+                    : null,
+              ),
+              const SizedBox(width: 10),
+              _HeaderIconButton(
+                icon: Icons.shopping_basket_outlined,
+                onTap: onCartTap,
+                badge: cartCount > 0
+                    ? PositionedDirectional(
+                        top: -2,
+                        end: -2,
+                        child: Container(
+                          constraints: const BoxConstraints(
+                            minWidth: 18,
+                            minHeight: 18,
+                          ),
+                          alignment: Alignment.center,
+                          decoration: const BoxDecoration(
+                            color: appAccentColor,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Text(
+                            cartCount > 9 ? '9+' : '$cartCount',
+                            style: smallTextStyle.copyWith(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              color: appNavyColor,
+                              height: 1.2,
+                            ),
+                          ),
+                        ),
+                      )
+                    : null,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Avatar extends StatelessWidget {
+  const _Avatar({required this.initial});
+
+  final String initial;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 50,
+      height: 50,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: buildGradient(const [appAccentColor, Color(0xFFFFE9A8)]),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x33000000),
+            blurRadius: 8,
+            offset: Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Text(
+        initial,
+        style: mainTextStyle.copyWith(fontSize: 22, color: appNavyColor),
+      ),
+    );
+  }
+}
+
+class _HeaderIconButton extends StatelessWidget {
+  const _HeaderIconButton({required this.icon, this.onTap, this.badge});
+
+  final IconData icon;
+  final VoidCallback? onTap;
+
+  final Widget? badge;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 48,
+      height: 48,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(
+            child: Material(
+              color: Colors.white12,
+              shape: const CircleBorder(
+                side: BorderSide(color: Colors.white24),
+              ),
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: onTap,
+                child: Icon(icon, color: Colors.white, size: 24),
+              ),
+            ),
+          ),
+          if (badge != null) badge!,
+        ],
+      ),
+    );
+  }
+}

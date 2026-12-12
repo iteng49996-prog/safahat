@@ -1,0 +1,64 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:safahat/core/resources/colors_and_styles.dart';
+import '../../../../../core/validatiors/password_validator.dart';
+import '../../../../../core/validatiors/phone_input_helper.dart';
+import '../../../../../core/widget/app_text_field.dart';
+import '../../register/widgets/phone_code_suffix.dart';
+
+class LoginFormFields extends StatelessWidget {
+  final TextEditingController phoneController;
+  final TextEditingController passwordController;
+  final VoidCallback onForgotPassword;
+
+  const LoginFormFields({
+    super.key,
+    required this.phoneController,
+    required this.passwordController,
+    required this.onForgotPassword,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        AppTextField(
+          label: 'رقم الموبايل',
+          hint: '9XX XXX XXX',
+          controller: phoneController,
+          keyboardType: TextInputType.phone,
+          inputFormatters: [
+            FilteringTextInputFormatter.digitsOnly,
+            LengthLimitingTextInputFormatter(10),
+          ],
+          validator: validatePhoneInput,
+          suffix: const PhoneCodeSuffix(),
+        ),
+        const SizedBox(height: 16),
+        AppTextField(
+          label: 'كلمة المرور',
+          hint: '••••••••',
+          controller: passwordController,
+          isPassword: true,
+          textInputAction: TextInputAction.done,
+          validator: validatePassword,
+        ),
+        const SizedBox(height: 12),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: GestureDetector(
+            onTap: onForgotPassword,
+            child: Text(
+              'نسيت كلمة المرور؟',
+              style: smallTextStyle.copyWith(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: appNavyColor,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

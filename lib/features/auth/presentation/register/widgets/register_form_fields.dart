@@ -1,0 +1,70 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:safahat/features/auth/presentation/register/widgets/phone_code_suffix.dart';
+import '../../../../../core/validatiors/password_validator.dart';
+import '../../../../../core/widget/app_text_field.dart';
+
+class RegisterFormFields extends StatelessWidget {
+  final TextEditingController nameController;
+  final TextEditingController phoneController;
+  final TextEditingController passwordController;
+  final TextEditingController confirmController;
+  final String? Function(String?) nameValidator;
+  final String? Function(String?) phoneValidator;
+  final String? Function(String?) confirmValidator;
+
+  const RegisterFormFields({
+    super.key,
+    required this.nameController,
+    required this.phoneController,
+    required this.passwordController,
+    required this.confirmController,
+    required this.nameValidator,
+    required this.phoneValidator,
+    required this.confirmValidator,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        AppTextField(
+          label: 'الاسم الكامل',
+          hint: 'أدخل اسمك هنا',
+          controller: nameController,
+          validator: nameValidator,
+        ),
+        const SizedBox(height: 5),
+        AppTextField(
+          label: 'رقم الموبايل',
+          hint: '9XX XXX XXX',
+          controller: phoneController,
+          keyboardType: TextInputType.phone,
+          inputFormatters: [
+            FilteringTextInputFormatter.digitsOnly,
+            LengthLimitingTextInputFormatter(10),
+          ],
+          validator: phoneValidator,
+          suffix: const PhoneCodeSuffix(),
+        ),
+        const SizedBox(height: 5),
+        AppTextField(
+          label: 'كلمة المرور',
+          hint: '••••••••',
+          controller: passwordController,
+          isPassword: true,
+          validator: validatePassword,
+        ),
+        const SizedBox(height: 5),
+        AppTextField(
+          label: 'تأكيد كلمة المرور',
+          hint: '••••••••',
+          controller: confirmController,
+          isPassword: true,
+          textInputAction: TextInputAction.done,
+          validator: confirmValidator,
+        ),
+      ],
+    );
+  }
+}

@@ -1,0 +1,123 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safahat/core/resources/colors_and_styles.dart';
+import 'package:safahat/core/routing/routing.dart';
+import 'package:safahat/features/auth/presentation/register/widgets/register_form_fields.dart';
+import 'package:safahat/features/auth/presentation/widgets/auth_header.dart';
+import 'package:safahat/features/auth/presentation/widgets/auth_redirect_link.dart';
+import '../../../../../core/validatiors/phone_input_helper.dart';
+import '../../../../../core/widget/gradient_button.dart';
+import '../../bloc/auth_cubit.dart';
+import '../../bloc/auth_states.dart';
+
+class RegisterScreen extends StatefulWidget {
+  const RegisterScreen({super.key});
+
+  @override
+  State<RegisterScreen> createState() => _RegisterScreenState();
+}
+
+class _RegisterScreenState extends State<RegisterScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _confirmController = TextEditingController();
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _phoneController.dispose();
+    _passwordController.dispose();
+    _confirmController.dispose();
+    super.dispose();
+  }
+
+  String? _validateName(String? v) {
+    if (v == null || v.trim().length < 2) return 'الرجاء إدخال الاسم الكامل';
+    return null;
+  }
+
+  String? _validateConfirm(String? v) {
+    if (v == null || v.isEmpty) return 'يرجى تأكيد كلمة المرور';
+    if (v != _passwordController.text) return 'كلمتا المرور غير متطابقتين';
+    return null;
+  }
+
+  void _submit() {
+    FocusScope.of(context).unfocus();
+    if (!_formKey.currentState!.validate()) return;
+
+    context.read<AuthCubit>().register(
+      name: _nameController.text.trim(),
+      phone: phoneWithZero(_phoneController.text),
+      password: _passwordController.text,
+      passwordConfirmation: _confirmController.text,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        backgroundColor: appBackgroundColor,
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                children: [
+                  const AuthHeader(
+                    imagePath: 'assets/images/book.png',
+                    title: 'إنشاء حساب',
+                    subtitle: 'أنشئ حسابك وابدأ رحلتك مع الكتب',
+                  ),
+                  const SizedBox(height: 28),
+                  RegisterFormFields(
+                    nameController: _nameController,
+                    phoneController: _phoneController,
+                    passwordController: _passwordController,
+                    confirmController: _confirmController,
+                    nameValidator: _validateName,
+                    phoneValidator: validatePhoneInput,
+                    confirmValidator: _validateConfirm,
+                  ),
+                  const SizedBox(height: 24),
+                  BlocConsumer<AuthCubit, AuthState>(
+                    listenWhen: (p, c) => p.registerState != c.registerState,
+                    listener: (context, state) {
+                      if (state.registerState == StateValue.loaded) {
+                        Navigator.pushNamedAndRemoveUntil(
+                            context, Routes.mainLayout, (_) => false);
+                      } else if (state.registerState == StateValue.error) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(state.registerMessage)));
+                      }
+                    },
+                    buildWhen: (p, c) => p.registerState != c.registerState,
+                    builder: (context, state) =>
+                    state.registerState == StateValue.loading
+                        ? const CircularProgressIndicator()
+                        : GradientButton(
+                        text: 'إنشاء حساب', onPressed: _submit),
+                  ),
+                  const SizedBox(height: 20),
+                  AuthRedirectLink(
+                    message: 'لديك حساب؟',
+                    actionText: 'تسجيل الدخول',
+                    onTap: () => Navigator.pushReplacementNamed(
+                      context,
+                      Routes.login,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

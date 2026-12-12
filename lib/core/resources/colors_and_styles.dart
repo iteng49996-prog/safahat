@@ -29,6 +29,14 @@ const Color logoPurple = Color(0xFF423687);
 const Color splashGradientTop = Color(0xFF3A307D);
 const Color splashGradientBottom = Color(0xFF4A3E91);
 
+
+const Color appBackgroundColor = Color(0xFFF4F2FE);
+const Color appFieldBorderColor = Color(0xFFEAE7F8);
+const Color appTextGreyColor = Color(0xFF8A8AA3);
+const Color appErrorColor = Color(0xFFE5484D);
+const Color appErrorFillColor = Color(0xFFFFF5F5);
+
+
 ///...........Text Style........................
 TextStyle primaryButtonTextStyle = GoogleFonts.ibmPlexSansArabic(
   fontWeight: FontWeight.w500,

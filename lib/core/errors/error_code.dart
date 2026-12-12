@@ -33,7 +33,7 @@ enum ErrorCode {
 
 extension ErrorCodeLocalization on ErrorCode {
   String getLocalizedMessage() {
-    final languageMessages = errorMessages['en']!;
+    final languageMessages = errorMessages['ar']!;
     return languageMessages[this] ?? languageMessages[ErrorCode.UNKNOWN]!;
   }
 }

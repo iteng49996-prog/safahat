@@ -36,7 +36,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
     Navigator.pushReplacementNamed(
       context,
-      isLoggedIn ? Routes.mainLayout : Routes.login,
+      isLoggedIn ? Routes.mainLayout : Routes.register,
     );
   }
 
@@ -67,16 +67,20 @@ class _SplashScreenState extends State<SplashScreen> {
             children: [
               SplashSlide(
                 imagePath: 'assets/images/logo.gif',
+                textColor: Colors.white,
+                decorated: true,
+                gradient: buildGradient(
+                  const [appNavyColor, appPrimaryColor600],
+                ),
+              ),
+              SplashSlide(
+                imagePath: 'assets/images/logo.gif',
                 textColor: appNavyColor,
                 gradient: buildGradient(
-                  [const Color(0xFFFFE08A), appAccentColor],
+                  const [Color(0xFFFFE08A), appAccentColor],
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                 ),
-              ),
-              const SplashSlide(
-                imagePath: 'assets/images/logo.gif',
-                textColor: appPrimaryColor600,
               ),
             ],
           ),
@@ -97,10 +101,10 @@ class _SplashScreenState extends State<SplashScreen> {
                     height: 8,
                     decoration: BoxDecoration(
                       color: isActive
-                          ? appAccentColor
+                          ? (_currentPage == 0 ? appAccentColor : appNavyColor)
                           : (_currentPage == 0
                           ? appWhiteColor.withAlpha(120)
-                          : appPrimaryBorderColor),
+                          : appNavyColor.withAlpha(80)),
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),

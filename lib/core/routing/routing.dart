@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
-
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../features/auth/presentation/bloc/auth_cubit.dart';
+import '../../features/auth/presentation/login/screens/login_screen.dart';
+import '../../features/auth/presentation/register/screens/register_screen.dart';
+import '../../features/mainlayout/presentation/screens/main_layout_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
+import '../di/injection.dart';
 
 
 abstract class Routes
@@ -47,6 +52,29 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
         settings: settings,
       );
 
+    case Routes.mainLayout:
+      return MaterialPageRoute(
+        builder: (_) => const MainLayoutScreen(),
+        settings: settings,
+      );
+
+    case Routes.register:
+      return MaterialPageRoute(
+        builder: (_) => BlocProvider(
+          create: (_) => sl<AuthCubit>(),
+          child: const RegisterScreen(),
+        ),
+        settings: settings,
+      );
+
+    case Routes.login:
+      return MaterialPageRoute(
+        builder: (_) => BlocProvider(
+          create: (_) => sl<AuthCubit>(),
+          child: const LoginScreen(),
+        ),
+        settings: settings,
+      );
 
     default:
       return MaterialPageRoute(

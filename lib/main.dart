@@ -4,6 +4,8 @@ import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/core/routing/routing.dart';
 import 'package:safahat/core/secure_storage/token_storage_provider.dart';
 
+import 'core/di/injection.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -13,7 +15,7 @@ Future<void> main() async {
   final String initialRoute = !seen
       ? Routes.splashScreen
       : (loggedIn ? Routes.mainLayout : Routes.login);
-
+  setupDI();
   runApp(MyApp(initialRoute: initialRoute));
 }
 
