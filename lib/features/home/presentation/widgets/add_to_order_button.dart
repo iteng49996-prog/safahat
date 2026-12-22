@@ -13,11 +13,12 @@ class AddToOrderButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
-      decoration: const BoxDecoration(
-        color: appWhiteColor,
-        boxShadow: [
+      decoration: BoxDecoration(
+        color: colors.card,
+        boxShadow: const [
           BoxShadow(
             color: Color(0x14000000),
             blurRadius: 12,
@@ -37,7 +38,7 @@ class AddToOrderButton extends StatelessWidget {
                 colors: [const Color(0xFFFF9E5C), appSecondaryColor500],
               )
                   : null,
-              color: isAvailable ? null : const Color(0xFFD9DBE3),
+              color: isAvailable ? null : colors.disabled,
               borderRadius: BorderRadius.circular(18),
             ),
             child: Row(
@@ -48,7 +49,7 @@ class AddToOrderButton extends StatelessWidget {
                   style: smallTextStyle.copyWith(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
-                    color: Colors.white,
+                    color: isAvailable ? Colors.white : colors.onDisabled,
                   ),
                 ),
                 if (isAvailable) ...[

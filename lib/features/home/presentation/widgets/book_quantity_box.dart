@@ -8,12 +8,13 @@ class BookQuantityBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [top, bottom],
+        gradient: LinearGradient(
+          colors: [colors.softTop, colors.softBottom],
         ),
         borderRadius: BorderRadius.circular(18),
       ),
@@ -24,13 +25,13 @@ class BookQuantityBox extends StatelessWidget {
             style: smallTextStyle.copyWith(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: appNavyColor,
+              color: colors.textPrimary,
             ),
           ),
           const Spacer(),
-          const Icon(
+          Icon(
             Icons.menu_book_outlined,
-            color: appPrimaryColor600,
+            color: colors.primary,
             size: 24,
           ),
         ],

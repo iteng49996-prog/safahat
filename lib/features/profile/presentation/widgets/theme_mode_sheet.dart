@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safahat/core/resources/colors_and_styles.dart';
+import 'package:safahat/core/theme/theme_cubit.dart';
+
+String themeModeLabel(ThemeMode mode) {
+  switch (mode) {
+    case ThemeMode.light:
+      return 'فاتح';
+    case ThemeMode.dark:
+      return 'داكن';
+    case ThemeMode.system:
+      return 'حسب النظام';
+  }
+}
+
+Future<void> showThemeModeSheet(BuildContext context) {
+  return showModalBottomSheet(
+    context: context,
+    builder: (sheetContext) {
+      final colors = AppColors.of(sheetContext);
+      final current = context.read<ThemeCubit>().state;
+
+      return SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 16),
+            Text(
+              'المظهر',
+              style: mainTextStyle.copyWith(
+                fontSize: 18,
+                color: colors.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 8),
+            for (final mode in ThemeMode.values)
+              ListTile(
+                title: Text(themeModeLabel(mode)),
+                trailing: mode == current
+                    ? Icon(Icons.check_circle, color: colors.primary)
+                    : null,
+                onTap: () {
+                  context.read<ThemeCubit>().setMode(mode);
+                  Navigator.pop(sheetContext);
+                },
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      );
+    },
+  );
+}

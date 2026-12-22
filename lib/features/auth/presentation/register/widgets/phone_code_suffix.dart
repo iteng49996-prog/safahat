@@ -6,8 +6,8 @@ class PhoneCodeSuffix extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(horizontal: 10),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
       child: Directionality(
         textDirection: TextDirection.ltr,
         child: Center(
@@ -17,7 +17,7 @@ class PhoneCodeSuffix extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: appNavyColor,
+              color: AppColors.of(context).textPrimary,
             ),
           ),
         ),

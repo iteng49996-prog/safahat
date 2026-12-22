@@ -15,6 +15,7 @@ class _BookDescriptionState extends State<BookDescription> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final text = widget.description.trim();
     final isLong = text.length > 110;
 
@@ -28,7 +29,7 @@ class _BookDescriptionState extends State<BookDescription> {
           style: smallTextStyle.copyWith(
             fontSize: 13,
             height: 1.8,
-            color: appTextGreyColor,
+            color: colors.textGrey,
           ),
         ),
         if (isLong)
@@ -41,7 +42,7 @@ class _BookDescriptionState extends State<BookDescription> {
                 style: smallTextStyle.copyWith(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: appPrimaryColor600,
+                  color: colors.primary,
                 ),
               ),
             ),

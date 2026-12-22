@@ -152,8 +152,9 @@ class _FavoriteButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Material(
-      color: appWhiteColor,
+      color: colors.card,
       shape: const CircleBorder(),
       elevation: 2,
       shadowColor: const Color(0x33000000),
@@ -168,7 +169,7 @@ class _FavoriteButton extends StatelessWidget {
                 ? Icons.favorite_rounded
                 : Icons.favorite_border_rounded,
             size: 20,
-            color: isFavorite ? appErrorColor : appSecondaryColor500,
+            color: isFavorite ? colors.error : appSecondaryColor500,
           ),
         ),
       ),

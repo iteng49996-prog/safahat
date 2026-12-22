@@ -6,7 +6,7 @@ import 'package:safahat/features/home/presentation/widgets/book_description.dart
 import 'package:safahat/features/home/presentation/widgets/book_info_chip.dart';
 import 'package:safahat/features/home/presentation/widgets/book_quantity_box.dart';
 
-import '../../../../core/resources/colors_and_styles.dart' as BookDetailsColors;
+
 
 class BookDetailsInfo extends StatelessWidget {
   const BookDetailsInfo({super.key, required this.book});
@@ -15,15 +15,18 @@ class BookDetailsInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Container(
       width: double.infinity,
-      color: BookDetailsColors.bottom,
+      color: colors.softBottom,
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
-        decoration: const BoxDecoration(
-          color: appWhiteColor,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        decoration: BoxDecoration(
+          color: colors.card,
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(28),
+          ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,7 +40,7 @@ class BookDetailsInfo extends StatelessWidget {
                     book.title,
                     style: mainTextStyle.copyWith(
                       fontSize: 22,
-                      color: appNavyColor,
+                      color: colors.textPrimary,
                     ),
                   ),
                 ),
@@ -49,7 +52,7 @@ class BookDetailsInfo extends StatelessWidget {
                     style: smallTextStyle.copyWith(
                       fontSize: 14,
                       fontWeight: FontWeight.w800,
-                      color: appPrimaryColor600,
+                      color: colors.primary,
                     ),
                   ),
                 ),
@@ -60,7 +63,7 @@ class BookDetailsInfo extends StatelessWidget {
               book.author,
               style: smallTextStyle.copyWith(
                 fontSize: 14,
-                color: appTextGreyColor,
+                color: colors.textGrey,
               ),
             ),
             const SizedBox(height: 14),
@@ -70,19 +73,19 @@ class BookDetailsInfo extends StatelessWidget {
                 if (book.categoryName != null) ...[
                   BookInfoChip(
                     text: book.categoryName!,
-                    backgroundColor: appWhiteColor,
-                    textColor: appNavyColor,
-                    borderColor: const Color(0xFFDADCE6),
+                    backgroundColor: colors.card,
+                    textColor: colors.textPrimary,
+                    borderColor: colors.chipBorder,
                   ),
                   const SizedBox(width: 8),
                 ],
                 BookInfoChip(
                   text: book.isAvailable ? 'متوفر' : 'غير متوفر',
                   backgroundColor: book.isAvailable
-                      ? const Color(0xFFE3F6F0)
-                      : const Color(0xFFFDE8E8),
+                      ? colors.successFill
+                      : colors.errorChipFill,
                   textColor:
-                  book.isAvailable ? BookDetailsColors.green : appErrorColor,
+                  book.isAvailable ? colors.success : colors.error,
                 ),
               ],
             ),
@@ -93,7 +96,7 @@ class BookDetailsInfo extends StatelessWidget {
 
             Text(
               'وصف الكتاب',
-              style: mainTextStyle.copyWith(fontSize: 18, color: appNavyColor),
+              style: mainTextStyle.copyWith(fontSize: 18, color: colors.textPrimary),
             ),
             const SizedBox(height: 10),
             BookDescription(description: book.description),

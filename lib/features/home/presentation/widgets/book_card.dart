@@ -18,12 +18,13 @@ class BookCard extends StatelessWidget {
   final VoidCallback onFavoriteTap;
   final VoidCallback? onTap;
 
-  static const _availableColor = Color(0xFF1E9E6A);
+  
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Material(
-      color: appWhiteColor,
+      color: colors.card,
       borderRadius: BorderRadius.circular(22),
       elevation: 3,
       shadowColor: const Color(0x1F242A6B),
@@ -50,7 +51,7 @@ class BookCard extends StatelessWidget {
                 style: smallTextStyle.copyWith(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: appNavyColor,
+                  color: colors.textPrimary,
                 ),
               ),
               Text(
@@ -59,7 +60,7 @@ class BookCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: smallTextStyle.copyWith(
                   fontSize: 12,
-                  color: appTextGreyColor,
+                  color: colors.textGrey,
                 ),
               ),
               const SizedBox(height: 6),
@@ -70,7 +71,7 @@ class BookCard extends StatelessWidget {
                     style: smallTextStyle.copyWith(
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
-                      color: appPrimaryColor600,
+                      color: colors.primary,
                     ),
                   ),
                   const Spacer(),
@@ -79,7 +80,7 @@ class BookCard extends StatelessWidget {
                     style: smallTextStyle.copyWith(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: book.isAvailable ? _availableColor : appErrorColor,
+                      color: book.isAvailable ? colors.success : colors.error,
                     ),
                   ),
                 ],

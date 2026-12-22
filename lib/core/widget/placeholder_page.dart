@@ -13,7 +13,7 @@ class PlaceholderPage extends StatelessWidget {
       child: Center(
         child: Text(
           title,
-          style: mediumTextStyle.copyWith(color: appTextGreyColor),
+          style: mediumTextStyle.copyWith(color: AppColors.of(context).textGrey),
         ),
       ),
     );

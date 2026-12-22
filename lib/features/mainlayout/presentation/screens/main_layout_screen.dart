@@ -29,8 +29,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: appBackgroundColor,
-
+        backgroundColor: AppColors.of(context).background,
         body: IndexedStack(index: _currentIndex, children: _pages),
         bottomNavigationBar: AppBottomNavBar(
           currentIndex: _currentIndex,

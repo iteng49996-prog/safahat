@@ -5,10 +5,11 @@ import 'package:safahat/features/home/presentation/bloc/home_cubit.dart';
 import 'package:safahat/features/home/presentation/bloc/home_states.dart';
 import 'package:safahat/features/home/presentation/widgets/book_card.dart';
 import 'package:safahat/features/home/presentation/widgets/category_chips.dart';
-import 'package:safahat/features/home/presentation/widgets/home_header.dart';
+import 'package:safahat/core/widget/user_header.dart';
 import 'package:safahat/features/home/presentation/widgets/home_search_bar.dart';
 
 import '../../../../core/routing/routing.dart';
+import '../../../../core/widget/skeleton.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -41,13 +42,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 state.booksState == StateValue.loading);
         final showError = noBooksYet && state.booksState == StateValue.error;
 
-        // المحتوى اللي تحت التصنيفات حسب الحالة
         Widget booksContent;
         if (showLoading) {
-          booksContent = const Padding(
-            padding: EdgeInsets.symmetric(vertical: 60),
-            child: Center(child: CircularProgressIndicator()),
-          );
+          booksContent = const BookGridSkeleton();
         } else if (showError) {
           booksContent = _MessageBlock(
             message: state.booksMessage,
@@ -91,7 +88,7 @@ class _HomeScreenState extends State<HomeScreen> {
         return Column(
           children: [
             // TODO: عداد السلة والإشعارات لما تجهز ميزاتهم.
-            HomeHeader(
+            UserHeader(
               userName: state.user?.name ?? '',
               onCartTap: () {},
               onNotificationsTap: () {},
@@ -147,7 +144,9 @@ class _MessageBlock extends StatelessWidget {
           Text(
             message,
             textAlign: TextAlign.center,
-            style: smallTextStyle.copyWith(color: appTextGreyColor),
+            style: smallTextStyle.copyWith(
+              color: AppColors.of(context).textGrey,
+            ),
           ),
           if (actionLabel != null) ...[
             const SizedBox(height: 12),

@@ -25,7 +25,7 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: appWhiteColor,
+        backgroundColor: AppColors.of(context).card,
         body: Column(
           children: [
             Expanded(

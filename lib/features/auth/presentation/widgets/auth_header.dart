@@ -17,6 +17,7 @@ class AuthHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Column(
       children: [
         if (showBackButton)
@@ -24,10 +25,10 @@ class AuthHeader extends StatelessWidget {
             alignment: AlignmentDirectional.centerStart,
             child: IconButton(
               onPressed: () => Navigator.maybePop(context),
-              icon: const Icon(
+              icon: Icon(
                 Icons.chevron_right_rounded,
                 size: 32,
-                color: appNavyColor,
+                color: colors.textPrimary,
               ),
             ),
           )
@@ -37,14 +38,14 @@ class AuthHeader extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           title,
-          style: mainTextStyle.copyWith(fontSize: 30, color: appNavyColor),
+          style: mainTextStyle.copyWith(fontSize: 30, color: colors.textPrimary),
         ),
         const SizedBox(height: 3),
         Text(
           subtitle,
           style: smallTextStyle.copyWith(
             fontSize: 13,
-            color: appTextGreyColor,
+            color: colors.textGrey,
           ),
         ),
       ],

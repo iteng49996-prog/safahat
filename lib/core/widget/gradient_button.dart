@@ -1,4 +1,3 @@
-// lib/core/widgets/gradient_button.dart
 import 'package:flutter/material.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
@@ -16,18 +15,19 @@ class GradientButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Container(
       height: 54,
       decoration: BoxDecoration(
         gradient: buildGradient(
-          [appNavyColor, appPrimaryColor600],
+          [colors.buttonStart, colors.buttonEnd],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
         ),
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: appPrimaryColor600.withAlpha(70),
+            color: colors.buttonEnd.withAlpha(70),
             blurRadius: 18,
             offset: const Offset(0, 8),
           ),

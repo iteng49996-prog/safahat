@@ -8,12 +8,13 @@ class HomeSearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Container(
         height: 56,
         decoration: BoxDecoration(
-          color: appWhiteColor,
+          color: colors.card,
           borderRadius: BorderRadius.circular(18),
           boxShadow: const [
             BoxShadow(
@@ -26,17 +27,20 @@ class HomeSearchBar extends StatelessWidget {
         child: TextField(
           onChanged: onChanged,
           textInputAction: TextInputAction.search,
-          style: smallTextStyle.copyWith(fontSize: 14),
+          style: smallTextStyle.copyWith(
+            fontSize: 14,
+            color: colors.textPrimary,
+          ),
           decoration: InputDecoration(
             border: InputBorder.none,
             hintText: 'ابحث باسم الكتاب أو المؤلف أو التصنيف',
             hintStyle: hintTextStyle.copyWith(
               fontSize: 14,
-              color: appTextGreyColor,
+              color: colors.textGrey,
             ),
-            prefixIcon: const Icon(
+            prefixIcon: Icon(
               Icons.search_rounded,
-              color: appTextGreyColor,
+              color: colors.textGrey,
             ),
             contentPadding: const EdgeInsets.symmetric(vertical: 18),
           ),

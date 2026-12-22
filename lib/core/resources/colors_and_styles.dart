@@ -28,7 +28,7 @@ const Color iconColor = Color(0xFFB9B5F0);
 const Color appBlackColor = Colors.black;
 const Color appWhiteColor = Colors.white;
 
-// ألوان خلفية السبلاش، مطابقة للون مربع اللوغو (#423687) بمنتصف التدرج
+
 const Color logoPurple = Color(0xFF423687);
 const Color splashGradientTop = Color(0xFF3A307D);
 const Color splashGradientBottom = Color(0xFF4A3E91);
@@ -62,7 +62,6 @@ TextStyle mediumTextStyle = GoogleFonts.ibmPlexSansArabic(
   fontSize: 18,
   height: 1.4,
   letterSpacing: 0,
-  color: appBlackColor,
 );
 
 TextStyle smallTextStyle = GoogleFonts.ibmPlexSansArabic(
@@ -70,7 +69,6 @@ TextStyle smallTextStyle = GoogleFonts.ibmPlexSansArabic(
   fontSize: 16,
   height: 1.4,
   letterSpacing: 0,
-  color: appBlackColor,
 );
 
 TextStyle hintTextStyle = GoogleFonts.tajawal(color: Colors.grey);
@@ -89,4 +87,127 @@ Widget gradientText(String text, List<Color> colors, TextStyle style) {
     shaderCallback: (bounds) => buildGradient(colors).createShader(bounds),
     child: Text(text, style: style.copyWith(color: Colors.white)),
   );
+}
+
+/// ألوان تتغير حسب الوضع (فاتح / داكن).
+/// الأسماء حسب الاستخدام مو حسب اللون.
+class AppColors {
+  final Color background; // خلفية الشاشة
+  final Color card; // البطاقات والحقول
+  final Color textPrimary; // النص الأساسي
+  final Color textGrey; // النص الرمادي
+  final Color border; // الحدود والخطوط الفاصلة
+  final Color iconBackground; // مربع الأيقونة
+  final Color softTop; // تدرج خفيف (أعلى)
+  final Color softBottom; // تدرج خفيف (أسفل)
+  final Color errorFill; // خلفية حقل الخطأ
+  final Color primary; // البنفسجي كنص أو أيقونة
+  final Color accentFill; // خلفية العنصر المميز (نصه أبيض)
+  final Color outline; // حدود الأزرار المفرغة
+  final Color chipBorder; // حدود الشارات
+  final Color success; // نص "متوفر"
+  final Color successFill; // خلفية شارة "متوفر"
+  final Color error; // نص وحدود الخطأ
+  final Color errorChipFill; // خلفية شارة "غير متوفر"
+  final Color navSelected; // أيقونة ونص التبويب المحدد
+  final Color navSelectedFill; // خلفية التبويب المحدد
+  final Color disabled; // خلفية الزر المعطل
+  final Color onDisabled; // نص الزر المعطل
+  final Color skeleton; // هياكل التحميل
+  final Color buttonStart; // بداية تدرج الزر الرئيسي
+  final Color buttonEnd; // نهاية تدرج الزر الرئيسي
+  final Color headerTop; // تدرج الهيدر (أعلى)
+  final Color headerBottom; // تدرج الهيدر (أسفل)
+
+  const AppColors({
+    required this.background,
+    required this.card,
+    required this.textPrimary,
+    required this.textGrey,
+    required this.border,
+    required this.iconBackground,
+    required this.softTop,
+    required this.softBottom,
+    required this.errorFill,
+    required this.primary,
+    required this.accentFill,
+    required this.outline,
+    required this.chipBorder,
+    required this.success,
+    required this.successFill,
+    required this.error,
+    required this.errorChipFill,
+    required this.navSelected,
+    required this.navSelectedFill,
+    required this.disabled,
+    required this.onDisabled,
+    required this.skeleton,
+    required this.buttonStart,
+    required this.buttonEnd,
+    required this.headerTop,
+    required this.headerBottom,
+  });
+
+  static const light = AppColors(
+    background: appBackgroundColor,
+    card: appWhiteColor,
+    textPrimary: appNavyColor,
+    textGrey: appTextGreyColor,
+    border: appFieldBorderColor,
+    iconBackground: top,
+    softTop: top,
+    softBottom: bottom,
+    errorFill: appErrorFillColor,
+    primary: appPrimaryColor600,
+    accentFill: appNavyColor,
+    outline: appNavyColor,
+    chipBorder: Color(0xFFDADCE6),
+    success: green,
+    successFill: Color(0xFFE3F6F0),
+    error: appErrorColor,
+    errorChipFill: Color(0xFFFDE8E8),
+    navSelected: appSecondaryColor600,
+    navSelectedFill: appSecondaryColor100,
+    disabled: Color(0xFFD9DBE3),
+    onDisabled: appWhiteColor,
+    skeleton: Color(0xFFE0E0E0),
+    buttonStart: appNavyColor,
+    buttonEnd: appPrimaryColor600,
+    headerTop: appNavyColor,
+    headerBottom: appPrimaryColor600,
+  );
+
+  static const dark = AppColors(
+    background: Color(0xFF11132B),
+    card: Color(0xFF1C1F3F),
+    textPrimary: Color(0xFFF2F3FA),
+    textGrey: Color(0xFFA3A6C4),
+    border: Color(0xFF2C3058),
+    iconBackground: Color(0xFF2A2D52),
+    softTop: Color(0xFF1E2048),
+    softBottom: Color(0xFF173A36),
+    errorFill: Color(0xFF3A1F26),
+    primary: Color(0xFF9C97FF),
+    accentFill: Color(0xFF5A52D5),
+    outline: Color(0xFF4A4F82),
+    chipBorder: Color(0xFF3A3F6E),
+    success: Color(0xFF4FD1A0),
+    successFill: Color(0xFF163A32),
+    error: Color(0xFFFF7A7E),
+    errorChipFill: Color(0xFF42222B),
+    navSelected: appSecondaryColor400,
+    navSelectedFill: Color(0xFF42293A),
+    disabled: Color(0xFF2C3058),
+    onDisabled: Color(0xFFA3A6C4),
+    skeleton: Color(0xFF2C3058),
+    buttonStart: Color(0xFF4A43C4),
+    buttonEnd: Color(0xFF6A63E6),
+    headerTop: Color(0xFF1F2259),
+    headerBottom: Color(0xFF302B80),
+  );
+
+  /// بترجع لوحة الوضع الحالي.
+  static AppColors of(BuildContext context) {
+    return Theme.of(context).brightness == Brightness.dark ? dark : light;
+  }
 }

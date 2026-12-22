@@ -53,7 +53,7 @@ class LoginFormFields extends StatelessWidget {
               style: smallTextStyle.copyWith(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
-                color: appNavyColor,
+                color: AppColors.of(context).textPrimary,
               ),
             ),
           ),

@@ -15,6 +15,7 @@ class AuthRedirectLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -22,7 +23,7 @@ class AuthRedirectLink extends StatelessWidget {
           '$message ',
           style: smallTextStyle.copyWith(
             fontSize: 13,
-            color: appTextGreyColor,
+            color: colors.textGrey,
           ),
         ),
         GestureDetector(
@@ -32,7 +33,7 @@ class AuthRedirectLink extends StatelessWidget {
             style: smallTextStyle.copyWith(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: appNavyColor,
+              color: colors.textPrimary,
             ),
           ),
         ),

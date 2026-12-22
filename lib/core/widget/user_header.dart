@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
-class HomeHeader extends StatelessWidget {
-  const HomeHeader({
+class UserHeader extends StatelessWidget {
+  const UserHeader({
     super.key,
     required this.userName,
     this.cartCount = 0,
@@ -20,11 +21,12 @@ class HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final initial = userName.trim().isEmpty ? '؟' : userName.trim()[0];
+    final colors = AppColors.of(context);
 
-    return Container(
+    final header = Container(
       decoration: BoxDecoration(
         gradient: buildGradient(
-          const [appNavyColor, appPrimaryColor600],
+          [colors.headerTop, colors.headerBottom],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -110,6 +112,14 @@ class HomeHeader extends StatelessWidget {
           ),
         ),
       ),
+    );
+
+    // الهيدر غامق بالوضعين، فأيقونات شريط الحالة لازم تكون فاتحة.
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.transparent,
+      ),
+      child: header,
     );
   }
 }

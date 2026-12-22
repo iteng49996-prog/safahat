@@ -59,8 +59,11 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
 
     case Routes.mainLayout:
       return MaterialPageRoute(
-        builder: (_) => BlocProvider(
-          create: (_) => sl<HomeCubit>()..load(),
+        builder: (_) => MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (_) => sl<HomeCubit>()..load(),),
+            BlocProvider(create: (_) => sl<AuthCubit>()),
+          ],
           child: const MainLayoutScreen(),
         ),
         settings: settings,

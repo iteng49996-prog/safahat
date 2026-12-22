@@ -19,11 +19,12 @@ class BookDetailsTop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [top, bottom],
+          colors: [colors.softTop, colors.softBottom],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -39,9 +40,9 @@ class BookDetailsTop extends StatelessWidget {
                 children: [
                   GestureDetector(
                     onTap: onBackTap,
-                    child: const Icon(
+                    child: Icon(
                       Icons.arrow_forward_ios_rounded,
-                      color: appNavyColor,
+                      color: colors.textPrimary,
                       size: 22,
                     ),
                   ),
@@ -51,14 +52,14 @@ class BookDetailsTop extends StatelessWidget {
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        color: appWhiteColor,
+                        color: colors.card,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         isFavorite
                             ? Icons.favorite_rounded
                             : Icons.favorite_border_rounded,
-                        color: isFavorite ? appErrorColor : appNavyColor,
+                        color: isFavorite ? colors.error : colors.textPrimary,
                         size: 24,
                       ),
                     ),

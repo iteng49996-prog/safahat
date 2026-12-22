@@ -3,6 +3,7 @@ import 'package:safahat/core/errors/error_handler.dart';
 import 'package:safahat/core/secure_storage/secure_storage_interface.dart';
 import 'package:safahat/features/auth/data/datasources/auth_endpoints.dart';
 import '../../../features/auth/data/model/auth_response_model.dart';
+import '../../errors/error_code.dart';
 
 class AuthApiService {
   AuthApiService(this._dio, this._tokenStorage);
@@ -59,7 +60,12 @@ class AuthApiService {
       );
       await _tokenStorage.clearAccessToken();
     } catch (e) {
-      throw ErrorHandler.handle(e);
+      final error = ErrorHandler.handle(e);
+      if (error.errorCode == ErrorCode.UNAUTHENTICATED) {
+        await _tokenStorage.clearAccessToken();
+        return;
+      }
+      throw error;
     }
   }
 }

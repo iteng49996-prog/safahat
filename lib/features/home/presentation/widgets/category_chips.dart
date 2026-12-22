@@ -24,6 +24,13 @@ class CategoryChips extends StatelessWidget {
     _ChipPalette(bg: Color(0xFFEAE7F8), fg: appPrimaryColor500),
   ];
 
+  static const _darkPalettes = [
+    _ChipPalette(bg: Color(0xFF3D2436), fg: Color(0xFFFF93B0)),
+    _ChipPalette(bg: Color(0xFF163A32), fg: Color(0xFF4FD1A0)),
+    _ChipPalette(bg: Color(0xFF3A3122), fg: Color(0xFFFFC857)),
+    _ChipPalette(bg: Color(0xFF2A2D52), fg: Color(0xFFB1ADFF)),
+  ];
+
   // TODO(backend): لو الباك اند رجّع أيقونة للتصنيف، استخدمها بدل هذا الـ map.
   static const _icons = <String, IconData>{
     'روايات': Icons.auto_stories_rounded,
@@ -35,6 +42,9 @@ class CategoryChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final palettes = isDark ? _darkPalettes : _palettes;
+
     return SizedBox(
       height: 46,
       child: ListView.separated(
@@ -47,7 +57,7 @@ class CategoryChips extends StatelessWidget {
             return _CategoryChip(
               label: 'الكل',
               icon: Icons.auto_awesome,
-              palette: _palettes.last,
+              palette: palettes.last,
               selected: selectedId == null,
               onTap: () => onSelected(null),
             );
@@ -56,7 +66,7 @@ class CategoryChips extends StatelessWidget {
           return _CategoryChip(
             label: category.name,
             icon: _icons[category.name] ?? Icons.menu_book_rounded,
-            palette: _palettes[(index - 1) % _palettes.length],
+            palette: palettes[(index - 1) % palettes.length],
             selected: selectedId == category.id,
             onTap: () => onSelected(category.id),
           );
@@ -93,7 +103,7 @@ class _CategoryChip extends StatelessWidget {
     final foreground = selected ? Colors.white : palette.fg;
 
     return Material(
-      color: selected ? appNavyColor : palette.bg,
+      color: selected ? AppColors.of(context).accentFill : palette.bg,
       borderRadius: BorderRadius.circular(16),
       elevation: selected ? 4 : 0,
       shadowColor: const Color(0x661B1F5A),

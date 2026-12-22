@@ -36,13 +36,15 @@ class AppBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+
     return SafeArea(
       top: false,
       child: Container(
         margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
         padding: const EdgeInsets.all(6),
         decoration: BoxDecoration(
-          color: appWhiteColor,
+          color: colors.card,
           borderRadius: BorderRadius.circular(26),
           boxShadow: const [
             BoxShadow(
@@ -94,7 +96,8 @@ class _NavBarButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? appSecondaryColor600 : appTextGreyColor;
+    final colors = AppColors.of(context);
+    final color = selected ? colors.navSelected : colors.textGrey;
 
     return InkWell(
       borderRadius: BorderRadius.circular(20),
@@ -103,7 +106,7 @@ class _NavBarButton extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: BoxDecoration(
-          color: selected ? appSecondaryColor100 : Colors.transparent,
+          color: selected ? colors.navSelectedFill : Colors.transparent,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(
