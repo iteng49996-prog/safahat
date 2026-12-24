@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safahat/features/cart/presentation/screens/cart_screen.dart';
 import '../../features/auth/presentation/bloc/auth_cubit.dart';
 import '../../features/auth/presentation/login/screens/login_screen.dart';
 import '../../features/auth/presentation/register/screens/register_screen.dart';
@@ -20,6 +21,7 @@ abstract class Routes
   static const String homepage = "/home_page";
 
   static const String bookDetails = "/book_details";
+  static const String cart = "/cart";
 
 
   /// auth related
@@ -92,6 +94,11 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
         ),
         settings: settings,
       );
+      case Routes.cart:
+  return MaterialPageRoute(
+    builder: (_) => const CartScreen(),
+    settings: settings,
+  );
 
     default:
       return MaterialPageRoute(

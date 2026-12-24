@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:safahat/core/navigation/main_tab.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/features/favorites/presentation/screens/favorites_screen.dart';
 import 'package:safahat/features/orders/presentation/screens/orders_screen.dart';
@@ -15,13 +16,28 @@ class MainLayoutScreen extends StatefulWidget {
 }
 
 class _MainLayoutScreenState extends State<MainLayoutScreen> {
-  int _currentIndex = 0;
+  int _currentIndex = mainTabIndex.value;
 
-  static const List<Widget> _pages = [
-    HomeScreen(),
-    FavoritesScreen(),
-    OrdersScreen(),
-    ProfileScreen(),
+  @override
+  void initState() {
+    super.initState();
+    mainTabIndex.addListener(_syncTab);
+  }
+
+  @override
+  void dispose() {
+    mainTabIndex.removeListener(_syncTab);
+    super.dispose();
+  }
+
+  void _syncTab() => setState(() => _currentIndex = mainTabIndex.value);
+
+  late final List<Widget> _pages = [
+    const HomeScreen(),
+    // "تصفح الكتب" بالمفضلة الفاضية بيرجّع للرئيسية.
+    FavoritesScreen(onBrowseTap: () => mainTabIndex.value = 0),
+    const OrdersScreen(),
+    const ProfileScreen(),
   ];
 
   @override
@@ -33,7 +49,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
         body: IndexedStack(index: _currentIndex, children: _pages),
         bottomNavigationBar: AppBottomNavBar(
           currentIndex: _currentIndex,
-          onTap: (index) => setState(() => _currentIndex = index),
+          onTap: (index) => mainTabIndex.value = index,
         ),
       ),
     );

@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safahat/core/prefs/splash_prefs.dart';
-import 'package:safahat/core/prefs/theme_prefs.dart';
-import 'package:safahat/core/resources/colors_and_styles.dart';
-import 'package:safahat/core/routing/routing.dart';
-import 'package:safahat/core/secure_storage/token_storage_provider.dart';
-import 'package:safahat/core/theme/theme_cubit.dart';
+
 
 import 'core/di/injection.dart';
+import 'core/prefs/theme_prefs.dart';
+import 'core/resources/colors_and_styles.dart';
+import 'core/routing/routing.dart';
+import 'core/secure_storage/token_storage_provider.dart';
+import 'core/theme/theme_cubit.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -78,6 +79,9 @@ class MyApp extends StatelessWidget {
           darkTheme: _buildTheme(Brightness.dark),
           themeMode: themeMode,
           initialRoute: initialRoute,
+          // بدونها Flutter بيفتح صفحة "No route defined" تحت الشاشة الأولى.
+          onGenerateInitialRoutes: (name) =>
+              [onGenerateRoute(RouteSettings(name: name))!],
           onGenerateRoute: onGenerateRoute,
           // أيقونات شريط الحالة: فاتحة بالداكن وغامقة بالفاتح.
           builder: (context, child) {

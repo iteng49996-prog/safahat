@@ -6,6 +6,9 @@ import '../../features/auth/presentation/bloc/auth_cubit.dart';
 import '../../features/home/presentation/bloc/home_cubit.dart';
 import '../services/api/auth_api_service.dart';
 import '../services/api/home_api_service.dart';
+import '../../features/cart/presentation/bloc/cart_cubit.dart';
+import '../../features/orders/data/datasources/orders_api_service.dart';
+import '../../features/orders/presentation/bloc/orders_cubit.dart';
 
 final sl = GetIt.instance;
 
@@ -16,4 +19,8 @@ void setupDI() {
   sl.registerFactory(() => AuthCubit(authApiService: sl()));
   sl.registerLazySingleton(() => HomeApiService(sl<ApiClient>().dio));
   sl.registerFactory(() => HomeCubit(homeApiService: sl()));
+  sl.registerLazySingleton(() => OrdersApiService(sl<ApiClient>().dio));
+  // نسخة وحدة: الطلبية والطلبات مشتركين بين كل الشاشات.
+  sl.registerLazySingleton(() => CartCubit(orderApiService: sl()));
+  sl.registerLazySingleton(() => OrdersCubit(orderApiService: sl()));
 }

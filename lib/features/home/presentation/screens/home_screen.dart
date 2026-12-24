@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
+import 'package:safahat/features/favorites/presentation/bloc/favorites_cubit.dart';
+import 'package:safahat/features/favorites/presentation/bloc/favorites_states.dart';
+import 'package:safahat/features/favorites/presentation/bloc/favorites_store.dart';
+import 'package:safahat/features/home/domain/entities/book.dart';
 import 'package:safahat/features/home/presentation/bloc/home_cubit.dart';
 import 'package:safahat/features/home/presentation/bloc/home_states.dart';
 import 'package:safahat/features/home/presentation/widgets/book_card.dart';
@@ -19,14 +23,8 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // TODO(backend): المفضلة لازم تجي من الباك اند وتتحدث عبر API.
-  final Set<int> _favoriteIds = {};
-
-  void _toggleFavorite(int bookId) {
-    setState(() {
-      if (!_favoriteIds.remove(bookId)) _favoriteIds.add(bookId);
-    });
-  }
+  // المفضلة مشتركة مع شاشة المفضلة وصفحة الكتاب (نفس الـ cubit).
+  void _toggleFavorite(Book book) => favoritesCubit.toggle(book);
 
   @override
   Widget build(BuildContext context) {
@@ -71,14 +69,17 @@ class _HomeScreenState extends State<HomeScreen> {
             itemCount: books.length,
             itemBuilder: (context, index) {
               final book = books[index];
-              return BookCard(
-                book: book,
-                isFavorite: _favoriteIds.contains(book.id),
-                onFavoriteTap: () => _toggleFavorite(book.id),
-                onTap: () => Navigator.pushNamed(
-                  context,
-                  Routes.bookDetails,
-                  arguments: book,
+              return BlocBuilder<FavoritesCubit, FavoritesState>(
+                bloc: favoritesCubit,
+                builder: (context, _) => BookCard(
+                  book: book,
+                  isFavorite: favoritesCubit.isFavorite(book.id),
+                  onFavoriteTap: () => _toggleFavorite(book),
+                  onTap: () => Navigator.pushNamed(
+                    context,
+                    Routes.bookDetails,
+                    arguments: book,
+                  ),
                 ),
               );
             },

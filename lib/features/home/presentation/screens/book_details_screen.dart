@@ -1,4 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safahat/core/di/injection.dart';
+import 'package:safahat/core/routing/routing.dart';
+import 'package:safahat/features/cart/presentation/bloc/cart_cubit.dart';
+import 'package:safahat/features/favorites/presentation/bloc/favorites_cubit.dart';
+import 'package:safahat/features/favorites/presentation/bloc/favorites_states.dart';
+import 'package:safahat/features/favorites/presentation/bloc/favorites_store.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/features/home/domain/entities/book.dart';
 import 'package:safahat/features/home/presentation/widgets/add_to_order_button.dart';
@@ -15,8 +22,12 @@ class BookDetailsScreen extends StatefulWidget {
 }
 
 class _BookDetailsScreenState extends State<BookDetailsScreen> {
-  // TODO: المفضلة لازم تجي من الباك اند.
-  bool _isFavorite = false;
+  void _addToOrder() {
+    final message = sl<CartCubit>().addBook(widget.book);
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+    Navigator.pushNamed(context, Routes.cart);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,13 +43,14 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    BookDetailsTop(
-                      book: book,
-                      isFavorite: _isFavorite,
-                      onFavoriteTap: () {
-                        setState(() => _isFavorite = !_isFavorite);
-                      },
-                      onBackTap: () => Navigator.pop(context),
+                    BlocBuilder<FavoritesCubit, FavoritesState>(
+                      bloc: favoritesCubit,
+                      builder: (context, _) => BookDetailsTop(
+                        book: book,
+                        isFavorite: favoritesCubit.isFavorite(book.id),
+                        onFavoriteTap: () => favoritesCubit.toggle(book),
+                        onBackTap: () => Navigator.pop(context),
+                      ),
                     ),
                     BookDetailsInfo(book: book),
                   ],
@@ -47,9 +59,7 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
             ),
             AddToOrderButton(
               isAvailable: book.isAvailable,
-              onTap: () {
-                // TODO: حلااا هون ضيفي ميزة اضافة طلب وقت تعمليهااااااااا
-              },
+              onTap: _addToOrder,
             ),
           ],
         ),
