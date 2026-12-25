@@ -4,7 +4,6 @@ import 'package:safahat/features/cart/domain/entities/cart_item.dart';
 import 'package:safahat/features/home/presentation/widgets/book_cover.dart';
 import 'package:safahat/features/orders/presentation/utils/order_date_formatter.dart';
 
-/// كتاب بالطلبية: زر حذف + غلاف + اسم + حقل موعد الإرجاع (تصميم شاشة الطلبية)
 class CartBookCard extends StatelessWidget {
   const CartBookCard({
     super.key,
@@ -72,7 +71,6 @@ class CartBookCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          // حقل موعد الإرجاع: لكل كتاب تاريخ منفصل
           InkWell(
             borderRadius: BorderRadius.circular(14),
             onTap: onPickDate,

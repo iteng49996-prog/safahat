@@ -206,7 +206,7 @@ class AppColors {
     headerBottom: Color(0xFF302B80),
   );
 
-  /// بترجع لوحة الوضع الحالي.
+
   static AppColors of(BuildContext context) {
     return Theme.of(context).brightness == Brightness.dark ? dark : light;
   }

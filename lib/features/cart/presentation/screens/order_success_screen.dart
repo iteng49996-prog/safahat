@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/core/widget/gradient_button.dart';
 
-/// شاشة نجاح إرسال الطلب (تصميم: تم إرسال طلبك بنجاح)
 class OrderSuccessScreen extends StatelessWidget {
   const OrderSuccessScreen({super.key, required this.orderId});
 

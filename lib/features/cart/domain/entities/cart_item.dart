@@ -1,6 +1,5 @@
 import 'package:safahat/features/home/domain/entities/book.dart';
 
-/// كتاب داخل الطلبية قبل الإرسال (لازم يكون إله موعد إرجاع)
 class CartItem {
   const CartItem({required this.book, this.returnDate});
 

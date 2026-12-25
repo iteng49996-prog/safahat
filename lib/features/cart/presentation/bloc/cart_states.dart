@@ -10,14 +10,11 @@ class CartState extends Equatable {
     this.createdOrderId,
   });
 
-  /// الكتب الموجودة بالطلبية
   final List<CartItem> items;
 
-  /// حالة إرسال الطلب
   final StateValue submitState;
   final String submitMessage;
 
-  /// بيتعبّى بعد نجاح الإرسال، والصفحة بتنتقل لشاشة النجاح
   final int? createdOrderId;
 
   int get count => items.length;

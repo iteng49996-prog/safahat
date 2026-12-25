@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safahat/core/di/injection.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
-import 'package:safahat/core/routing/routing.dart';
 import 'package:safahat/core/state/state_value.dart';
 import 'package:safahat/core/widget/gradient_button.dart';
 import 'package:safahat/features/cart/domain/entities/cart_item.dart';
@@ -12,7 +11,6 @@ import 'package:safahat/features/cart/presentation/widgets/cart_book_card.dart';
 import 'package:safahat/features/home/presentation/utils/price_formatter.dart';
 import 'package:safahat/features/orders/presentation/screens/order_success_screen.dart';
 
-/// شاشة الطلبية (الكتب + مواعيد الإرجاع + الدفع + الإرسال)
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
 
@@ -122,7 +120,6 @@ class _CartHeader extends StatelessWidget {
   }
 }
 
-/// حالة السلة الفاضية (تصميم: طلبتك فارغة)
 class _EmptyCart extends StatelessWidget {
   const _EmptyCart();
 
@@ -133,8 +130,6 @@ class _EmptyCart extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // ملاحظة: الرسمة الأصلية من التصميم صورة؛ هنا أيقونات مؤقتة
-          // لحد ما تحطي الصورة كـ asset.
           Container(
             width: 170,
             height: 170,
@@ -177,7 +172,6 @@ class _EmptyCart extends StatelessWidget {
   }
 }
 
-/// محتوى الطلبية: الكتب + العنوان + الدفع + الملاحظات + الإجمالي + زر الإرسال
 class _CartBody extends StatefulWidget {
   const _CartBody({required this.state});
 
@@ -341,7 +335,6 @@ class _CartBodyState extends State<_CartBody> {
   }
 }
 
-/// حقل نص بسيط بنفس ستايل التطبيق
 class _Field extends StatelessWidget {
   const _Field({required this.controller, required this.hint, this.maxLines = 1});
 

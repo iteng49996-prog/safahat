@@ -27,7 +27,7 @@ class CartAwareUserHeader extends StatelessWidget {
             userName: userName,
             cartCount: state.count,
          onCartTap: () {
-Navigator.pushNamed(context, '/cart');},
+            Navigator.pushNamed(context, '/cart');},
             onNotificationsTap: onNotificationsTap,
           );
         },

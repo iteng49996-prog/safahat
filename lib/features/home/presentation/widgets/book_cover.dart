@@ -22,8 +22,8 @@ class BookCover extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          _CoverBackground(book: book),
-          if (onFavoriteTap != null)
+          _ScaledCover(book: book),
+        if (onFavoriteTap != null)
             PositionedDirectional(
               top: 8,
               end: 8,
@@ -38,24 +38,6 @@ class BookCover extends StatelessWidget {
   }
 }
 
-class _CoverBackground extends StatelessWidget {
-  const _CoverBackground({required this.book});
-
-  final Book book;
-
-  @override
-  Widget build(BuildContext context) {
-    final url = book.coverUrl;
-    if (url != null && url.isNotEmpty) {
-      return Image.network(
-        url,
-        fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => _GeneratedCover(book: book),
-      );
-    }
-    return _GeneratedCover(book: book);
-  }
-}
 
 class _GeneratedCover extends StatelessWidget {
   const _GeneratedCover({required this.book});
@@ -173,6 +155,36 @@ class _FavoriteButton extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+
+class _ScaledCover extends StatelessWidget {
+  const _ScaledCover({required this.book});
+
+  final Book book;
+
+  static const double _designWidth = 150;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, size) {
+        if (size.maxWidth >= _designWidth) {
+          return _GeneratedCover(book: book);
+        }
+
+        // إذا صغير، ارسمه كبير وصغّره بنفس النسبة
+        return FittedBox(
+          fit: BoxFit.fill,
+          child: SizedBox(
+            width: _designWidth,
+            height: _designWidth * size.maxHeight / size.maxWidth,
+            child: _GeneratedCover(book: book),
+          ),
+        );
+      },
     );
   }
 }

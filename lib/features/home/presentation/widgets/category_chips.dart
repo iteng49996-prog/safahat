@@ -13,7 +13,6 @@ class CategoryChips extends StatelessWidget {
 
   final List<BookCategory> categories;
 
-  /// null = "الكل"
   final int? selectedId;
   final ValueChanged<int?> onSelected;
 

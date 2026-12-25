@@ -2,18 +2,26 @@ import 'package:bloc/bloc.dart';
 import 'package:safahat/core/errors/error_code.dart';
 import 'package:safahat/core/errors/remote_excpetions.dart';
 import 'package:safahat/core/state/state_value.dart';
-import 'package:safahat/features/orders/data/datasources/orders_api_service.dart';
-import 'package:safahat/features/orders/data/model/order_model.dart';
 import 'package:safahat/features/orders/domain/entities/order.dart';
 import 'package:safahat/features/orders/domain/entities/order_status.dart';
+import 'package:safahat/features/orders/domain/usecases/get_orders.dart';
+import 'package:safahat/features/orders/domain/usecases/update_order_status.dart';
+import 'package:safahat/features/orders/domain/usecases/update_payment_status.dart';
 import 'orders_states.dart';
 
 class OrdersCubit extends Cubit<OrdersState> {
-  OrdersCubit({required OrdersApiService orderApiService})
-      : _api = orderApiService,
+  OrdersCubit({
+    required GetOrders getOrders,
+    required UpdateOrderStatus updateOrderStatus,
+    required UpdatePaymentStatus updatePayment,
+  })  : _getOrders = getOrders,
+        _updateOrderStatus = updateOrderStatus,
+        _updatePayment = updatePayment,
         super(const OrdersState());
 
-  final OrdersApiService _api;
+  final GetOrders _getOrders;
+  final UpdateOrderStatus _updateOrderStatus;
+  final UpdatePaymentStatus _updatePayment;
 
   String _msg(Object e) => e is RemoteExceptions
       ? e.errorMsg
@@ -22,7 +30,7 @@ class OrdersCubit extends Cubit<OrdersState> {
   Future<void> load() async {
     emit(state.copyWith(loadState: StateValue.loading));
     try {
-      final orders = await _api.getOrders();
+      final orders = await _getOrders();
       if (isClosed) return;
       emit(state.copyWith(loadState: StateValue.loaded, orders: orders));
     } catch (e) {
@@ -49,7 +57,7 @@ class OrdersCubit extends Cubit<OrdersState> {
   Future<void> updateStatus(Order order, OrderStatus status) {
     return _runAction(
       order.id,
-      () => _api.updateStatus(orderId: order.id, status: status),
+      () => _updateOrderStatus(orderId: order.id, status: status),
     );
   }
 
@@ -57,7 +65,7 @@ class OrdersCubit extends Cubit<OrdersState> {
   Future<void> updatePaymentStatus(Order order, PaymentStatus status) {
     return _runAction(
       order.id,
-      () => _api.updatePaymentStatus(orderId: order.id, status: status),
+      () => _updatePayment(orderId: order.id, status: status),
     );
   }
 
@@ -65,7 +73,7 @@ class OrdersCubit extends Cubit<OrdersState> {
 
   Future<void> _runAction(
     int orderId,
-    Future<OrderModel> Function() request,
+    Future<Order> Function() request,
   ) async {
     emit(state.copyWith(updatingOrderId: orderId, clearAction: true));
     try {

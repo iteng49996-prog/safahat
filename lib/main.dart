@@ -35,7 +35,6 @@ ThemeData _buildTheme(Brightness brightness) {
   final isDark = brightness == Brightness.dark;
   final colors = isDark ? AppColors.dark : AppColors.light;
 
-  // هي الألوان بتاخدها تلقائياً النوافذ والـ sheets والـ SnackBar وغيرها.
   final scheme = ColorScheme.fromSeed(
     seedColor: appPrimaryColor600,
     brightness: brightness,
@@ -79,11 +78,11 @@ class MyApp extends StatelessWidget {
           darkTheme: _buildTheme(Brightness.dark),
           themeMode: themeMode,
           initialRoute: initialRoute,
-          // بدونها Flutter بيفتح صفحة "No route defined" تحت الشاشة الأولى.
+
           onGenerateInitialRoutes: (name) =>
               [onGenerateRoute(RouteSettings(name: name))!],
           onGenerateRoute: onGenerateRoute,
-          // أيقونات شريط الحالة: فاتحة بالداكن وغامقة بالفاتح.
+
           builder: (context, child) {
             final isDark = Theme.of(context).brightness == Brightness.dark;
             return AnnotatedRegion<SystemUiOverlayStyle>(

@@ -1,15 +1,15 @@
 import 'package:bloc/bloc.dart';
 import 'package:safahat/core/errors/error_code.dart';
 import 'package:safahat/core/errors/remote_excpetions.dart';
-import 'package:safahat/core/services/api/home_api_service.dart';
+import 'package:safahat/features/home/domain/repositories/home_repository.dart';
 import 'home_states.dart';
 
 class HomeCubit extends Cubit<HomeState> {
-  HomeCubit({required HomeApiService homeApiService})
-      : _api = homeApiService,
+  HomeCubit({required HomeRepository repository})
+      : _repository = repository,
         super(const HomeState());
 
-  final HomeApiService _api;
+  final HomeRepository _repository;
 
   String _msg(Object e) => e is RemoteExceptions
       ? e.errorMsg
@@ -23,7 +23,7 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> loadUser() async {
     emit(state.copyWith(userState: StateValue.loading));
     try {
-      final user = await _api.getMe();
+      final user = await _repository.getMe();
       if (isClosed) return;
       emit(state.copyWith(userState: StateValue.loaded, user: user));
     } catch (_) {
@@ -35,7 +35,7 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> loadCategories() async {
     emit(state.copyWith(categoriesState: StateValue.loading));
     try {
-      final categories = await _api.getCategories();
+      final categories = await _repository.getCategories();
       if (isClosed) return;
       emit(state.copyWith(
         categoriesState: StateValue.loaded,
@@ -53,7 +53,7 @@ class HomeCubit extends Cubit<HomeState> {
       emit(state.copyWith(booksState: StateValue.loading));
     }
     try {
-      final books = await _api.getBooks();
+      final books = await _repository.getBooks();
       if (isClosed) return;
       emit(state.copyWith(booksState: StateValue.loaded, books: books));
     } catch (e) {

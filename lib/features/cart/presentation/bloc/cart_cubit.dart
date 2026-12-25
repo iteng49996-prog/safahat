@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:safahat/core/errors/error_code.dart';
 import 'package:safahat/core/errors/remote_excpetions.dart';
-import 'package:safahat/features/orders/data/datasources/orders_api_service.dart';
+import 'package:safahat/features/orders/domain/usecases/create_order.dart';
 import 'package:safahat/core/state/state_value.dart';
 import 'package:safahat/features/cart/domain/entities/cart_item.dart';
 import 'package:safahat/features/home/domain/entities/book.dart';
@@ -10,11 +10,11 @@ import 'cart_states.dart';
 
 /// الطلبية المؤقتة قبل ما تنرسل للباك
 class CartCubit extends Cubit<CartState> {
-  CartCubit({required OrdersApiService orderApiService})
-      : _api = orderApiService,
+  CartCubit({required CreateOrder createOrder})
+      : _createOrder = createOrder,
         super(const CartState());
 
-  final OrdersApiService _api;
+  final CreateOrder _createOrder;
 
   String _msg(Object e) => e is RemoteExceptions
       ? e.errorMsg
@@ -61,7 +61,7 @@ class CartCubit extends Cubit<CartState> {
 
     emit(state.copyWith(submitState: StateValue.loading));
     try {
-      final order = await _api.createOrder(
+      final order = await _createOrder(
         items: [
           for (final item in state.items)
             {
