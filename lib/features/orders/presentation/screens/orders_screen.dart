@@ -14,7 +14,7 @@ import 'package:safahat/features/cart/presentation/widgets/cart_aware_user_heade
 import 'package:safahat/features/orders/presentation/widgets/order_card.dart';
 import 'package:safahat/features/orders/presentation/widgets/orders_filter_bar.dart';
 
-/// تبويب "طلباتي" (نفس اسم الكلاس القديم حتى ما نعدّل main_layout)
+
 class OrdersScreen extends StatelessWidget {
   const OrdersScreen({super.key});
 
@@ -38,7 +38,7 @@ class _OrdersViewState extends State<_OrdersView> {
   @override
   void initState() {
     super.initState();
-    // أول ما تنفتح الصفحة نجيب الطلبات من الباك
+
     context.read<OrdersCubit>().load();
   }
 

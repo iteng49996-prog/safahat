@@ -34,7 +34,7 @@ class HomeRepositoryImpl implements HomeRepository {
     } catch (_) {
       final cached = await _local.getBooks();
       if (cached != null) return cached;
-      rethrow; // ما في نت وما في كاش
+      rethrow;
     }
   }
 

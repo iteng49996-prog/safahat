@@ -4,6 +4,7 @@ import 'package:safahat/features/cart/presentation/screens/cart_screen.dart';
 import '../../features/auth/presentation/bloc/auth_cubit.dart';
 import '../../features/auth/presentation/login/screens/login_screen.dart';
 import '../../features/auth/presentation/register/screens/register_screen.dart';
+import '../../features/cart/presentation/screens/order_success_screen.dart';
 import '../../features/home/domain/entities/book.dart';
 import '../../features/home/presentation/bloc/home_cubit.dart';
 import '../../features/home/presentation/screens/book_details_screen.dart';
@@ -21,8 +22,10 @@ abstract class Routes
   static const String homepage = "/home_page";
 
   static const String bookDetails = "/book_details";
+
   static const String cart = "/cart";
 
+  static const orderSuccess = '/order-success';
 
   /// auth related
   static const String register = "/auth/register";
@@ -69,6 +72,12 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
           child: const MainLayoutScreen(),
         ),
         settings: settings,
+      );
+
+    case Routes.orderSuccess:
+      final orderId = settings.arguments as int;
+      return MaterialPageRoute(
+        builder: (_) => OrderSuccessScreen(orderId: orderId),
       );
 
     case Routes.bookDetails:

@@ -5,7 +5,7 @@ import 'package:safahat/core/errors/remote_excpetions.dart';
 import 'package:safahat/features/orders/data/model/order_model.dart';
 import 'package:safahat/features/orders/domain/entities/order_status.dart';
 
-/// كل طلبات الطلبات مع الباك اند (خدمة وحدة للطلبات والطلبية)
+
 class OrdersApiService {
   OrdersApiService(this._dio);
 
@@ -13,7 +13,7 @@ class OrdersApiService {
 
   static final Options _auth = Options(extra: {'requiresToken': true});
 
-  /// المستعير يشوف طلباته، والمالك يشوف كل الطلبات (الباك بيحدد حسب الدور)
+
   Future<List<OrderModel>> getOrders() async {
     try {
       final res = await _dio.get('/orders', options: _auth);
@@ -25,7 +25,7 @@ class OrdersApiService {
     }
   }
 
-  /// items: [{'book_id': 1, 'quantity': 1, 'return_date': '2027-01-25'}]
+
   Future<OrderModel> createOrder({
     required List<Map<String, dynamic>> items,
     String? paymentInfo,
@@ -39,7 +39,6 @@ class OrdersApiService {
           'items': items,
           if (paymentInfo != null && paymentInfo.isNotEmpty)
             'payment_info': paymentInfo,
-          // الباك الحالي ما عنده أعمدة للعنوان والملاحظات فبيتجاهلهم
           if (address != null && address.isNotEmpty) 'address': address,
           if (notes != null && notes.isNotEmpty) 'notes': notes,
         },
@@ -51,7 +50,7 @@ class OrdersApiService {
     }
   }
 
-  /// PATCH /orders/{id}/status
+
   Future<OrderModel> updateStatus({
     required int orderId,
     required OrderStatus status,
@@ -68,7 +67,7 @@ class OrdersApiService {
     }
   }
 
-  /// PATCH /orders/{id}/payment-status (المالك فقط)
+
   Future<OrderModel> updatePaymentStatus({
     required int orderId,
     required PaymentStatus status,
@@ -85,7 +84,7 @@ class OrdersApiService {
     }
   }
 
-  /// أخطاء الـ validation من الباك بشكل errors: {field: [رسالة]}
+
   RemoteExceptions _handle(Object e) {
     if (e is DioException) {
       final data = e.response?.data;

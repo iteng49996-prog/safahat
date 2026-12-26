@@ -5,7 +5,6 @@ import 'package:safahat/features/home/domain/entities/book.dart';
 import 'package:safahat/features/home/presentation/utils/price_formatter.dart';
 import 'package:safahat/features/home/presentation/widgets/book_cover.dart';
 
-/// بطاقة كتاب في شبكة المفضلة (مطابقة للتصميم)
 class FavoriteBookCard extends StatelessWidget {
   const FavoriteBookCard({
     super.key,

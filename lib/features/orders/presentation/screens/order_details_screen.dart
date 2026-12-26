@@ -12,13 +12,13 @@ import 'package:safahat/features/orders/presentation/utils/order_date_formatter.
 import 'package:safahat/features/orders/presentation/widgets/order_chips.dart';
 import 'package:safahat/features/orders/presentation/widgets/order_status_timeline.dart';
 
-/// البيانات اللي بتنمرر لصفحة التفاصيل
+
 class OrderDetailsArgs {
   const OrderDetailsArgs({required this.order, required this.isOwner});
 
   final Order order;
 
-  /// المالك يحدّث الحالة والدفع، والمستعير يأكد الاستلام بس
+
   final bool isOwner;
 }
 
@@ -59,9 +59,7 @@ class _OrderDetailsView extends StatelessWidget {
             context.read<OrdersCubit>().clearActionMessage();
           },
           builder: (context, state) {
-            // أحدث نسخة من الطلب بعد أي تحديث
-            // ما نستعمل orElse هون: الـ list runtime type بيكون OrderModel
-            // وهاد بيسبب خطأ نوع مع دالة orElse.
+
             final matches = state.orders.where((o) => o.id == args.order.id);
             final order = matches.isEmpty ? args.order : matches.first;
             final isUpdating = state.updatingOrderId == order.id;
@@ -108,7 +106,7 @@ class _OrderDetailsView extends StatelessWidget {
   }
 }
 
-/// الأعلى: تاريخ الطلب + شارة الحالة
+
 class _TopBar extends StatelessWidget {
   const _TopBar({required this.order});
 
@@ -149,7 +147,7 @@ class _TopBar extends StatelessWidget {
   }
 }
 
-/// "الكتب (N)" + كل كتاب مع موعد إرجاعه (مطابق للتصميم)
+
 class _BooksSection extends StatelessWidget {
   const _BooksSection({required this.order});
 
@@ -232,7 +230,7 @@ class _BooksSection extends StatelessWidget {
   }
 }
 
-/// سطر معلومات: أيقونة + عنوان + قيمة
+
 class _InfoLine extends StatelessWidget {
   const _InfoLine({required this.icon, required this.title, required this.value});
 
@@ -285,7 +283,7 @@ class _InfoLine extends StatelessWidget {
   }
 }
 
-/// موقع التوصيل (الباك بيخزن الإحداثيات بس، ما في نص عنوان)
+
 class _LocationRow extends StatelessWidget {
   const _LocationRow({required this.order});
 
@@ -303,7 +301,7 @@ class _LocationRow extends StatelessWidget {
   }
 }
 
-/// الدفع + حالة الدفع (المالك يقدر يبدّلها)
+
 class _PaymentRow extends StatelessWidget {
   const _PaymentRow({required this.order, required this.isOwner});
 
@@ -331,7 +329,7 @@ class _PaymentRow extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(right: 20),
+                padding: const EdgeInsets.only(right: 20,left: 20),
                 child: PaymentStatusChip(paid: paid),
               ),
             ],
@@ -366,7 +364,7 @@ class _PaymentRow extends StatelessWidget {
   }
 }
 
-/// الإجمالي (بنفس الصف اللي بالتصميم)
+
 class _TotalRow extends StatelessWidget {
   const _TotalRow({required this.order});
 
@@ -405,9 +403,7 @@ class _TotalRow extends StatelessWidget {
   }
 }
 
-/// الزر السفلي:
-/// - المستعير: "تأكيد الاستلام" لما الطلب "تم الإرسال"
-/// - المالك: ينقل الطلب للمرحلة اللي بعدها
+
 class _ActionBar extends StatelessWidget {
   const _ActionBar({
     required this.order,
@@ -471,7 +467,7 @@ class _ActionBar extends StatelessWidget {
   }
 }
 
-/// زر متدرّج مع أيقونة صح (مثل التصميم)
+
 class _GradientActionButton extends StatelessWidget {
   const _GradientActionButton({
     required this.text,
@@ -530,7 +526,6 @@ class _GradientActionButton extends StatelessWidget {
   }
 }
 
-/// زر معطّل (نفس شكل زر "غير متوفر حالياً")
 class _DisabledButton extends StatelessWidget {
   const _DisabledButton({required this.text});
 

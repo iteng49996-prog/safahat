@@ -63,7 +63,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     phoneController: _phoneController,
                     passwordController: _passwordController,
                     onForgotPassword: () {
-                      // TODO: شاشة نسيت كلمة المرور (مو مطلوبة بمتطلبات المشروع)
+
                     },
                   ),
                   const SizedBox(height: 24),

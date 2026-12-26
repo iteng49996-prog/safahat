@@ -6,7 +6,7 @@ class ThemeCubit extends Cubit<ThemeMode> {
   ThemeCubit(super.initial);
 
   Future<void> setMode(ThemeMode mode) async {
-    emit(mode);                      // الواجهة بتتغير فوراً
-    await ThemePrefs.saveMode(mode); // وبعدين نحفظ
+    emit(mode);
+    await ThemePrefs.saveMode(mode);
   }
 }

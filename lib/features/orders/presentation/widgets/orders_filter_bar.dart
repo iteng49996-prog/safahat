@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/features/orders/presentation/bloc/orders_states.dart';
 
-/// حقل البحث: "ابحث باسم الكتاب أو المؤلف"
+
 class OrdersSearchField extends StatelessWidget {
   const OrdersSearchField({super.key, required this.onChanged});
 
@@ -54,7 +54,7 @@ class OrdersSearchField extends StatelessWidget {
   }
 }
 
-/// تبويبين: الطلبات الحالية (يمين) / الأرشيف (يسار) - الصفحة RTL
+
 class OrdersTabs extends StatelessWidget {
   const OrdersTabs({
     super.key,

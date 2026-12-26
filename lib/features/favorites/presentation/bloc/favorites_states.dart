@@ -7,11 +7,11 @@ class FavoritesState extends Equatable {
     this.searchQuery = '',
   });
 
-  /// الكتب المفضلة (بالترتيب اللي انضافت فيه)
+
   final List<Book> books;
   final String searchQuery;
 
-  /// الكتب بعد البحث بالعنوان أو المؤلف
+
   List<Book> get visibleBooks {
     final q = searchQuery.trim().toLowerCase();
     if (q.isEmpty) return books;

@@ -5,11 +5,11 @@ import 'package:safahat/features/profile/presentation/widgets/logout_button.dart
 import 'package:safahat/features/profile/presentation/widgets/profile_header_section.dart';
 import 'package:safahat/features/profile/presentation/widgets/profile_menu_card.dart';
 import 'package:safahat/features/profile/presentation/widgets/profile_menu_item.dart';
-
 import '../../../../core/routing/routing.dart';
 import '../../../../core/theme/theme_cubit.dart';
 import '../../../auth/presentation/bloc/auth_cubit.dart';
 import '../../../auth/presentation/bloc/auth_states.dart';
+import '../../../favorites/presentation/bloc/favorites_store.dart';
 import '../../../home/presentation/bloc/home_cubit.dart';
 import '../../../home/presentation/bloc/home_states.dart';
 import '../utils/phone_display.dart';
@@ -98,6 +98,7 @@ class ProfileScreen extends StatelessWidget {
                     listenWhen: (p, c) => p.logoutState != c.logoutState,
                     listener: (context, state) {
                       if (state.logoutState == StateValue.loaded) {
+                        favoritesCubit.clear();
                         Navigator.pushNamedAndRemoveUntil(
                           context,
                           Routes.login,

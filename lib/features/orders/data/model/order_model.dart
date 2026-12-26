@@ -2,7 +2,7 @@ import 'package:safahat/features/home/data/model/book_model.dart';
 import 'package:safahat/features/orders/domain/entities/order.dart';
 import 'package:safahat/features/orders/domain/entities/order_status.dart';
 
-/// تحويل JSON الطلب القادم من /orders
+
 class OrderModel extends Order {
   const OrderModel({
     required super.id,

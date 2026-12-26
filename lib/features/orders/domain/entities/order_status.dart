@@ -1,4 +1,4 @@
-/// حالة تنفيذ الطلب. القيم نفسها بالباك: preparing -> shipped -> received
+
 enum OrderStatus {
   preparing('preparing', 'قيد التحضير'),
   shipped('shipped', 'تم الإرسال'),
@@ -6,10 +6,8 @@ enum OrderStatus {
 
   const OrderStatus(this.apiValue, this.label);
 
-  /// القيمة اللي بتنبعت للباك
   final String apiValue;
 
-  /// النص اللي بيظهر بالتطبيق
   final String label;
 
   static OrderStatus fromApi(String value) {
@@ -19,7 +17,7 @@ enum OrderStatus {
     );
   }
 
-  /// الحالة اللي بعدها (نفس منطق الباك)
+
   OrderStatus? get next => switch (this) {
         OrderStatus.preparing => OrderStatus.shipped,
         OrderStatus.shipped => OrderStatus.received,
@@ -27,7 +25,7 @@ enum OrderStatus {
       };
 }
 
-/// حالة الدفع. المالك بس بيغيّرها.
+
 enum PaymentStatus {
   unpaid('unpaid', 'غير مدفوع'),
   paid('paid', 'مدفوع');

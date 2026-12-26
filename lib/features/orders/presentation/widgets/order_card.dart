@@ -6,7 +6,7 @@ import 'package:safahat/features/orders/domain/entities/order_status.dart';
 import 'package:safahat/features/orders/presentation/utils/order_date_formatter.dart';
 import 'order_chips.dart';
 
-/// بطاقة الطلب في "الطلبات الحالية" (مطابقة لتصميم الصورة)
+
 class OrderCard extends StatelessWidget {
   const OrderCard({super.key, required this.order, required this.onTap});
 
@@ -20,7 +20,7 @@ class OrderCard extends StatelessWidget {
     final covers = order.items.take(3).toList();
     final extra = order.items.length - covers.length;
 
-    // أقرب موعد إرجاع
+
     int? nearestDays;
     for (final item in order.items) {
       final d = item.daysLeft;

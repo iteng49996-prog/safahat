@@ -31,7 +31,6 @@ class BookDetailsInfo extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // العنوان + السعر
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

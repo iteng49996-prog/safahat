@@ -1,0 +1,50 @@
+import 'package:flutter/material.dart';
+import '../../../../core/resources/colors_and_styles.dart';
+
+class CartHeader extends StatelessWidget {
+  const CartHeader({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return Container(
+      decoration: BoxDecoration(
+        gradient: buildGradient(
+          [colors.headerTop, colors.headerBottom],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 8, 20, 18),
+          child: Row(
+            children: [
+              IconButton(
+                onPressed: () => Navigator.pop(context),
+                icon: const Icon(Icons.arrow_forward_ios_rounded,
+                    color: Colors.white, size: 20),
+              ),
+              Text(
+                'طلبيتي',
+                style: mainTextStyle.copyWith(
+                  fontSize: 20,
+                  color: Colors.white,
+                ),
+              ),
+              const Spacer(),
+              if (count > 0)
+                Text(
+                  '$count كتب',
+                  style: smallTextStyle.copyWith(color: Colors.white70),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

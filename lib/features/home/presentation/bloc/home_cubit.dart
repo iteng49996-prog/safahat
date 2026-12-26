@@ -15,7 +15,6 @@ class HomeCubit extends Cubit<HomeState> {
       ? e.errorMsg
       : ErrorCode.APP_ERROR.getLocalizedMessage();
 
-  /// تحميل كل شي مع بعض. كل جزء بيفشل لحاله بدون ما يأثر على الباقي.
   Future<void> load() async {
     await Future.wait([loadUser(), loadCategories(), loadBooks()]);
   }
@@ -48,7 +47,6 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   Future<void> loadBooks() async {
-    // ما نعرض تحميل إذا في كتب ظاهرة (مثل السحب للتحديث).
     if (state.books.isEmpty) {
       emit(state.copyWith(booksState: StateValue.loading));
     }

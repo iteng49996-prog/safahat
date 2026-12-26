@@ -8,7 +8,6 @@ import 'package:safahat/features/home/domain/entities/book.dart';
 import 'package:safahat/features/orders/presentation/utils/order_date_formatter.dart';
 import 'cart_states.dart';
 
-/// الطلبية المؤقتة قبل ما تنرسل للباك
 class CartCubit extends Cubit<CartState> {
   CartCubit({required CreateOrder createOrder})
       : _createOrder = createOrder,
@@ -20,8 +19,6 @@ class CartCubit extends Cubit<CartState> {
       ? e.errorMsg
       : ErrorCode.APP_ERROR.getLocalizedMessage();
 
-  /// زر "إضافة إلى الطلبية" بصفحة الكتاب.
-  /// بيرجّع رسالة قصيرة تنعرض للمستخدم.
   String addBook(Book book) {
     if (!book.isAvailable) return 'هذا الكتاب غير متوفر حالياً';
     if (state.items.any((i) => i.book.id == book.id)) {
@@ -37,7 +34,6 @@ class CartCubit extends Cubit<CartState> {
     ));
   }
 
-  /// موعد الإرجاع لكل كتاب بشكل منفصل
   void setReturnDate(int bookId, DateTime date) {
     emit(state.copyWith(items: [
       for (final item in state.items)
@@ -45,12 +41,11 @@ class CartCubit extends Cubit<CartState> {
     ]));
   }
 
-  /// إرسال الطلب للباك
+
   Future<void> submitOrder({String address = '', String notes = ''}) async {
     if (state.items.isEmpty || state.isSubmitting) return;
 
     if (!state.allHaveReturnDate) {
-      // حتى تنعرض الرسالة كل مرة، مو أول مرة بس.
       emit(state.copyWith(submitState: StateValue.init));
       emit(state.copyWith(
         submitState: StateValue.error,
@@ -89,6 +84,5 @@ class CartCubit extends Cubit<CartState> {
     }
   }
 
-  /// تنظيف رقم الطلب بعد ما الصفحة تنتقل (حتى ما تنفتح مرتين)
   void clearCreatedOrder() => emit(state.copyWith(clearCreatedOrder: true));
 }

@@ -32,7 +32,6 @@ class AuthInterceptor extends Interceptor {
     final token = await _tokenStorage.getAccessToken();
     debugPrint("Token :   "+ token.toString());
 
-    // ما في توكن: ما منبعت الطلب أصلاً (بدل ما يروح للسيرفر بدون مصادقة).
     if (token == null || token.isEmpty) {
       handler.reject(
         DioException(
@@ -45,7 +44,6 @@ class AuthInterceptor extends Interceptor {
       return;
     }
 
-    // أثناء الخروج: بس طلب الخروج نفسه مسموح.
     final isLogout = options.extra['isLogout'] == true;
     if (!isLogout && (isSessionClosing?.call() ?? false)) {
       handler.reject(

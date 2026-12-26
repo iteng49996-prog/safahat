@@ -3,7 +3,7 @@ import 'package:safahat/core/state/state_value.dart';
 import 'package:safahat/features/home/presentation/utils/search_normalizer.dart';
 import 'package:safahat/features/orders/domain/entities/order.dart';
 
-/// تبويبات الصفحة
+
 enum OrdersTab { current, archive }
 
 class OrdersState extends Equatable {
@@ -20,16 +20,16 @@ class OrdersState extends Equatable {
   final StateValue loadState;
   final String loadMessage;
 
-  /// كل الطلبات من الباك (قبل الفلترة)
+
   final List<Order> orders;
 
   final OrdersTab tab;
   final String searchQuery;
 
-  /// الطلب اللي قاعد يتحدّث (لعرض مؤشر التحميل على الزر)
+
   final int? updatingOrderId;
 
-  /// رسالة خطأ من عملية تحديث (تنعرض مرة وحدة)
+
   final String? actionMessage;
 
   String get _query => normalizeSearch(searchQuery).replaceAll('#', '');
@@ -38,7 +38,7 @@ class OrdersState extends Equatable {
       normalizeSearch(item.book.title).contains(q) ||
       normalizeSearch(item.book.author).contains(q);
 
-  /// الطلبات الحالية (غير المستلمة) مع البحث برقم الطلب أو اسم الكتاب
+
   List<Order> get currentOrders {
     final q = _query;
     return orders.where((o) {
@@ -48,7 +48,6 @@ class OrdersState extends Equatable {
     }).toList();
   }
 
-  /// الأرشيف: كل كتاب مستلم كسطر مستقل (مثل التصميم)
   List<(Order, OrderItem)> get archivedItems {
     final q = _query;
     final result = <(Order, OrderItem)>[];

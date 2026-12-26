@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safahat/core/prefs/splash_prefs.dart';
-
-
 import 'core/di/injection.dart';
 import 'core/prefs/theme_prefs.dart';
 import 'core/resources/colors_and_styles.dart';
@@ -44,13 +42,13 @@ ThemeData _buildTheme(Brightness brightness) {
     surface: colors.card,
     onSurface: colors.textPrimary,
     onSurfaceVariant: colors.textGrey,
-    surfaceContainerLow: colors.card, // BottomSheet
+    surfaceContainerLow: colors.card,
     surfaceContainer: colors.card,
-    surfaceContainerHigh: colors.card, // Dialog
+    surfaceContainerHigh: colors.card,
     outline: colors.outline,
     outlineVariant: colors.border,
     error: colors.error,
-    inverseSurface: isDark ? colors.iconBackground : appNavyColor, // SnackBar
+    inverseSurface: isDark ? colors.iconBackground : appNavyColor,
     onInverseSurface: isDark ? colors.textPrimary : appWhiteColor,
   );
 

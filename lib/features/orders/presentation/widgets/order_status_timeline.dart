@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/features/orders/domain/entities/order_status.dart';
 
-/// الخط الزمني: تم تجهيز الطلب -> تم الإرسال -> مستلمة
+
 class OrderStatusTimeline extends StatelessWidget {
   const OrderStatusTimeline({super.key, required this.status});
 

@@ -8,7 +8,7 @@ import 'package:safahat/features/home/data/model/category_model.dart';
 import 'package:safahat/features/home/domain/entities/book.dart';
 import 'package:safahat/features/home/domain/entities/book_category.dart';
 
-/// الكاش المحلي: آخر نسخة من المستخدم والكتب والتصنيفات.
+
 class HomeLocalDataSource {
   static const _userKey = 'cached_user';
   static const _booksKey = 'cached_books';
@@ -23,7 +23,7 @@ class HomeLocalDataSource {
     return list == null ? null : UserModel.fromJson(list.first);
   }
 
-  /// عند تسجيل الخروج أو الدخول، حتى ما يشوف حساب بيانات حساب تاني.
+
   Future<void> clearUser() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_userKey);
@@ -32,7 +32,7 @@ class HomeLocalDataSource {
   Future<void> saveBooks(List<Book> books) => _save(_booksKey, [
         for (final b in books)
           {
-            // نفس شكل JSON السيرفر، حتى نقرأه بـ fromJson.
+
             'id': b.id,
             'category_id': b.categoryId,
             'category': {'name': b.categoryName},
@@ -49,7 +49,6 @@ class HomeLocalDataSource {
         for (final c in categories) {'id': c.id, 'name': c.name},
       ]);
 
-  /// بترجع null إذا ما في نسخة محفوظة.
   Future<List<Book>?> getBooks() async {
     final list = await _read(_booksKey);
     return list?.map<Book>(BookModel.fromJson).toList();

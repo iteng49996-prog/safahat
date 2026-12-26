@@ -9,11 +9,11 @@ import 'package:safahat/features/home/presentation/bloc/home_cubit.dart';
 import 'package:safahat/features/home/presentation/bloc/home_states.dart';
 import 'package:safahat/features/home/presentation/widgets/book_card.dart';
 import 'package:safahat/features/home/presentation/widgets/category_chips.dart';
-import 'package:safahat/core/widget/user_header.dart';
 import 'package:safahat/features/home/presentation/widgets/home_search_bar.dart';
 
 import '../../../../core/routing/routing.dart';
 import '../../../../core/widget/skeleton.dart';
+import '../../../cart/presentation/widgets/cart_aware_user_header.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -23,7 +23,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // المفضلة مشتركة مع شاشة المفضلة وصفحة الكتاب (نفس الـ cubit).
+
   void _toggleFavorite(Book book) => favoritesCubit.toggle(book);
 
   @override
@@ -88,10 +88,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
         return Column(
           children: [
-            // TODO: عداد السلة والإشعارات لما تجهز ميزاتهم.
-            UserHeader(
+            CartAwareUserHeader(
               userName: state.user?.name ?? '',
-              onCartTap: () {},
               onNotificationsTap: () {},
             ),
             Expanded(

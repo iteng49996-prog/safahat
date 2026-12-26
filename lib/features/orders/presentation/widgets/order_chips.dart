@@ -34,13 +34,13 @@ class _Pill extends StatelessWidget {
   }
 }
 
-/// قيد التحضير (أصفر) / تم الإرسال (أزرق) / مستلمة (أخضر)
+
 class OrderStatusChip extends StatelessWidget {
   const OrderStatusChip({super.key, required this.status, this.label});
 
   final OrderStatus status;
 
-  /// نص مخصص (مثلاً "تم الإرجاع" بالأرشيف)
+
   final String? label;
 
   @override
@@ -65,7 +65,7 @@ class OrderStatusChip extends StatelessWidget {
   }
 }
 
-/// مدفوع (أخضر) / غير مدفوع (أحمر)
+
 class PaymentStatusChip extends StatelessWidget {
   const PaymentStatusChip({super.key, required this.paid});
 

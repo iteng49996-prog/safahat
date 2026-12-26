@@ -1,7 +1,7 @@
 import 'package:safahat/features/home/domain/entities/book.dart';
 import 'order_status.dart';
 
-/// كتاب واحد داخل الطلب مع موعد إرجاعه
+
 class OrderItem {
   const OrderItem({
     required this.id,
@@ -15,7 +15,7 @@ class OrderItem {
   final int quantity;
   final DateTime returnDate;
 
-  /// الأيام المتبقية حتى الإرجاع (سالبة = متأخر)
+
   int get daysLeft {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
@@ -24,7 +24,7 @@ class OrderItem {
   }
 }
 
-/// طلب كامل
+
 class Order {
   const Order({
     required this.id,
@@ -48,11 +48,11 @@ class Order {
   final double? latitude;
   final double? longitude;
 
-  /// بيجوا بس لما المالك يشوف الطلب
+
   final String? borrowerName;
   final String? borrowerPhone;
 
-  /// الطلبات المستلمة بتروح للأرشيف
+
   bool get isArchived => status == OrderStatus.received;
 
   int get booksCount => items.length;
@@ -60,6 +60,6 @@ class Order {
   num get totalPrice =>
       items.fold<num>(0, (sum, item) => sum + item.book.price * item.quantity);
 
-  /// رقم الطلب بالشكل اللي بالتصميم: #1024
+
   String get displayNumber => '#$id';
 }

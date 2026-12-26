@@ -43,11 +43,10 @@ class OrdersCubit extends Cubit<OrdersState> {
 
   void search(String query) => emit(state.copyWith(searchQuery: query));
 
-  /// المستعير: تأكيد الاستلام
+
   Future<void> markAsReceived(Order order) =>
       updateStatus(order, OrderStatus.received);
 
-  /// المالك: نقل الطلب للمرحلة اللي بعدها
   Future<void> advanceStatus(Order order) {
     final next = order.status.next;
     if (next == null) return Future.value();
@@ -61,7 +60,6 @@ class OrdersCubit extends Cubit<OrdersState> {
     );
   }
 
-  /// المالك فقط
   Future<void> updatePaymentStatus(Order order, PaymentStatus status) {
     return _runAction(
       order.id,

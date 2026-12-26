@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
-/// حالة المفضلة الفاضية (مطابقة للتصميم)
 class FavoritesEmptyState extends StatelessWidget {
   const FavoritesEmptyState({super.key, this.onBrowseTap});
 
@@ -14,7 +13,6 @@ class FavoritesEmptyState extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // رسمة مبسطة بالأيقونات (الرسمة الأصلية صورة)
           SizedBox(
             width: 180,
             height: 150,

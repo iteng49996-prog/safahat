@@ -1,19 +1,20 @@
 import 'package:bloc/bloc.dart';
 import 'package:safahat/features/home/domain/entities/book.dart';
+import '../../data/datasources/local_favorites_datasource.dart';
 import 'favorites_states.dart';
-import 'favorites_storage.dart';
 
-/// إدارة المفضلة. محفوظة محلياً على الجهاز (الباك ما عنده endpoint للمفضلة).
 class FavoritesCubit extends Cubit<FavoritesState> {
-  FavoritesCubit() : super(const FavoritesState()) {
+  FavoritesCubit({required FavoritesLocalDataSource local})
+      : _local = local,
+        super(const FavoritesState()) {
     _load();
   }
 
-  /// يحمّل المفضلة المحفوظة عند فتح التطبيق
+  final FavoritesLocalDataSource _local;
+
   Future<void> _load() async {
-    final saved = await FavoritesStorage.load();
+    final saved = await _local.getFavorites();
     if (isClosed || saved.isEmpty) return;
-    // إذا المستخدم ضاف كتب قبل ما تنحمّل المفضلة، ما نمسحها
     final currentIds = state.books.map((b) => b.id).toSet();
     final merged = [
       ...saved.where((b) => !currentIds.contains(b.id)),
@@ -24,7 +25,6 @@ class FavoritesCubit extends Cubit<FavoritesState> {
 
   bool isFavorite(int bookId) => state.books.any((b) => b.id == bookId);
 
-  /// يضيف الكتاب إذا مو موجود، ويشيله إذا موجود
   void toggle(Book book) {
     if (isFavorite(book.id)) {
       remove(book.id);
@@ -43,5 +43,10 @@ class FavoritesCubit extends Cubit<FavoritesState> {
 
   void search(String query) => emit(state.copyWith(searchQuery: query));
 
-  void _save() => FavoritesStorage.save(state.books);
+  void _save() => _local.saveFavorites(state.books);
+
+  Future<void> clear() async {
+    emit(const FavoritesState());
+    await _local.clear();
+  }
 }

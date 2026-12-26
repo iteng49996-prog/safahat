@@ -3,6 +3,8 @@ import 'package:safahat/core/network/api_client.dart';
 import 'package:safahat/core/secure_storage/secure_storage_interface.dart';
 import 'package:safahat/core/secure_storage/token_storage_provider.dart';
 import '../../features/auth/presentation/bloc/auth_cubit.dart';
+import '../../features/favorites/data/datasources/local_favorites_datasource.dart';
+import '../../features/favorites/presentation/bloc/favorites_cubit.dart';
 import '../../features/home/data/datasource/home_local_data_source.dart';
 import '../../features/home/presentation/bloc/home_cubit.dart';
 import '../services/api/auth_api_service.dart';
@@ -34,16 +36,13 @@ void setupDI() {
   sl.registerFactory(() => HomeCubit(repository: sl()));
   sl.registerLazySingleton(() => OrdersApiService(sl<ApiClient>().dio));
 
-  // Repository
   sl.registerLazySingleton<OrdersRepository>(() => OrdersRepositoryImpl(sl()));
 
-  // Use cases
   sl.registerLazySingleton(() => GetOrders(sl()));
   sl.registerLazySingleton(() => CreateOrder(sl()));
   sl.registerLazySingleton(() => UpdateOrderStatus(sl()));
   sl.registerLazySingleton(() => UpdatePaymentStatus(sl()));
 
-  // نسخة وحدة: الطلبية والطلبات مشتركين بين كل الشاشات.
   sl.registerLazySingleton(() => CartCubit(createOrder: sl()));
   sl.registerLazySingleton(
     () => OrdersCubit(
@@ -52,4 +51,8 @@ void setupDI() {
       updatePayment: sl(),
     ),
   );
+
+  sl.registerLazySingleton(() => FavoritesLocalDataSource());
+  sl.registerLazySingleton(() => FavoritesCubit(local: sl()));
+
 }

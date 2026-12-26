@@ -30,7 +30,6 @@ class CategoryChips extends StatelessWidget {
     _ChipPalette(bg: Color(0xFF2A2D52), fg: Color(0xFFB1ADFF)),
   ];
 
-  // TODO(backend): لو الباك اند رجّع أيقونة للتصنيف، استخدمها بدل هذا الـ map.
   static const _icons = <String, IconData>{
     'روايات': Icons.auto_stories_rounded,
     'علوم': Icons.science_outlined,

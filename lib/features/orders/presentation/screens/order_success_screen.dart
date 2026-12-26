@@ -5,13 +5,13 @@ import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/core/widget/gradient_button.dart';
 import 'package:safahat/features/orders/presentation/bloc/orders_cubit.dart';
 
-/// شاشة نجاح إرسال الطلب (تصميم: تم إرسال طلبك بنجاح)
+
 class OrderSuccessScreen extends StatelessWidget {
   const OrderSuccessScreen({super.key, required this.orderId});
 
   final int orderId;
 
-  /// يرجع للصفحة الرئيسية ويفتح التبويب المطلوب (افتراضياً الرئيسية)
+
   void _backToRoot(BuildContext context, {int tab = 0}) {
     sl<OrdersCubit>().load();
     mainTabIndex.value = tab;

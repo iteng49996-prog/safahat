@@ -11,7 +11,7 @@ import 'package:safahat/features/orders/presentation/widgets/order_card.dart';
 import 'package:safahat/features/orders/presentation/widgets/orders_filter_bar.dart';
 import 'package:safahat/features/orders/presentation/screens/order_details_screen.dart';
 
-/// تبويب "طلباتي" بالتطبيق (بديل عن OrdersScreen placeholder)
+
 class OrdersListScreen extends StatelessWidget {
   const OrdersListScreen({super.key});
 
@@ -35,7 +35,7 @@ class _OrdersListViewState extends State<_OrdersListView> {
   @override
   void initState() {
     super.initState();
-    // أول ما تنفتح الصفحة نجيب الطلبات من الباك
+
     context.read<OrdersCubit>().load();
   }
 
@@ -87,7 +87,7 @@ class _OrdersListViewState extends State<_OrdersListView> {
   }
 }
 
-/// محتوى القائمة: تحميل / خطأ / فاضي / الطلبات
+
 class _OrdersBody extends StatelessWidget {
   const _OrdersBody({required this.state, required this.isOwner});
 

@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:safahat/core/errors/error_handler.dart';
 import 'package:safahat/features/auth/data/datasources/auth_endpoints.dart';
-import 'package:safahat/features/auth/data/model/user_model.dart'; // اضبطي المسار
-import 'package:safahat/features/auth/domain/entities/user.dart'; // اضبطي المسار
+import 'package:safahat/features/auth/domain/entities/user.dart';
+import 'package:safahat/features/auth/data/model/user_model.dart';
 import 'package:safahat/features/home/data/model/book_model.dart';
 import 'package:safahat/features/home/data/model/category_model.dart';
 import 'package:safahat/features/home/domain/entities/book.dart';
