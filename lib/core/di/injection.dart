@@ -2,10 +2,18 @@ import 'package:get_it/get_it.dart';
 import 'package:safahat/core/network/api_client.dart';
 import 'package:safahat/core/secure_storage/secure_storage_interface.dart';
 import 'package:safahat/core/secure_storage/token_storage_provider.dart';
+import '../../features/auth/data/repositories/auth_repository_impl.dart';
+import '../../features/auth/domain/repository/auth_repository.dart';
+import '../../features/auth/domain/usecases/login_user.dart';
+import '../../features/auth/domain/usecases/logout_user.dart';
+import '../../features/auth/domain/usecases/register_user.dart';
 import '../../features/auth/presentation/bloc/auth_cubit.dart';
 import '../../features/favorites/data/datasources/local_favorites_datasource.dart';
 import '../../features/favorites/presentation/bloc/favorites_cubit.dart';
 import '../../features/home/data/datasource/home_local_data_source.dart';
+import '../../features/home/domain/usecases/get_books.dart';
+import '../../features/home/domain/usecases/get_categories.dart';
+import '../../features/home/domain/usecases/get_me.dart';
 import '../../features/home/presentation/bloc/home_cubit.dart';
 import '../services/api/auth_api_service.dart';
 import '../services/api/home_api_service.dart';
@@ -27,13 +35,28 @@ void setupDI() {
   sl.registerLazySingleton<TokenStorage>(() => tokenStorage);
   sl.registerLazySingleton(() => ApiClient(sl()));
   sl.registerLazySingleton(() => AuthApiService(sl<ApiClient>().dio, sl(), sl()));
-  sl.registerFactory(() => AuthCubit(authApiService: sl()));
+
+
+  sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl()));
+  sl.registerLazySingleton(() => LoginUser(sl()));
+  sl.registerLazySingleton(() => RegisterUser(sl()));
+  sl.registerLazySingleton(() => LogoutUser(sl()));
+  sl.registerFactory(
+        () => AuthCubit(loginUser: sl(), registerUser: sl(), logoutUser: sl()),
+  );
+
   sl.registerLazySingleton(() => HomeApiService(sl<ApiClient>().dio));
   sl.registerLazySingleton(() => HomeLocalDataSource());
   sl.registerLazySingleton<HomeRepository>(
     () => HomeRepositoryImpl(sl(), sl()),
   );
-  sl.registerFactory(() => HomeCubit(repository: sl()));
+  sl.registerLazySingleton(() => GetMe(sl()));
+  sl.registerLazySingleton(() => GetBooks(sl()));
+  sl.registerLazySingleton(() => GetCategories(sl()));
+  sl.registerFactory(
+        () => HomeCubit(getMe: sl(), getBooks: sl(), getCategories: sl()),
+  );
+
   sl.registerLazySingleton(() => OrdersApiService(sl<ApiClient>().dio));
 
   sl.registerLazySingleton<OrdersRepository>(() => OrdersRepositoryImpl(sl()));

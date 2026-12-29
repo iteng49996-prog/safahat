@@ -1,2 +1,3 @@
 class ApiConstants {
-static const baseUrl = 'http://192.168.1.101:8000/api';}
+  static const baseUrl = 'http://127.0.0.1:8000/api';
+}

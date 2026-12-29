@@ -34,7 +34,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
 
   late final List<Widget> _pages = [
     const HomeScreen(),
-    // "تصفح الكتب" بالمفضلة الفاضية بيرجّع للرئيسية.
+
     FavoritesScreen(onBrowseTap: () => mainTabIndex.value = 0),
     const OrdersScreen(),
     const ProfileScreen(),

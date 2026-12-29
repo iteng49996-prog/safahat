@@ -1,15 +1,24 @@
 import 'package:bloc/bloc.dart';
 import 'package:safahat/core/errors/error_code.dart';
 import 'package:safahat/core/errors/remote_excpetions.dart';
-import 'package:safahat/core/services/api/auth_api_service.dart';
+import 'package:safahat/features/auth/domain/usecases/login_user.dart';
+import 'package:safahat/features/auth/domain/usecases/logout_user.dart';
+import 'package:safahat/features/auth/domain/usecases/register_user.dart';
 import 'auth_states.dart';
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit({required AuthApiService authApiService})
-      : _authApiService = authApiService,
+  AuthCubit({
+    required LoginUser loginUser,
+    required RegisterUser registerUser,
+    required LogoutUser logoutUser,
+  })  : _loginUser = loginUser,
+        _registerUser = registerUser,
+        _logoutUser = logoutUser,
         super(const AuthState());
 
-  final AuthApiService _authApiService;
+  final LoginUser _loginUser;
+  final RegisterUser _registerUser;
+  final LogoutUser _logoutUser;
 
   String _msg(Object e) => e is RemoteExceptions
       ? e.errorMsg
@@ -18,9 +27,8 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> login(String phone, String password) async {
     emit(state.copyWith(loginState: StateValue.loading));
     try {
-      final res =
-      await _authApiService.login(phone: phone, password: password);
-      emit(state.copyWith(loginState: StateValue.loaded, user: res.user));
+      final user = await _loginUser(phone: phone, password: password);
+      emit(state.copyWith(loginState: StateValue.loaded, user: user));
     } catch (e) {
       emit(state.copyWith(loginState: StateValue.error, loginMessage: _msg(e)));
     }
@@ -34,13 +42,13 @@ class AuthCubit extends Cubit<AuthState> {
   }) async {
     emit(state.copyWith(registerState: StateValue.loading));
     try {
-      final res = await _authApiService.register(
+      final user = await _registerUser(
         name: name,
         phone: phone,
         password: password,
         passwordConfirmation: passwordConfirmation,
       );
-      emit(state.copyWith(registerState: StateValue.loaded, user: res.user));
+      emit(state.copyWith(registerState: StateValue.loaded, user: user));
     } catch (e) {
       emit(state.copyWith(
           registerState: StateValue.error, registerMessage: _msg(e)));
@@ -51,7 +59,7 @@ class AuthCubit extends Cubit<AuthState> {
     if (state.logoutState == StateValue.loading) return;
     emit(state.copyWith(logoutState: StateValue.loading));
     try {
-      await _authApiService.logout();
+      await _logoutUser();
       if (isClosed) return;
       emit(state.copyWith(logoutState: StateValue.loaded));
     } catch (e) {
