@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/prefs/splash_prefs.dart';
 import 'core/di/injection.dart';
 import 'core/prefs/theme_prefs.dart';
@@ -11,6 +12,7 @@ import 'core/theme/theme_cubit.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await ScreenUtil.ensureScreenSize();
 
   final seen = await SplashPrefs.hasSeenOnboarding();
   final loggedIn = await tokenStorage.hasAccessToken();
@@ -67,32 +69,36 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ThemeCubit, ThemeMode>(
-      builder: (context, themeMode) {
-        return MaterialApp(
-          title: 'صفحات',
-          debugShowCheckedModeBanner: false,
-          theme: _buildTheme(Brightness.light),
-          darkTheme: _buildTheme(Brightness.dark),
-          themeMode: themeMode,
-          initialRoute: initialRoute,
+    return ScreenUtilInit(
+      designSize: const Size(390, 844),
+      minTextAdapt: true,
+      builder: (_, __) => BlocBuilder<ThemeCubit, ThemeMode>(
+        builder: (context, themeMode) {
+          return MaterialApp(
+            title: 'صفحات',
+            debugShowCheckedModeBanner: false,
+            theme: _buildTheme(Brightness.light),
+            darkTheme: _buildTheme(Brightness.dark),
+            themeMode: themeMode,
+            initialRoute: initialRoute,
 
-          onGenerateInitialRoutes: (name) =>
-              [onGenerateRoute(RouteSettings(name: name))!],
-          onGenerateRoute: onGenerateRoute,
+            onGenerateInitialRoutes: (name) =>
+                [onGenerateRoute(RouteSettings(name: name))!],
+            onGenerateRoute: onGenerateRoute,
 
-          builder: (context, child) {
-            final isDark = Theme.of(context).brightness == Brightness.dark;
-            return AnnotatedRegion<SystemUiOverlayStyle>(
-              value: (isDark
-                      ? SystemUiOverlayStyle.light
-                      : SystemUiOverlayStyle.dark)
-                  .copyWith(statusBarColor: Colors.transparent),
-              child: child!,
-            );
-          },
-        );
-      },
+            builder: (context, child) {
+              final isDark = Theme.of(context).brightness == Brightness.dark;
+              return AnnotatedRegion<SystemUiOverlayStyle>(
+                value: (isDark
+                        ? SystemUiOverlayStyle.light
+                        : SystemUiOverlayStyle.dark)
+                    .copyWith(statusBarColor: Colors.transparent),
+                child: child!,
+              );
+            },
+          );
+        },
+      ),
     );
   }
 }

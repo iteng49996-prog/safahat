@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/features/orders/presentation/bloc/orders_states.dart';
 
@@ -12,11 +13,11 @@ class OrdersSearchField extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     return Container(
-      height: 52,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      height: 52.h,
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
         color: colors.card,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(16.r),
         boxShadow: const [
           BoxShadow(
             color: Color(0x14000000),
@@ -27,20 +28,20 @@ class OrdersSearchField extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Icons.search_rounded, color: colors.textGrey, size: 22),
-          const SizedBox(width: 10),
+          Icon(Icons.search_rounded, color: colors.textGrey, size: 22.r),
+          SizedBox(width: 10.w),
           Expanded(
             child: TextField(
               onChanged: onChanged,
               textAlign: TextAlign.right,
               style: smallTextStyle.copyWith(
-                fontSize: 14,
+                fontSize: 14.sp,
                 color: colors.textPrimary,
               ),
               decoration: InputDecoration(
                 hintText: 'ابحث باسم الكتاب أو المؤلف',
                 hintStyle: smallTextStyle.copyWith(
-                  fontSize: 14,
+                  fontSize: 14.sp,
                   color: colors.textGrey,
                 ),
                 border: InputBorder.none,
@@ -74,10 +75,10 @@ class OrdersTabs extends StatelessWidget {
     ];
 
     return Container(
-      padding: const EdgeInsets.all(4),
+      padding: EdgeInsets.all(4.r),
       decoration: BoxDecoration(
         color: colors.softTop,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(16.r),
       ),
       child: Row(
         children: [
@@ -87,25 +88,25 @@ class OrdersTabs extends StatelessWidget {
                 onTap: () => onSelected(tab),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
-                  height: 44,
+                  height: 44.h,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: selected == tab ? colors.card : Colors.transparent,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(12.r),
                     boxShadow: selected == tab
                         ? const [
-                            BoxShadow(
-                              color: Color(0x14000000),
-                              blurRadius: 8,
-                              offset: Offset(0, 2),
-                            ),
-                          ]
+                      BoxShadow(
+                        color: Color(0x14000000),
+                        blurRadius: 8,
+                        offset: Offset(0, 2),
+                      ),
+                    ]
                         : null,
                   ),
                   child: Text(
                     label,
                     style: smallTextStyle.copyWith(
-                      fontSize: 15,
+                      fontSize: 15.sp,
                       fontWeight: FontWeight.w700,
                       color: selected == tab ? colors.primary : colors.textGrey,
                     ),

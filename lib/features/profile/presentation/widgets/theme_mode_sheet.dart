@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/core/theme/theme_cubit.dart';
@@ -25,15 +26,15 @@ Future<void> showThemeModeSheet(BuildContext context) {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const SizedBox(height: 16),
+            SizedBox(height: 16.h),
             Text(
               'المظهر',
               style: mainTextStyle.copyWith(
-                fontSize: 18,
+                fontSize: 18.sp,
                 color: colors.textPrimary,
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8.h),
             for (final mode in ThemeMode.values)
               ListTile(
                 title: Text(themeModeLabel(mode)),
@@ -45,7 +46,7 @@ Future<void> showThemeModeSheet(BuildContext context) {
                   Navigator.pop(sheetContext);
                 },
               ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8.h),
           ],
         ),
       );

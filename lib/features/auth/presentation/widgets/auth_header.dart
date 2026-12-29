@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
 class AuthHeader extends StatelessWidget {
@@ -27,24 +28,24 @@ class AuthHeader extends StatelessWidget {
               onPressed: () => Navigator.maybePop(context),
               icon: Icon(
                 Icons.chevron_right_rounded,
-                size: 32,
+                size: 32.r,
                 color: colors.textPrimary,
               ),
             ),
           )
         else
-          const SizedBox(height: 48),
-        Image.asset(imagePath, height: 120),
-        const SizedBox(height: 4),
+          SizedBox(height: 48.h),
+        Image.asset(imagePath, height: 120.h),
+        SizedBox(height: 4.h),
         Text(
           title,
-          style: mainTextStyle.copyWith(fontSize: 30, color: colors.textPrimary),
+          style: mainTextStyle.copyWith(fontSize: 30.sp, color: colors.textPrimary),
         ),
-        const SizedBox(height: 3),
+        SizedBox(height: 3.h),
         Text(
           subtitle,
           style: smallTextStyle.copyWith(
-            fontSize: 13,
+            fontSize: 13.sp,
             color: colors.textGrey,
           ),
         ),

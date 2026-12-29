@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/resources/colors_and_styles.dart';
 
 class CartHeader extends StatelessWidget {
@@ -20,18 +21,18 @@ class CartHeader extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(18, 8, 20, 18),
+          padding: EdgeInsets.fromLTRB(18.w, 8.h, 20.w, 18.h),
           child: Row(
             children: [
               IconButton(
                 onPressed: () => Navigator.pop(context),
-                icon: const Icon(Icons.arrow_forward_ios_rounded,
-                    color: Colors.white, size: 20),
+                icon: Icon(Icons.arrow_forward_ios_rounded,
+                    color: Colors.white, size: 20.r),
               ),
               Text(
                 'طلبيتي',
                 style: mainTextStyle.copyWith(
-                  fontSize: 20,
+                  fontSize: 20.sp,
                   color: Colors.white,
                 ),
               ),

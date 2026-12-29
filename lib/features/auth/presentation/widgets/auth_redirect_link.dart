@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
 class AuthRedirectLink extends StatelessWidget {
@@ -22,7 +23,7 @@ class AuthRedirectLink extends StatelessWidget {
         Text(
           '$message ',
           style: smallTextStyle.copyWith(
-            fontSize: 13,
+            fontSize: 13.sp,
             color: colors.textGrey,
           ),
         ),
@@ -31,7 +32,7 @@ class AuthRedirectLink extends StatelessWidget {
           child: Text(
             actionText,
             style: smallTextStyle.copyWith(
-              fontSize: 13,
+              fontSize: 13.sp,
               fontWeight: FontWeight.w700,
               color: colors.textPrimary,
             ),

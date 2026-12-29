@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/features/cart/domain/entities/cart_item.dart';
 import 'package:safahat/features/home/presentation/widgets/book_cover.dart';
@@ -23,10 +24,10 @@ class CartBookCard extends StatelessWidget {
     final hasDate = item.returnDate != null;
 
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
         color: colors.card,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(18.r),
         border: Border.all(color: colors.border),
       ),
       child: Column(
@@ -34,11 +35,11 @@ class CartBookCard extends StatelessWidget {
           Row(
             children: [
               SizedBox(
-                width: 56,
-                height: 78,
+                width: 56.w,
+                height: 78.h,
                 child: BookCover(book: book),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: 12.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,16 +49,16 @@ class CartBookCard extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: smallTextStyle.copyWith(
-                        fontSize: 15,
+                        fontSize: 15.sp,
                         fontWeight: FontWeight.w800,
                         color: colors.textPrimary,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    SizedBox(height: 4.h),
                     Text(
                       book.author,
                       style: smallTextStyle.copyWith(
-                        fontSize: 12,
+                        fontSize: 12.sp,
                         color: colors.textGrey,
                       ),
                     ),
@@ -70,15 +71,15 @@ class CartBookCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12.h),
           InkWell(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(14.r),
             onTap: onPickDate,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
               decoration: BoxDecoration(
                 color: colors.background,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(14.r),
                 border: Border.all(
                   color: hasDate ? colors.primary : colors.border,
                 ),
@@ -86,8 +87,8 @@ class CartBookCard extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(Icons.calendar_today_outlined,
-                      size: 18, color: colors.primary),
-                  const SizedBox(width: 10),
+                      size: 18.r, color: colors.primary),
+                  SizedBox(width: 10.w),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,7 +96,7 @@ class CartBookCard extends StatelessWidget {
                         Text(
                           'موعد الإرجاع',
                           style: smallTextStyle.copyWith(
-                            fontSize: 11,
+                            fontSize: 11.sp,
                             color: colors.textGrey,
                           ),
                         ),
@@ -104,7 +105,7 @@ class CartBookCard extends StatelessWidget {
                               ? formatArabicDate(item.returnDate!)
                               : 'اختر موعد الإرجاع',
                           style: smallTextStyle.copyWith(
-                            fontSize: 14,
+                            fontSize: 14.sp,
                             fontWeight: FontWeight.w700,
                             color: hasDate
                                 ? colors.textPrimary

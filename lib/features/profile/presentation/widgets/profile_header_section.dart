@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
 class ProfileHeaderSection extends StatelessWidget {
@@ -26,8 +27,8 @@ class ProfileHeaderSection extends StatelessWidget {
         Stack(
           children: [
             Container(
-              width: 88,
-              height: 88,
+              width: 88.r,
+              height: 88.r,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
@@ -35,17 +36,17 @@ class ProfileHeaderSection extends StatelessWidget {
                   const [appAccentColor, Color(0xFFFFE9A8)],
                 ),
                 border: Border.all(color: colors.card, width: 4),
-                boxShadow: const [
+                boxShadow: [
                   BoxShadow(
-                    color: Color(0x33000000),
-                    blurRadius: 10,
+                    color: const Color(0x33000000),
+                    blurRadius: 10.r,
                     offset: Offset(0, 4),
                   ),
                 ],
               ),
               child: Text(
                 initial,
-                style: mainTextStyle.copyWith(fontSize: 36, color: appNavyColor),
+                style: mainTextStyle.copyWith(fontSize: 36.sp, color: appNavyColor),
               ),
             ),
             PositionedDirectional(
@@ -54,46 +55,46 @@ class ProfileHeaderSection extends StatelessWidget {
               child: GestureDetector(
                 onTap: onCameraTap,
                 child: Container(
-                  width: 30,
-                  height: 30,
+                  width: 30.r,
+                  height: 30.r,
                   decoration: BoxDecoration(
                     color: colors.accentFill,
                     shape: BoxShape.circle,
                     border: Border.all(color: colors.card, width: 2),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.camera_alt_outlined,
                     color: Colors.white,
-                    size: 16,
+                    size: 16.r,
                   ),
                 ),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8.h),
 
         Text(
           name,
-          style: mainTextStyle.copyWith(fontSize: 20, color: colors.textPrimary),
+          style: mainTextStyle.copyWith(fontSize: 20.sp, color: colors.textPrimary),
         ),
-        const SizedBox(height: 2),
+        SizedBox(height: 2.h),
 
         Text(
           phone,
           textDirection: TextDirection.ltr,
-          style: smallTextStyle.copyWith(fontSize: 12, color: colors.textGrey),
+          style: smallTextStyle.copyWith(fontSize: 12.sp, color: colors.textGrey),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8.h),
 
         OutlinedButton(
           onPressed: onEditTap,
           style: OutlinedButton.styleFrom(
             foregroundColor: colors.textPrimary,
             side: BorderSide(color: colors.outline),
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+            padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 10.h),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(14.r),
             ),
           ),
           child: Row(
@@ -102,13 +103,13 @@ class ProfileHeaderSection extends StatelessWidget {
               Text(
                 'تعديل الملف الشخصي',
                 style: smallTextStyle.copyWith(
-                  fontSize: 12,
+                  fontSize: 12.sp,
                   fontWeight: FontWeight.w700,
                   color: colors.textPrimary,
                 ),
               ),
-              const SizedBox(width: 8),
-              const Icon(Icons.edit_outlined, size: 16),
+              SizedBox(width: 8.w),
+              Icon(Icons.edit_outlined, size: 16.r),
             ],
           ),
         ),

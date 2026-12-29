@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/features/home/domain/entities/book.dart';
 import 'package:safahat/features/home/presentation/utils/price_formatter.dart';
@@ -21,11 +22,11 @@ class BookDetailsInfo extends StatelessWidget {
       color: colors.softBottom,
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
+        padding: EdgeInsets.fromLTRB(20.w, 24.h, 20.w, 24.h),
         decoration: BoxDecoration(
           color: colors.card,
-          borderRadius: const BorderRadius.vertical(
-            top: Radius.circular(28),
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(28.r),
           ),
         ),
         child: Column(
@@ -38,18 +39,18 @@ class BookDetailsInfo extends StatelessWidget {
                   child: Text(
                     book.title,
                     style: mainTextStyle.copyWith(
-                      fontSize: 22,
+                      fontSize: 22.sp,
                       color: colors.textPrimary,
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: 12.w),
                 Padding(
-                  padding: const EdgeInsets.only(top: 6),
+                  padding: EdgeInsets.only(top: 6.h),
                   child: Text(
                     formatPrice(book.price),
                     style: smallTextStyle.copyWith(
-                      fontSize: 14,
+                      fontSize: 14.sp,
                       fontWeight: FontWeight.w800,
                       color: colors.primary,
                     ),
@@ -57,15 +58,15 @@ class BookDetailsInfo extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: 4.h),
             Text(
               book.author,
               style: smallTextStyle.copyWith(
-                fontSize: 14,
+                fontSize: 14.sp,
                 color: colors.textGrey,
               ),
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: 14.h),
 
             Row(
               children: [
@@ -76,7 +77,7 @@ class BookDetailsInfo extends StatelessWidget {
                     textColor: colors.textPrimary,
                     borderColor: colors.chipBorder,
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8.w),
                 ],
                 BookInfoChip(
                   text: book.isAvailable ? 'متوفر' : 'غير متوفر',
@@ -88,16 +89,16 @@ class BookDetailsInfo extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16.h),
 
             BookQuantityBox(quantity: book.quantity),
-            const SizedBox(height: 24),
+            SizedBox(height: 24.h),
 
             Text(
               'وصف الكتاب',
-              style: mainTextStyle.copyWith(fontSize: 18, color: colors.textPrimary),
+              style: mainTextStyle.copyWith(fontSize: 18.sp, color: colors.textPrimary),
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: 10.h),
             BookDescription(description: book.description),
           ],
         ),

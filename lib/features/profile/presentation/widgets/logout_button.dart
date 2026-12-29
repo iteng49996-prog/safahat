@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
 class LogoutButton extends StatelessWidget {
@@ -12,21 +13,21 @@ class LogoutButton extends StatelessWidget {
     final colors = AppColors.of(context);
     return Material(
       color: colors.card,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(20.r),
       child: InkWell(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(20.r),
         onTap: isLoading ? null : onTap,
         child: Container(
-          height: 56,
+          height: 56.h,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(20.r),
             border: Border.all(color: colors.error, width: 1.5),
           ),
           child:isLoading
               ? Center(
             child: SizedBox(
-              width: 22,
-              height: 22,
+              width: 22.r,
+              height: 22.r,
               child: CircularProgressIndicator(
                 strokeWidth: 2,
                 color: colors.error,
@@ -39,13 +40,13 @@ class LogoutButton extends StatelessWidget {
               Text(
                 'تسجيل الخروج',
                 style: smallTextStyle.copyWith(
-                  fontSize: 15,
+                  fontSize: 15.sp,
                   fontWeight: FontWeight.w800,
                   color: colors.error,
                 ),
               ),
-              const SizedBox(width: 8),
-              Icon(Icons.logout_rounded, color: colors.error, size: 22),
+              SizedBox(width: 8.w),
+              Icon(Icons.logout_rounded, color: colors.error, size: 22.r),
             ],
           ),
         ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/features/home/presentation/widgets/book_cover.dart';
 import 'package:safahat/features/orders/domain/entities/order.dart';
@@ -30,10 +31,10 @@ class OrderCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: EdgeInsets.all(14.r),
         decoration: BoxDecoration(
           color: colors.card,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(18.r),
           border: Border.all(color: colors.border),
         ),
         child: Column(
@@ -48,16 +49,16 @@ class OrderCard extends StatelessWidget {
                       Text(
                         'طلب رقم ${order.displayNumber}',
                         style: smallTextStyle.copyWith(
-                          fontSize: 15,
+                          fontSize: 15.sp,
                           fontWeight: FontWeight.w800,
                           color: colors.textPrimary,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      SizedBox(height: 4.h),
                       Text(
                         '${formatArabicDate(order.createdAt)} · ${order.booksCount} كتب',
                         style: smallTextStyle.copyWith(
-                          fontSize: 12,
+                          fontSize: 12.sp,
                           color: colors.textGrey,
                         ),
                       ),
@@ -67,32 +68,32 @@ class OrderCard extends StatelessWidget {
                 OrderStatusChip(status: order.status),
               ],
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12.h),
             Row(
               children: [
                 for (final item in covers)
                   Padding(
-                    padding: const EdgeInsets.only(left: 8),
+                    padding: EdgeInsets.only(left: 8.w),
                     child: SizedBox(
-                      width: 44,
-                      height: 60,
+                      width: 44.r,
+                      height: 60.r,
                       child: BookCover(book: item.book),
                     ),
                   ),
                 if (extra > 0)
                   Container(
-                    width: 44,
-                    height: 60,
-                    margin: const EdgeInsets.only(left: 8),
+                    width: 44.r,
+                    height: 60.r,
+                    margin: EdgeInsets.only(left: 8.w),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: colors.softTop,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(10.r),
                     ),
                     child: Text(
                       '+$extra',
                       style: smallTextStyle.copyWith(
-                        fontSize: 13,
+                        fontSize: 13.sp,
                         fontWeight: FontWeight.w800,
                         color: colors.primary,
                       ),
@@ -100,7 +101,7 @@ class OrderCard extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12.h),
             Row(
               children: [
                 PaymentStatusChip(
@@ -111,7 +112,7 @@ class OrderCard extends StatelessWidget {
                   Text(
                     daysLeftText(nearestDays),
                     style: smallTextStyle.copyWith(
-                      fontSize: 12,
+                      fontSize: 12.sp,
                       fontWeight: FontWeight.w600,
                       color: colors.error,
                     ),

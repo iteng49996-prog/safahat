@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
 class PhoneCodeSuffix extends StatelessWidget {
@@ -7,7 +8,7 @@ class PhoneCodeSuffix extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10),
+      padding: EdgeInsets.symmetric(horizontal: 10.w),
       child: Directionality(
         textDirection: TextDirection.ltr,
         child: Center(
@@ -15,7 +16,7 @@ class PhoneCodeSuffix extends StatelessWidget {
           child: Text(
             '+963',
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 13.sp,
               fontWeight: FontWeight.w700,
               color: AppColors.of(context).textPrimary,
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/core/state/state_value.dart';
@@ -57,11 +58,11 @@ class _OrdersViewState extends State<_OrdersView> {
             children: [
               CartAwareUserHeader(userName: user?.name ?? ''),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 0),
                 child: Column(
                   children: [
                     OrdersSearchField(onChanged: cubit.search),
-                    const SizedBox(height: 14),
+                    SizedBox(height: 14.h),
                     BlocBuilder<OrdersCubit, OrdersState>(
                       buildWhen: (p, c) => p.tab != c.tab,
                       builder: (context, state) => OrdersTabs(
@@ -72,7 +73,7 @@ class _OrdersViewState extends State<_OrdersView> {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16.h),
               Expanded(
                 child: BlocBuilder<OrdersCubit, OrdersState>(
                   builder: (context, state) => _OrdersBody(
@@ -131,32 +132,32 @@ class _OrdersBody extends StatelessWidget {
       onRefresh: cubit.load,
       child: isArchive
           ? ListView.separated(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-              itemCount: state.archivedItems.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
-              itemBuilder: (context, index) {
-                final (order, item) = state.archivedItems[index];
-                return ArchiveBookCard(
-                  order: order,
-                  item: item,
-                  onTap: () => _openDetails(context, order),
-                );
-              },
-            )
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 24.h),
+        itemCount: state.archivedItems.length,
+        separatorBuilder: (_, __) => SizedBox(height: 12.h),
+        itemBuilder: (context, index) {
+          final (order, item) = state.archivedItems[index];
+          return ArchiveBookCard(
+            order: order,
+            item: item,
+            onTap: () => _openDetails(context, order),
+          );
+        },
+      )
           : ListView.separated(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-              itemCount: state.currentOrders.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
-              itemBuilder: (context, index) {
-                final order = state.currentOrders[index];
-                return OrderCard(
-                  order: order,
-                  onTap: () => _openDetails(context, order),
-                );
-              },
-            ),
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 24.h),
+        itemCount: state.currentOrders.length,
+        separatorBuilder: (_, __) => SizedBox(height: 12.h),
+        itemBuilder: (context, index) {
+          final order = state.currentOrders[index];
+          return OrderCard(
+            order: order,
+            onTap: () => _openDetails(context, order),
+          );
+        },
+      ),
     );
   }
 
@@ -200,7 +201,7 @@ class _CenterMessage extends StatelessWidget {
             ),
           ),
           if (actionLabel != null && onAction != null) ...[
-            const SizedBox(height: 12),
+            SizedBox(height: 12.h),
             TextButton(onPressed: onAction, child: Text(actionLabel!)),
           ],
         ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import '../../domain/entities/book.dart';
 import '../utils/price_formatter.dart';
@@ -25,14 +26,14 @@ class BookCard extends StatelessWidget {
     final colors = AppColors.of(context);
     return Material(
       color: colors.card,
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(22.r),
       elevation: 3,
       shadowColor: const Color(0x1F242A6B),
       child: InkWell(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(22.r),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(8),
+          padding: EdgeInsets.all(8.r),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -43,13 +44,13 @@ class BookCard extends StatelessWidget {
                   onFavoriteTap: onFavoriteTap,
                 ),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8.h),
               Text(
                 book.title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: smallTextStyle.copyWith(
-                  fontSize: 15,
+                  fontSize: 15.sp,
                   fontWeight: FontWeight.w700,
                   color: colors.textPrimary,
                 ),
@@ -59,17 +60,17 @@ class BookCard extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: smallTextStyle.copyWith(
-                  fontSize: 12,
+                  fontSize: 12.sp,
                   color: colors.textGrey,
                 ),
               ),
-              const SizedBox(height: 6),
+              SizedBox(height: 6.h),
               Row(
                 children: [
                   Text(
                     formatPrice(book.price),
                     style: smallTextStyle.copyWith(
-                      fontSize: 13,
+                      fontSize: 13.sp,
                       fontWeight: FontWeight.w800,
                       color: colors.primary,
                     ),
@@ -78,7 +79,7 @@ class BookCard extends StatelessWidget {
                   Text(
                     book.isAvailable ? 'متوفر' : 'غير متوفر',
                     style: smallTextStyle.copyWith(
-                      fontSize: 12,
+                      fontSize: 12.sp,
                       fontWeight: FontWeight.w600,
                       color: book.isAvailable ? colors.success : colors.error,
                     ),

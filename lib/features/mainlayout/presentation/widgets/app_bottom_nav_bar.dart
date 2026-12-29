@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
 class AppBottomNavBar extends StatelessWidget {
@@ -41,11 +42,11 @@ class AppBottomNavBar extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Container(
-        margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-        padding: const EdgeInsets.all(6),
+        margin: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 12.h),
+        padding: EdgeInsets.all(6.r),
         decoration: BoxDecoration(
           color: colors.card,
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: BorderRadius.circular(26.r),
           boxShadow: const [
             BoxShadow(
               color: Color(0x26242A6B),
@@ -100,37 +101,37 @@ class _NavBarButton extends StatelessWidget {
     final color = selected ? colors.navSelected : colors.textGrey;
 
     return InkWell(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(20.r),
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(vertical: 8),
+        padding: EdgeInsets.symmetric(vertical: 8.h),
         decoration: BoxDecoration(
           color: selected ? colors.navSelectedFill : Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(20.r),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(selected ? item.activeIcon : item.icon, color: color, size: 26),
-            const SizedBox(height: 2),
+            Icon(selected ? item.activeIcon : item.icon, color: color, size: 26.r),
+            SizedBox(height: 2.h),
             Text(
               item.label,
               style: smallTextStyle.copyWith(
-                fontSize: 12,
+                fontSize: 12.sp,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 color: color,
                 height: 1.3,
               ),
             ),
-            const SizedBox(height: 3),
+            SizedBox(height: 3.h),
             AnimatedContainer(
               duration: const Duration(milliseconds: 200),
-              width: selected ? 18 : 0,
-              height: 3,
+              width: selected ? 18.w : 0,
+              height: 3.h,
               decoration: BoxDecoration(
                 color: appSecondaryColor500,
-                borderRadius: BorderRadius.circular(2),
+                borderRadius: BorderRadius.circular(2.r),
               ),
             ),
           ],

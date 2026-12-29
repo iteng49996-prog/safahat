@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
 class BookDescription extends StatefulWidget {
@@ -27,7 +28,7 @@ class _BookDescriptionState extends State<BookDescription> {
           maxLines: _showFull ? null : 3,
           overflow: _showFull ? TextOverflow.visible : TextOverflow.ellipsis,
           style: smallTextStyle.copyWith(
-            fontSize: 13,
+            fontSize: 13.sp,
             height: 1.8,
             color: colors.textGrey,
           ),
@@ -36,11 +37,11 @@ class _BookDescriptionState extends State<BookDescription> {
           GestureDetector(
             onTap: () => setState(() => _showFull = !_showFull),
             child: Padding(
-              padding: const EdgeInsets.only(top: 6),
+              padding: EdgeInsets.only(top: 6.h),
               child: Text(
                 _showFull ? 'عرض أقل' : 'قراءة المزيد',
                 style: smallTextStyle.copyWith(
-                  fontSize: 12,
+                  fontSize: 12.sp,
                   fontWeight: FontWeight.w700,
                   color: colors.primary,
                 ),

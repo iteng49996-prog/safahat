@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safahat/core/widget/user_header.dart';
 import 'package:safahat/features/profile/presentation/widgets/logout_button.dart';
@@ -55,16 +56,16 @@ class ProfileScreen extends StatelessWidget {
             UserHeader(userName: name),
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.all(20),
+                padding: EdgeInsets.all(20.r),
                 children: [
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8.h),
                   ProfileHeaderSection(
                     name: name,
                     phone: phone,
                     onEditTap: () {},
                     onCameraTap: () {},
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24.h),
                   ProfileMenuCard(
                     children: [
                       ProfileMenuItem(
@@ -93,7 +94,7 @@ class ProfileScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 20),
+                  SizedBox(height: 20.h),
                   BlocConsumer<AuthCubit, AuthState>(
                     listenWhen: (p, c) => p.logoutState != c.logoutState,
                     listener: (context, state) {
@@ -116,7 +117,7 @@ class ProfileScreen extends StatelessWidget {
                       onTap: () => _confirmLogout(context),
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24.h),
                 ],
               ),
             ),

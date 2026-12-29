@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
 class FavoritesEmptyState extends StatelessWidget {
@@ -14,73 +15,73 @@ class FavoritesEmptyState extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(
-            width: 180,
-            height: 150,
+            width: 180.w,
+            height: 150.r,
             child: Stack(
               alignment: Alignment.center,
               children: [
                 Container(
-                  width: 150,
-                  height: 150,
+                  width: 150.r,
+                  height: 150.r,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: colors.softTop,
                   ),
                 ),
                 Icon(Icons.favorite_rounded,
-                    size: 64, color: colors.error.withAlpha(200)),
+                    size: 64.r, color: colors.error.withAlpha(200)),
                 Positioned(
-                  bottom: 6,
-                  left: 14,
+                  bottom: 6.h,
+                  left: 14.w,
                   child: Container(
-                    width: 52,
-                    height: 8,
+                    width: 52.w,
+                    height: 8.h,
                     decoration: BoxDecoration(
                       color: colors.primary,
-                      borderRadius: BorderRadius.circular(4),
+                      borderRadius: BorderRadius.circular(4.r),
                     ),
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 24),
+          SizedBox(height: 24.h),
           Text(
             'لم تضف أي كتاب للمفضلة بعد',
             textAlign: TextAlign.center,
             style: mainTextStyle.copyWith(
-              fontSize: 18,
+              fontSize: 18.sp,
               color: colors.textPrimary,
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8.h),
           Text(
             'اضغط على رمز القلب لحفظ الكتب التي تحبها',
             textAlign: TextAlign.center,
             style: smallTextStyle.copyWith(
-              fontSize: 13,
+              fontSize: 13.sp,
               color: colors.textGrey,
             ),
           ),
-          const SizedBox(height: 22),
+          SizedBox(height: 22.h),
           SizedBox(
-            width: 190,
-            height: 50,
+            width: 190.w,
+            height: 50.h,
             child: DecoratedBox(
               decoration: BoxDecoration(
                 gradient: buildGradient([colors.buttonStart, colors.buttonEnd]),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(16.r),
               ),
               child: Material(
                 color: Colors.transparent,
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(16.r),
                   onTap: onBrowseTap,
                   child: Center(
                     child: Text(
                       'تصفح الكتب',
                       style: smallTextStyle.copyWith(
-                        fontSize: 15,
+                        fontSize: 15.sp,
                         fontWeight: FontWeight.w800,
                         color: Colors.white,
                       ),

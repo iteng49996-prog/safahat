@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/features/favorites/presentation/bloc/favorites_cubit.dart';
@@ -10,11 +11,11 @@ import 'package:safahat/features/home/presentation/bloc/home_cubit.dart';
 import 'package:safahat/features/home/presentation/bloc/home_states.dart';
 import 'package:safahat/features/cart/presentation/widgets/cart_aware_user_header.dart';
 
-/// تبويب "المفضلة" (نفس اسم الكلاس القديم حتى ما نعدّل main_layout)
+
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key, this.onBrowseTap});
 
-  /// زر "تصفح الكتب" بالحالة الفاضية (اختياري)
+
   final VoidCallback? onBrowseTap;
 
   @override
@@ -45,7 +46,7 @@ class _FavoritesView extends StatelessWidget {
             children: [
               CartAwareUserHeader(userName: home.user?.name ?? ''),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 0),
                 child: _SearchField(onChanged: cubit.search),
               ),
               Expanded(
@@ -54,7 +55,7 @@ class _FavoritesView extends StatelessWidget {
                     // ما في كتب أصلاً -> الحالة الفاضية
                     if (state.books.isEmpty) {
                       return Padding(
-                        padding: const EdgeInsets.all(24),
+                        padding: EdgeInsets.all(24.r),
                         child: FavoritesEmptyState(onBrowseTap: onBrowseTap),
                       );
                     }
@@ -64,13 +65,13 @@ class _FavoritesView extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+                          padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 12.h),
                           child: Row(
                             children: [
                               Text(
                                 'المفضلة',
                                 style: smallTextStyle.copyWith(
-                                  fontSize: 17,
+                                  fontSize: 17.sp,
                                   fontWeight: FontWeight.w800,
                                   color: colors.textPrimary,
                                 ),
@@ -79,7 +80,7 @@ class _FavoritesView extends StatelessWidget {
                               Text(
                                 '${state.books.length} كتب',
                                 style: smallTextStyle.copyWith(
-                                  fontSize: 13,
+                                  fontSize: 13.sp,
                                   color: colors.textGrey,
                                 ),
                               ),
@@ -89,31 +90,31 @@ class _FavoritesView extends StatelessWidget {
                         Expanded(
                           child: books.isEmpty
                               ? Center(
-                                  child: Text(
-                                    'لا توجد نتائج مطابقة للبحث',
-                                    style: smallTextStyle.copyWith(
-                                      color: colors.textGrey,
-                                    ),
-                                  ),
-                                )
+                            child: Text(
+                              'لا توجد نتائج مطابقة للبحث',
+                              style: smallTextStyle.copyWith(
+                                color: colors.textGrey,
+                              ),
+                            ),
+                          )
                               : GridView.builder(
-                                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-                                  gridDelegate:
-                                      const SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    mainAxisSpacing: 16,
-                                    crossAxisSpacing: 14,
-                                    mainAxisExtent: 250,
-                                  ),
-                                  itemCount: books.length,
-                                  itemBuilder: (context, index) {
-                                    final book = books[index];
-                                    return FavoriteBookCard(
-                                      book: book,
-                                      onRemove: () => cubit.remove(book.id),
-                                    );
-                                  },
-                                ),
+                            padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 24.h),
+                            gridDelegate:
+                            SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              mainAxisSpacing: 16.h,
+                              crossAxisSpacing: 14.w,
+                              mainAxisExtent: 250.h,
+                            ),
+                            itemCount: books.length,
+                            itemBuilder: (context, index) {
+                              final book = books[index];
+                              return FavoriteBookCard(
+                                book: book,
+                                onRemove: () => cubit.remove(book.id),
+                              );
+                            },
+                          ),
                         ),
                       ],
                     );
@@ -138,11 +139,11 @@ class _SearchField extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     return Container(
-      height: 52,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      height: 52.h,
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
         color: colors.card,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(16.r),
         boxShadow: const [
           BoxShadow(
             color: Color(0x14000000),
@@ -153,20 +154,20 @@ class _SearchField extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Icons.search_rounded, color: colors.textGrey, size: 22),
-          const SizedBox(width: 10),
+          Icon(Icons.search_rounded, color: colors.textGrey, size: 22.r),
+          SizedBox(width: 10.w),
           Expanded(
             child: TextField(
               onChanged: onChanged,
               textAlign: TextAlign.right,
               style: smallTextStyle.copyWith(
-                fontSize: 14,
+                fontSize: 14.sp,
                 color: colors.textPrimary,
               ),
               decoration: InputDecoration(
                 hintText: 'ابحث في المفضلة',
                 hintStyle: smallTextStyle.copyWith(
-                  fontSize: 14,
+                  fontSize: 14.sp,
                   color: colors.textGrey,
                 ),
                 border: InputBorder.none,

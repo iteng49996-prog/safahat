@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/services.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import '../../../../../core/validatiors/password_validator.dart';
@@ -34,7 +35,7 @@ class LoginFormFields extends StatelessWidget {
           validator: validatePhoneInput,
           suffix: const PhoneCodeSuffix(),
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: 16.h),
         AppTextField(
           label: 'كلمة المرور',
           hint: '••••••••',
@@ -43,7 +44,7 @@ class LoginFormFields extends StatelessWidget {
           textInputAction: TextInputAction.done,
           validator: validatePassword,
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12.h),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: GestureDetector(
@@ -51,7 +52,7 @@ class LoginFormFields extends StatelessWidget {
             child: Text(
               'نسيت كلمة المرور؟',
               style: smallTextStyle.copyWith(
-                fontSize: 12,
+                fontSize: 12.sp,
                 fontWeight: FontWeight.w700,
                 color: AppColors.of(context).textPrimary,
               ),

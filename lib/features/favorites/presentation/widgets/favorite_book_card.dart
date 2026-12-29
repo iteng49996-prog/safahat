@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/core/routing/routing.dart';
 import 'package:safahat/features/home/domain/entities/book.dart';
@@ -35,24 +36,24 @@ class FavoriteBookCard extends StatelessWidget {
               onFavoriteTap: onRemove,
             ),
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 10.h),
           Text(
             book.title,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: smallTextStyle.copyWith(
-              fontSize: 14,
+              fontSize: 14.sp,
               fontWeight: FontWeight.w800,
               color: colors.textPrimary,
             ),
           ),
-          const SizedBox(height: 4),
+          SizedBox(height: 4.h),
           Row(
             children: [
               Text(
                 formatPrice(book.price),
                 style: smallTextStyle.copyWith(
-                  fontSize: 13,
+                  fontSize: 13.sp,
                   fontWeight: FontWeight.w800,
                   color: colors.primary,
                 ),
@@ -61,7 +62,7 @@ class FavoriteBookCard extends StatelessWidget {
               Text(
                 book.isAvailable ? 'متوفر' : 'غير متوفر',
                 style: smallTextStyle.copyWith(
-                  fontSize: 12,
+                  fontSize: 12.sp,
                   fontWeight: FontWeight.w700,
                   color: book.isAvailable ? colors.success : colors.error,
                 ),

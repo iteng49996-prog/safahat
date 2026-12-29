@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
 class ProfileMenuItem extends StatelessWidget {
@@ -21,25 +22,25 @@ class ProfileMenuItem extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
         child: Row(
           children: [
             Container(
-              width: 42,
-              height: 42,
+              width: 42.r,
+              height: 42.r,
               decoration: BoxDecoration(
                 color: colors.iconBackground,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(14.r),
               ),
-              child: Icon(icon, color: colors.primary, size: 22),
+              child: Icon(icon, color: colors.primary, size: 22.r),
             ),
-            const SizedBox(width: 14),
+            SizedBox(width: 14.w),
 
             Expanded(
               child: Text(
                 title,
                 style: smallTextStyle.copyWith(
-                  fontSize: 14,
+                  fontSize: 14.sp,
                   fontWeight: FontWeight.w700,
                   color: colors.textPrimary,
                 ),
@@ -50,17 +51,17 @@ class ProfileMenuItem extends StatelessWidget {
               Text(
                 trailingText!,
                 style: smallTextStyle.copyWith(
-                  fontSize: 12,
+                  fontSize: 12.sp,
                   color: colors.textGrey,
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: 8.w),
             ],
 
             Icon(
               Icons.chevron_right_rounded,
               color: colors.textGrey,
-              size: 22,
+              size: 22.r,
             ),
           ],
         ),

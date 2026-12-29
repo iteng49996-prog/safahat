@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/core/routing/routing.dart';
@@ -47,7 +48,7 @@ class _LoginScreenState extends State<LoginScreen> {
         backgroundColor: AppColors.of(context).background,
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+            padding: EdgeInsets.fromLTRB(24.w, 8.h, 24.w, 24.h),
             child: Form(
               key: _formKey,
               child: Column(
@@ -58,7 +59,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     subtitle: 'مرحباً بعودتك إلى مكتبتك',
                     showBackButton: false,
                   ),
-                  const SizedBox(height: 28),
+                  SizedBox(height: 28.h),
                   LoginFormFields(
                     phoneController: _phoneController,
                     passwordController: _passwordController,
@@ -66,7 +67,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                     },
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24.h),
                   BlocConsumer<AuthCubit, AuthState>(
                     listenWhen: (p, c) => p.loginState != c.loginState,
                     listener: (context, state) {
@@ -83,7 +84,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ? const CircularProgressIndicator()
                         : GradientButton(text: 'تسجيل الدخول', onPressed: _submit),
                   ),
-                  const SizedBox(height: 20),
+                  SizedBox(height: 20.h),
                   AuthRedirectLink(
                     message: 'ليس لديك حساب؟',
                     actionText: 'سجل الآن',

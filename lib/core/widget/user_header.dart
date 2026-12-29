@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/services.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
@@ -34,25 +35,25 @@ class UserHeader extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
+          padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 18.h),
           child: Row(
             children: [
               _Avatar(initial: initial),
-              const SizedBox(width: 12),
+              SizedBox(width: 12.w),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     'أهلاً،',
                     style: smallTextStyle.copyWith(
-                      fontSize: 13,
+                      fontSize: 13.sp,
                       color: Colors.white70,
                     ),
                   ),
                   Text(
                     userName,
                     style: mainTextStyle.copyWith(
-                      fontSize: 19,
+                      fontSize: 19.sp,
                       color: Colors.white,
                     ),
                   ),
@@ -64,11 +65,11 @@ class UserHeader extends StatelessWidget {
                 onTap: onNotificationsTap,
                 badge: hasUnreadNotifications
                     ? PositionedDirectional(
-                        top: 11,
-                        start: 12,
+                        top: 11.r,
+                        start: 12.r,
                         child: Container(
-                          width: 9,
-                          height: 9,
+                          width: 9.r,
+                          height: 9.r,
                           decoration: const BoxDecoration(
                             color: appErrorColor,
                             shape: BoxShape.circle,
@@ -77,18 +78,18 @@ class UserHeader extends StatelessWidget {
                       )
                     : null,
               ),
-              const SizedBox(width: 10),
+              SizedBox(width: 10.w),
               _HeaderIconButton(
                 icon: Icons.shopping_basket_outlined,
                 onTap: onCartTap,
                 badge: cartCount > 0
                     ? PositionedDirectional(
-                        top: -2,
-                        end: -2,
+                        top: -2.r,
+                        end: -2.r,
                         child: Container(
-                          constraints: const BoxConstraints(
-                            minWidth: 18,
-                            minHeight: 18,
+                          constraints: BoxConstraints(
+                            minWidth: 18.r,
+                            minHeight: 18.r,
                           ),
                           alignment: Alignment.center,
                           decoration: const BoxDecoration(
@@ -98,7 +99,7 @@ class UserHeader extends StatelessWidget {
                           child: Text(
                             cartCount > 9 ? '9+' : '$cartCount',
                             style: smallTextStyle.copyWith(
-                              fontSize: 10,
+                              fontSize: 10.sp,
                               fontWeight: FontWeight.w800,
                               color: appNavyColor,
                               height: 1.2,
@@ -132,8 +133,8 @@ class _Avatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 50,
-      height: 50,
+      width: 50.r,
+      height: 50.r,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
@@ -148,7 +149,7 @@ class _Avatar extends StatelessWidget {
       ),
       child: Text(
         initial,
-        style: mainTextStyle.copyWith(fontSize: 22, color: appNavyColor),
+        style: mainTextStyle.copyWith(fontSize: 22.sp, color: appNavyColor),
       ),
     );
   }
@@ -165,8 +166,8 @@ class _HeaderIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 48,
-      height: 48,
+      width: 48.r,
+      height: 48.r,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -179,7 +180,7 @@ class _HeaderIconButton extends StatelessWidget {
               child: InkWell(
                 customBorder: const CircleBorder(),
                 onTap: onTap,
-                child: Icon(icon, color: Colors.white, size: 24),
+                child: Icon(icon, color: Colors.white, size: 24.r),
               ),
             ),
           ),

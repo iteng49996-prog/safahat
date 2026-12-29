@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/features/home/domain/entities/book.dart';
 import 'package:safahat/features/home/presentation/widgets/book_cover.dart';
@@ -34,7 +35,7 @@ class BookDetailsTop extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -43,14 +44,14 @@ class BookDetailsTop extends StatelessWidget {
                     child: Icon(
                       Icons.arrow_forward_ios_rounded,
                       color: colors.textPrimary,
-                      size: 22,
+                      size: 22.r,
                     ),
                   ),
                   GestureDetector(
                     onTap: onFavoriteTap,
                     child: Container(
-                      width: 44,
-                      height: 44,
+                      width: 44.r,
+                      height: 44.r,
                       decoration: BoxDecoration(
                         color: colors.card,
                         shape: BoxShape.circle,
@@ -60,30 +61,30 @@ class BookDetailsTop extends StatelessWidget {
                             ? Icons.favorite_rounded
                             : Icons.favorite_border_rounded,
                         color: isFavorite ? colors.error : colors.textPrimary,
-                        size: 24,
+                        size: 24.r,
                       ),
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8.h),
             Container(
-              width: 200,
-              height: 260,
+              width: 200.w,
+              height: 260.h,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(18),
-                boxShadow: const [
+                borderRadius: BorderRadius.circular(18.r),
+                boxShadow: [
                   BoxShadow(
                     color: Color(0x40242A6B),
-                    blurRadius: 24,
+                    blurRadius: 24.r,
                     offset: Offset(0, 12),
                   ),
                 ],
               ),
               child: BookCover(book: book),
             ),
-            const SizedBox(height: 28),
+            SizedBox(height: 28.h),
           ],
         ),
       ),

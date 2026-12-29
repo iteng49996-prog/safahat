@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
 class BookQuantityBox extends StatelessWidget {
@@ -11,19 +12,19 @@ class BookQuantityBox extends StatelessWidget {
     final colors = AppColors.of(context);
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [colors.softTop, colors.softBottom],
         ),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(18.r),
       ),
       child: Row(
         children: [
           Text(
             'الكمية المتوفرة: $quantity',
             style: smallTextStyle.copyWith(
-              fontSize: 13,
+              fontSize: 13.sp,
               fontWeight: FontWeight.w700,
               color: colors.textPrimary,
             ),
@@ -32,7 +33,7 @@ class BookQuantityBox extends StatelessWidget {
           Icon(
             Icons.menu_book_outlined,
             color: colors.primary,
-            size: 24,
+            size: 24.r,
           ),
         ],
       ),

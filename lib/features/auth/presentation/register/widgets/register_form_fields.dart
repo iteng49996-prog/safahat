@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/services.dart';
 import 'package:safahat/features/auth/presentation/register/widgets/phone_code_suffix.dart';
 import '../../../../../core/validatiors/password_validator.dart';
@@ -34,7 +35,7 @@ class RegisterFormFields extends StatelessWidget {
           controller: nameController,
           validator: nameValidator,
         ),
-        const SizedBox(height: 5),
+        SizedBox(height: 5.h),
         AppTextField(
           label: 'رقم الموبايل',
           hint: '9XX XXX XXX',
@@ -47,7 +48,7 @@ class RegisterFormFields extends StatelessWidget {
           validator: phoneValidator,
           suffix: const PhoneCodeSuffix(),
         ),
-        const SizedBox(height: 5),
+        SizedBox(height: 5.h),
         AppTextField(
           label: 'كلمة المرور',
           hint: '••••••••',
@@ -55,7 +56,7 @@ class RegisterFormFields extends StatelessWidget {
           isPassword: true,
           validator: validatePassword,
         ),
-        const SizedBox(height: 5),
+        SizedBox(height: 5.h),
         AppTextField(
           label: 'تأكيد كلمة المرور',
           hint: '••••••••',

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/resources/colors_and_styles.dart';
 import '../../../../core/widget/gradient_button.dart';
@@ -54,7 +55,7 @@ class _CartBodyState extends State<CartBody> {
       children: [
         Expanded(
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+            padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 16.h),
             children: [
               for (final item in state.items) ...[
                 CartBookCard(
@@ -62,59 +63,59 @@ class _CartBodyState extends State<CartBody> {
                   onRemove: () => cubit.removeBook(item.book.id),
                   onPickDate: () => _pickReturnDate(item),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12.h),
               ],
-              const SizedBox(height: 8),
+              SizedBox(height: 8.h),
               Text('العنوان',
                   style: smallTextStyle.copyWith(
-                      fontSize: 14, fontWeight: FontWeight.w700,
+                      fontSize: 14.sp, fontWeight: FontWeight.w700,
                       color: colors.textPrimary)),
-              const SizedBox(height: 8),
+              SizedBox(height: 8.h),
               Field(
                 controller: _addressController,
                 hint: 'دمشق، المزة، شارع الجلاء',
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16.h),
               Text('معلومات الدفع',
                   style: smallTextStyle.copyWith(
-                      fontSize: 14, fontWeight: FontWeight.w700,
+                      fontSize: 14.sp, fontWeight: FontWeight.w700,
                       color: colors.textPrimary)),
-              const SizedBox(height: 8),
+              SizedBox(height: 8.h),
               Container(
-                padding: const EdgeInsets.all(14),
+                padding: EdgeInsets.all(14.r),
                 decoration: BoxDecoration(
                   color: colors.card,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(14.r),
                   border: Border.all(color: colors.border),
                 ),
                 child: Row(
                   children: [
                     Icon(Icons.credit_card_outlined, color: colors.primary),
-                    const SizedBox(width: 10),
+                    SizedBox(width: 10.w),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('الدفع عند الاستلام',
                               style: smallTextStyle.copyWith(
-                                  fontSize: 14,
+                                  fontSize: 14.sp,
                                   fontWeight: FontWeight.w700,
                                   color: colors.textPrimary)),
                           Text('نقداً أو عن طريق بطاقة الدفع',
                               style: smallTextStyle.copyWith(
-                                  fontSize: 12, color: colors.textGrey)),
+                                  fontSize: 12.sp, color: colors.textGrey)),
                         ],
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16.h),
               Text('ملاحظات',
                   style: smallTextStyle.copyWith(
-                      fontSize: 14, fontWeight: FontWeight.w700,
+                      fontSize: 14.sp, fontWeight: FontWeight.w700,
                       color: colors.textPrimary)),
-              const SizedBox(height: 8),
+              SizedBox(height: 8.h),
               Field(
                 controller: _notesController,
                 hint: 'أضف أي ملاحظة للمكتبة (اختياري)',
@@ -125,13 +126,13 @@ class _CartBodyState extends State<CartBody> {
         ),
 
         Container(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+          padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 12.h),
           decoration: BoxDecoration(
             color: colors.card,
-            boxShadow: const [
+            boxShadow: [
               BoxShadow(
                 color: Color(0x14000000),
-                blurRadius: 12,
+                blurRadius: 12.r,
                 offset: Offset(0, -4),
               ),
             ],
@@ -149,12 +150,12 @@ class _CartBodyState extends State<CartBody> {
                     const Spacer(),
                     Text('الإجمالي ${formatPrice(state.total)}',
                         style: smallTextStyle.copyWith(
-                            fontSize: 16,
+                            fontSize: 16.sp,
                             fontWeight: FontWeight.w800,
                             color: colors.textPrimary)),
                   ],
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12.h),
                 GradientButton(
                   text: 'إرسال الطلب',
                   isLoading: state.isSubmitting,

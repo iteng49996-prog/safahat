@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 ///..............Colors....................
@@ -42,31 +43,31 @@ const Color appErrorFillColor = Color(0xFFFFF5F5);
 
 
 ///...........Text Style........................
-TextStyle primaryButtonTextStyle = GoogleFonts.ibmPlexSansArabic(
+TextStyle get primaryButtonTextStyle => GoogleFonts.ibmPlexSansArabic(
   fontWeight: FontWeight.w500,
-  fontSize: 20,
+  fontSize: 20.sp,
   height: 1.4,
   letterSpacing: 0,
   color: Colors.white,
 );
 
-TextStyle mainTextStyle = GoogleFonts.ibmPlexSansArabic(
+TextStyle get mainTextStyle => GoogleFonts.ibmPlexSansArabic(
   fontWeight: FontWeight.w800,
-  fontSize: 28,
+  fontSize: 28.sp,
   height: 1.4,
   letterSpacing: 0,
 );
 
-TextStyle mediumTextStyle = GoogleFonts.ibmPlexSansArabic(
+TextStyle get mediumTextStyle => GoogleFonts.ibmPlexSansArabic(
   fontWeight: FontWeight.w400,
-  fontSize: 18,
+  fontSize: 18.sp,
   height: 1.4,
   letterSpacing: 0,
 );
 
-TextStyle smallTextStyle = GoogleFonts.ibmPlexSansArabic(
+TextStyle get smallTextStyle => GoogleFonts.ibmPlexSansArabic(
   fontWeight: FontWeight.w400,
-  fontSize: 16,
+  fontSize: 16.sp,
   height: 1.4,
   letterSpacing: 0,
 );

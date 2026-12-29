@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safahat/core/di/injection.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -56,11 +57,11 @@ class _OrdersListViewState extends State<_OrdersListView> {
             children: [
               CartAwareUserHeader(userName: user?.name ?? ''),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 0),
                 child: Column(
                   children: [
                     OrdersSearchField(onChanged: cubit.search),
-                    const SizedBox(height: 14),
+                    SizedBox(height: 14.h),
                     BlocBuilder<OrdersCubit, OrdersState>(
                       buildWhen: (p, c) => p.tab != c.tab,
                       builder: (context, state) => OrdersTabs(
@@ -71,7 +72,7 @@ class _OrdersListViewState extends State<_OrdersListView> {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16.h),
               Expanded(
                 child: BlocBuilder<OrdersCubit, OrdersState>(
                   builder: (context, state) {
@@ -126,29 +127,29 @@ class _OrdersBody extends StatelessWidget {
       onRefresh: cubit.load,
       child: ListView.separated(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 24.h),
         itemCount: visible.length,
-        separatorBuilder: (_, __) => const SizedBox(height: 12),
+        separatorBuilder: (_, __) => SizedBox(height: 12.h),
         itemBuilder: (context, index) {
           final order = visible[index];
           return OrderCard(
             order: order,
-            
-onTap: () {
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) {
-        return OrderDetailsScreen(
-          args: OrderDetailsArgs(
-            order: order,
-            isOwner: isOwner,
-          ),
-        );
-      },
-    ),
-  );
-},
+
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) {
+                    return OrderDetailsScreen(
+                      args: OrderDetailsArgs(
+                        order: order,
+                        isOwner: isOwner,
+                      ),
+                    );
+                  },
+                ),
+              );
+            },
 
           );
         },
@@ -177,7 +178,7 @@ class _Message extends StatelessWidget {
             style: smallTextStyle.copyWith(color: colors.textGrey),
           ),
           if (actionLabel != null && onAction != null) ...[
-            const SizedBox(height: 12),
+            SizedBox(height: 12.h),
             TextButton(onPressed: onAction, child: Text(actionLabel!)),
           ],
         ],

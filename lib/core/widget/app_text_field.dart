@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/services.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
@@ -43,7 +44,7 @@ class _AppTextFieldState extends State<AppTextField> {
 
   OutlineInputBorder _border(Color color, {double width = 1}) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(16.r),
       borderSide: BorderSide(color: color, width: width),
     );
   }
@@ -57,12 +58,12 @@ class _AppTextFieldState extends State<AppTextField> {
         Text(
           widget.label,
           style: smallTextStyle.copyWith(
-            fontSize: 13,
+            fontSize: 13.sp,
             fontWeight: FontWeight.w700,
             color: colors.textPrimary,
           ),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8.h),
         TextFormField(
           controller: widget.controller,
           obscureText: _obscure,
@@ -83,13 +84,13 @@ class _AppTextFieldState extends State<AppTextField> {
           decoration: InputDecoration(
             hintText: widget.hint,
             hintStyle: hintTextStyle.copyWith(
-              fontSize: 14,
+              fontSize: 14.sp,
               color: colors.textGrey.withAlpha(150),
             ),
             filled: true,
             fillColor: _hasError ? colors.errorFill : colors.card,
             contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
             suffixIcon: widget.isPassword
                 ? IconButton(
               onPressed: () => setState(() => _obscure = !_obscure),
@@ -97,7 +98,7 @@ class _AppTextFieldState extends State<AppTextField> {
                 _obscure
                     ? Icons.visibility_outlined
                     : Icons.visibility_off_outlined,
-                size: 20,
+                size: 20.r,
                 color: colors.textGrey,
               ),
             )
@@ -108,7 +109,7 @@ class _AppTextFieldState extends State<AppTextField> {
             errorBorder: _border(colors.error),
             focusedErrorBorder: _border(colors.error, width: 1.5),
             errorStyle: smallTextStyle.copyWith(
-              fontSize: 11,
+              fontSize: 11.sp,
               color: colors.error,
             ),
           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/features/home/presentation/utils/price_formatter.dart';
@@ -51,7 +52,7 @@ class _OrderDetailsView extends StatelessWidget {
         backgroundColor: colors.card,
         body: BlocConsumer<OrdersCubit, OrdersState>(
           listenWhen: (p, c) =>
-              c.actionMessage != null && c.actionMessage != p.actionMessage,
+          c.actionMessage != null && c.actionMessage != p.actionMessage,
           listener: (context, state) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(state.actionMessage!)),
@@ -73,7 +74,7 @@ class _OrderDetailsView extends StatelessWidget {
                       children: [
                         _TopBar(order: order),
                         Padding(
-                          padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                          padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 0),
                           child: OrderStatusTimeline(status: order.status),
                         ),
                         _BooksSection(order: order),
@@ -84,10 +85,10 @@ class _OrderDetailsView extends StatelessWidget {
                             icon: Icons.person_outline_rounded,
                             title: 'المستعير',
                             value:
-                                '${order.borrowerName} · ${order.borrowerPhone ?? ''}',
+                            '${order.borrowerName} · ${order.borrowerPhone ?? ''}',
                           ),
                         _TotalRow(order: order),
-                        const SizedBox(height: 24),
+                        SizedBox(height: 24.h),
                       ],
                     ),
                   ),
@@ -116,7 +117,7 @@ class _TopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 56, 20, 8),
+      padding: EdgeInsets.fromLTRB(20.w, 56.h, 20.w, 8.h),
       child: Row(
         children: [
           Column(
@@ -125,14 +126,14 @@ class _TopBar extends StatelessWidget {
               Text(
                 'تاريخ الطلب',
                 style: smallTextStyle.copyWith(
-                  fontSize: 12,
+                  fontSize: 12.sp,
                   color: colors.textGrey,
                 ),
               ),
               Text(
                 formatArabicDate(order.createdAt),
                 style: smallTextStyle.copyWith(
-                  fontSize: 15,
+                  fontSize: 15.sp,
                   fontWeight: FontWeight.w800,
                   color: colors.textPrimary,
                 ),
@@ -157,34 +158,34 @@ class _BooksSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+      padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             'الكتب (${order.booksCount})',
             style: smallTextStyle.copyWith(
-              fontSize: 17,
+              fontSize: 17.sp,
               fontWeight: FontWeight.w800,
               color: colors.textPrimary,
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12.h),
           for (final item in order.items) ...[
             Container(
-              padding: const EdgeInsets.all(12),
+              padding: EdgeInsets.all(12.r),
               decoration: BoxDecoration(
                 color: colors.background,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(16.r),
               ),
               child: Row(
                 children: [
                   SizedBox(
-                    width: 48,
-                    height: 66,
+                    width: 48.r,
+                    height: 66.r,
                     child: BookCover(book: item.book),
                   ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: 12.w),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -194,16 +195,16 @@ class _BooksSection extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: smallTextStyle.copyWith(
-                            fontSize: 15,
+                            fontSize: 15.sp,
                             fontWeight: FontWeight.w800,
                             color: colors.textPrimary,
                           ),
                         ),
-                        const SizedBox(height: 6),
+                        SizedBox(height: 6.h),
                         Text(
                           'موعد الإرجاع ${formatArabicDate(item.returnDate)}',
                           style: smallTextStyle.copyWith(
-                            fontSize: 12,
+                            fontSize: 12.sp,
                             color: colors.textPrimary,
                           ),
                         ),
@@ -211,7 +212,7 @@ class _BooksSection extends StatelessWidget {
                           Text(
                             daysLeftText(item.daysLeft),
                             style: smallTextStyle.copyWith(
-                              fontSize: 12,
+                              fontSize: 12.sp,
                               fontWeight: FontWeight.w600,
                               color: colors.error,
                             ),
@@ -222,7 +223,7 @@ class _BooksSection extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: 10.h),
           ],
         ],
       ),
@@ -242,19 +243,19 @@ class _InfoLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+      padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 0),
       child: Row(
         children: [
           Container(
-            width: 42,
-            height: 42,
+            width: 42.r,
+            height: 42.r,
             decoration: BoxDecoration(
               color: colors.softTop,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(12.r),
             ),
-            child: Icon(icon, color: colors.primary, size: 22),
+            child: Icon(icon, color: colors.primary, size: 22.r),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -262,14 +263,14 @@ class _InfoLine extends StatelessWidget {
                 Text(
                   title,
                   style: smallTextStyle.copyWith(
-                    fontSize: 12,
+                    fontSize: 12.sp,
                     color: colors.textGrey,
                   ),
                 ),
                 Text(
                   value,
                   style: smallTextStyle.copyWith(
-                    fontSize: 14,
+                    fontSize: 14.sp,
                     fontWeight: FontWeight.w700,
                     color: colors.textPrimary,
                   ),
@@ -315,7 +316,7 @@ class _PaymentRow extends StatelessWidget {
     final nextPayment = order.paymentStatus.toggled;
 
     return Padding(
-      padding: const EdgeInsets.only(top: 20),
+      padding: EdgeInsets.only(top: 20.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -329,14 +330,14 @@ class _PaymentRow extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(right: 20,left: 20),
+                padding: EdgeInsets.only(right: 20.w,left: 20.w),
                 child: PaymentStatusChip(paid: paid),
               ),
             ],
           ),
           if (isOwner)
             Padding(
-              padding: const EdgeInsets.only(top: 6, right: 74),
+              padding: EdgeInsets.only(top: 6.h, right: 74.w),
               child: TextButton(
                 style: TextButton.styleFrom(
                   padding: EdgeInsets.zero,
@@ -351,7 +352,7 @@ class _PaymentRow extends StatelessWidget {
                       ? 'تحديد كمدفوع'
                       : 'تحديد كغير مدفوع',
                   style: smallTextStyle.copyWith(
-                    fontSize: 13,
+                    fontSize: 13.sp,
                     fontWeight: FontWeight.w700,
                     color: colors.primary,
                   ),
@@ -374,12 +375,12 @@ class _TotalRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+      padding: EdgeInsets.fromLTRB(20.w, 24.h, 20.w, 0),
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
           color: colors.background,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(16.r),
         ),
         child: Row(
           children: [
@@ -391,7 +392,7 @@ class _TotalRow extends StatelessWidget {
             Text(
               'الإجمالي ${formatPrice(order.totalPrice)}',
               style: smallTextStyle.copyWith(
-                fontSize: 16,
+                fontSize: 16.sp,
                 fontWeight: FontWeight.w800,
                 color: colors.primary,
               ),
@@ -425,7 +426,7 @@ class _ActionBar extends StatelessWidget {
         : _borrowerButton(order, isUpdating, cubit);
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+      padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 12.h),
       decoration: BoxDecoration(
         color: colors.card,
         boxShadow: const [
@@ -455,14 +456,14 @@ class _ActionBar extends StatelessWidget {
   Widget _borrowerButton(Order order, bool isUpdating, OrdersCubit cubit) {
     return switch (order.status) {
       OrderStatus.shipped => _GradientActionButton(
-          text: 'تأكيد الاستلام',
-          isLoading: isUpdating,
-          onPressed: () => cubit.markAsReceived(order),
-        ),
+        text: 'تأكيد الاستلام',
+        isLoading: isUpdating,
+        onPressed: () => cubit.markAsReceived(order),
+      ),
       OrderStatus.preparing =>
-        const _DisabledButton(text: 'بانتظار إرسال الطلب'),
+      const _DisabledButton(text: 'بانتظار إرسال الطلب'),
       OrderStatus.received =>
-        const _DisabledButton(text: 'تم استلام الطلب'),
+      const _DisabledButton(text: 'تم استلام الطلب'),
     };
   }
 }
@@ -483,42 +484,42 @@ class _GradientActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     return Container(
-      height: 54,
+      height: 54.h,
       decoration: BoxDecoration(
         gradient: buildGradient([colors.buttonStart, colors.buttonEnd]),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(16.r),
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(16.r),
           onTap: isLoading ? null : onPressed,
           child: Center(
             child: isLoading
-                ? const SizedBox(
-                    width: 22,
-                    height: 22,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2.5,
-                      color: Colors.white,
-                    ),
-                  )
+                ? SizedBox(
+              width: 22.r,
+              height: 22.r,
+              child: CircularProgressIndicator(
+                strokeWidth: 2.5,
+                color: Colors.white,
+              ),
+            )
                 : Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        text,
-                        style: smallTextStyle.copyWith(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w800,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      const Icon(Icons.check_rounded,
-                          color: Colors.white, size: 20),
-                    ],
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  text,
+                  style: smallTextStyle.copyWith(
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
                   ),
+                ),
+                SizedBox(width: 8.w),
+                Icon(Icons.check_rounded,
+                    color: Colors.white, size: 20.r),
+              ],
+            ),
           ),
         ),
       ),
@@ -535,16 +536,16 @@ class _DisabledButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     return Container(
-      height: 54,
+      height: 54.h,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: colors.disabled,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(16.r),
       ),
       child: Text(
         text,
         style: smallTextStyle.copyWith(
-          fontSize: 15,
+          fontSize: 15.sp,
           fontWeight: FontWeight.w800,
           color: colors.onDisabled,
         ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/features/orders/domain/entities/order_status.dart';
 
@@ -59,8 +60,8 @@ class _TimelineRow extends StatelessWidget {
           Column(
             children: [
               Container(
-                width: 36,
-                height: 36,
+                width: 36.r,
+                height: 36.r,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: done ? colors.primary : colors.card,
@@ -68,36 +69,36 @@ class _TimelineRow extends StatelessWidget {
                 ),
                 child: Icon(
                   icon,
-                  size: 18,
+                  size: 18.r,
                   color: done ? Colors.white : colors.textGrey,
                 ),
               ),
               if (!isLast)
                 Expanded(
-                  child: Container(width: 2, color: lineColor),
+                  child: Container(width: 2.w, color: lineColor),
                 ),
             ],
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12.w),
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(top: 6, bottom: isLast ? 0 : 22),
+              padding: EdgeInsets.only(top: 6.h, bottom: isLast ? 0 : 22.h),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     title,
                     style: smallTextStyle.copyWith(
-                      fontSize: 15,
+                      fontSize: 15.sp,
                       fontWeight: FontWeight.w700,
                       color: done ? colors.textPrimary : colors.textGrey,
                     ),
                   ),
-                  const SizedBox(height: 2),
+                  SizedBox(height: 2.h),
                   Text(
                     subtitle,
                     style: smallTextStyle.copyWith(
-                      fontSize: 12,
+                      fontSize: 12.sp,
                       color: colors.textGrey,
                     ),
                   ),

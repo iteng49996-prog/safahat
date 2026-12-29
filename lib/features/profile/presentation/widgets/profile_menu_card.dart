@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
 class ProfileMenuCard extends StatelessWidget {
@@ -16,8 +17,8 @@ class ProfileMenuCard extends StatelessWidget {
         rows.add(
           Divider(
             height: 1,
-            indent: 16,
-            endIndent: 16,
+            indent: 16.w,
+            endIndent: 16.w,
             color: colors.border,
           ),
         );
@@ -26,7 +27,7 @@ class ProfileMenuCard extends StatelessWidget {
 
     return Material(
       color: colors.card,
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(24.r),
       elevation: 3,
       shadowColor: const Color(0x1F242A6B),
       clipBehavior: Clip.antiAlias,

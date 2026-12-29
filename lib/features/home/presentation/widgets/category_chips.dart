@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
 import '../../domain/entities/book_category.dart';
@@ -44,12 +45,12 @@ class CategoryChips extends StatelessWidget {
     final palettes = isDark ? _darkPalettes : _palettes;
 
     return SizedBox(
-      height: 46,
+      height: 46.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
         itemCount: categories.length + 1,
-        separatorBuilder: (_, __) => const SizedBox(width: 10),
+        separatorBuilder: (_, __) => SizedBox(width: 10.w),
         itemBuilder: (context, index) {
           if (index == 0) {
             return _CategoryChip(
@@ -102,23 +103,23 @@ class _CategoryChip extends StatelessWidget {
 
     return Material(
       color: selected ? AppColors.of(context).accentFill : palette.bg,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(16.r),
       elevation: selected ? 4 : 0,
       shadowColor: const Color(0x661B1F5A),
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(16.r),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 16, color: foreground),
-              const SizedBox(width: 6),
+              Icon(icon, size: 16.r, color: foreground),
+              SizedBox(width: 6.w),
               Text(
                 label,
                 style: smallTextStyle.copyWith(
-                  fontSize: 14,
+                  fontSize: 14.sp,
                   fontWeight: FontWeight.w600,
                   color: foreground,
                 ),

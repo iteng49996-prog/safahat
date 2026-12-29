@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
 class AddToOrderButton extends StatelessWidget {
@@ -15,13 +16,13 @@ class AddToOrderButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+      padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 12.h),
       decoration: BoxDecoration(
         color: colors.card,
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
             color: Color(0x14000000),
-            blurRadius: 12,
+            blurRadius: 12.r,
             offset: Offset(0, -4),
           ),
         ],
@@ -31,7 +32,7 @@ class AddToOrderButton extends StatelessWidget {
         child: GestureDetector(
           onTap: isAvailable ? onTap : null,
           child: Container(
-            height: 56,
+            height: 56.h,
             decoration: BoxDecoration(
               gradient: isAvailable
                   ? LinearGradient(
@@ -39,7 +40,7 @@ class AddToOrderButton extends StatelessWidget {
               )
                   : null,
               color: isAvailable ? null : colors.disabled,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(18.r),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -47,14 +48,14 @@ class AddToOrderButton extends StatelessWidget {
                 Text(
                   isAvailable ? 'إضافة إلى الطلبية' : 'غير متوفر حالياً',
                   style: smallTextStyle.copyWith(
-                    fontSize: 15,
+                    fontSize: 15.sp,
                     fontWeight: FontWeight.w800,
                     color: isAvailable ? Colors.white : colors.onDisabled,
                   ),
                 ),
                 if (isAvailable) ...[
-                  const SizedBox(width: 8),
-                  const Icon(Icons.add, color: Colors.white, size: 22),
+                  SizedBox(width: 8.w),
+                  Icon(Icons.add, color: Colors.white, size: 22.r),
                 ],
               ],
             ),

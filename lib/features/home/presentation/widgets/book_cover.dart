@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
 import '../../domain/entities/book.dart';
@@ -18,15 +19,15 @@ class BookCover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(18.r),
       child: Stack(
         fit: StackFit.expand,
         children: [
           _ScaledCover(book: book),
         if (onFavoriteTap != null)
             PositionedDirectional(
-              top: 8,
-              end: 8,
+              top: 8.h,
+              end: 8.w,
               child: _FavoriteButton(
                 isFavorite: isFavorite,
                 onTap: onFavoriteTap!,
@@ -62,18 +63,18 @@ class _GeneratedCover extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          const Align(
+          Align(
             alignment: AlignmentDirectional(0.5, -0.1),
-            child: _Ring(size: 120),
+            child: _Ring(size: 120.w),
           ),
-          const Align(
+          Align(
             alignment: AlignmentDirectional(0.5, -0.1),
-            child: _Ring(size: 76),
+            child: _Ring(size: 76.w),
           ),
           PositionedDirectional(
-            start: 12,
-            end: 12,
-            bottom: 10,
+            start: 12.w,
+            end: 12.w,
+            bottom: 10.h,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,18 +84,18 @@ class _GeneratedCover extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: smallTextStyle.copyWith(
-                    fontSize: 14,
+                    fontSize: 14.sp,
                     fontWeight: FontWeight.w800,
                     color: Colors.white,
                   ),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2.h),
                 Text(
                   book.author,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: smallTextStyle.copyWith(
-                    fontSize: 11,
+                    fontSize: 11.sp,
                     color: Colors.white70,
                   ),
                 ),
@@ -144,13 +145,13 @@ class _FavoriteButton extends StatelessWidget {
         customBorder: const CircleBorder(),
         onTap: onTap,
         child: SizedBox(
-          width: 36,
-          height: 36,
+          width: 36.r,
+          height: 36.r,
           child: Icon(
             isFavorite
                 ? Icons.favorite_rounded
                 : Icons.favorite_border_rounded,
-            size: 20,
+            size: 20.r,
             color: isFavorite ? colors.error : appSecondaryColor500,
           ),
         ),
@@ -165,22 +166,27 @@ class _ScaledCover extends StatelessWidget {
 
   final Book book;
 
-  static const double _designWidth = 150;
+  double get _designWidth => 150.w;
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, size) {
-        if (size.maxWidth >= _designWidth) {
+        // العرض كافي (أو لسا صفر بأول frame): ارسمه عادي
+        if (size.maxWidth <= 0 || size.maxWidth >= _designWidth) {
           return _GeneratedCover(book: book);
         }
+
+        // إذا الارتفاع غير محدد منستعمل نسبة ثابتة
+        final ratio =
+            size.hasBoundedHeight ? size.maxHeight / size.maxWidth : 1.4;
 
         // إذا صغير، ارسمه كبير وصغّره بنفس النسبة
         return FittedBox(
           fit: BoxFit.fill,
           child: SizedBox(
             width: _designWidth,
-            height: _designWidth * size.maxHeight / size.maxWidth,
+            height: _designWidth * ratio,
             child: _GeneratedCover(book: book),
           ),
         );

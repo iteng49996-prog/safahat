@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/features/orders/domain/entities/order_status.dart';
 
@@ -16,15 +17,15 @@ class _Pill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(8.r),
       ),
       child: Text(
         label,
         style: smallTextStyle.copyWith(
-          fontSize: 12,
+          fontSize: 12.sp,
           fontWeight: FontWeight.w700,
           color: foreground,
           height: 1.2,
@@ -48,13 +49,13 @@ class OrderStatusChip extends StatelessWidget {
     final colors = AppColors.of(context);
     final (background, foreground) = switch (status) {
       OrderStatus.preparing => (
-          const Color(0xFFFFF4D6),
-          const Color(0xFFB7791F),
-        ),
+      const Color(0xFFFFF4D6),
+      const Color(0xFFB7791F),
+      ),
       OrderStatus.shipped => (
-          const Color(0xFFE3EBFF),
-          const Color(0xFF2F5BEA),
-        ),
+      const Color(0xFFE3EBFF),
+      const Color(0xFF2F5BEA),
+      ),
       OrderStatus.received => (colors.successFill, colors.success),
     };
     return _Pill(

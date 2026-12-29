@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/core/routing/routing.dart';
@@ -64,7 +65,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         backgroundColor: AppColors.of(context).background,
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+            padding: EdgeInsets.fromLTRB(24.w, 8.h, 24.w, 24.h),
             child: Form(
               key: _formKey,
               child: Column(
@@ -74,7 +75,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     title: 'إنشاء حساب',
                     subtitle: 'أنشئ حسابك وابدأ رحلتك مع الكتب',
                   ),
-                  const SizedBox(height: 28),
+                  SizedBox(height: 28.h),
                   RegisterFormFields(
                     nameController: _nameController,
                     phoneController: _phoneController,
@@ -84,7 +85,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     phoneValidator: validatePhoneInput,
                     confirmValidator: _validateConfirm,
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24.h),
                   BlocConsumer<AuthCubit, AuthState>(
                     listenWhen: (p, c) => p.registerState != c.registerState,
                     listener: (context, state) {
@@ -103,7 +104,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         : GradientButton(
                         text: 'إنشاء حساب', onPressed: _submit),
                   ),
-                  const SizedBox(height: 20),
+                  SizedBox(height: 20.h),
                   AuthRedirectLink(
                     message: 'لديك حساب؟',
                     actionText: 'تسجيل الدخول',

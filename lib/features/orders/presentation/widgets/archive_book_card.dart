@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/features/home/presentation/widgets/book_cover.dart';
 import 'package:safahat/features/orders/domain/entities/order.dart';
@@ -26,21 +27,21 @@ class ArchiveBookCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: EdgeInsets.all(14.r),
         decoration: BoxDecoration(
           color: colors.card,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(18.r),
           border: Border.all(color: colors.border),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(
-              width: 56,
-              height: 78,
+              width: 56.r,
+              height: 78.r,
               child: BookCover(book: item.book),
             ),
-            const SizedBox(width: 12),
+            SizedBox(width: 12.w),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,35 +51,35 @@ class ArchiveBookCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: smallTextStyle.copyWith(
-                      fontSize: 15,
+                      fontSize: 15.sp,
                       fontWeight: FontWeight.w800,
                       color: colors.textPrimary,
                     ),
                   ),
-                  const SizedBox(height: 2),
+                  SizedBox(height: 2.h),
                   Text(
                     item.book.author,
                     style: smallTextStyle.copyWith(
-                      fontSize: 12,
+                      fontSize: 12.sp,
                       color: colors.textGrey,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8.h),
                   Text(
                     'استلام ${formatArabicDate(order.createdAt)}',
                     style: smallTextStyle.copyWith(
-                      fontSize: 12,
+                      fontSize: 12.sp,
                       color: colors.textGrey,
                     ),
                   ),
                   Text(
                     'إرجاع ${formatArabicDate(item.returnDate)}',
                     style: smallTextStyle.copyWith(
-                      fontSize: 12,
+                      fontSize: 12.sp,
                       color: colors.textGrey,
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  SizedBox(height: 10.h),
                   OrderStatusChip(
                     status: order.status,
                     label: 'تم الإرجاع',

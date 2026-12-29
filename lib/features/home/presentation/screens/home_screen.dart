@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 import 'package:safahat/features/favorites/presentation/bloc/favorites_cubit.dart';
@@ -59,12 +60,12 @@ class _HomeScreenState extends State<HomeScreen> {
           booksContent = GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 24.h),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              mainAxisSpacing: 16,
-              crossAxisSpacing: 14,
-              mainAxisExtent: 236,
+              mainAxisSpacing: 16.h,
+              crossAxisSpacing: 14.w,
+              mainAxisExtent: 236.h,
             ),
             itemCount: books.length,
             itemBuilder: (context, index) {
@@ -100,11 +101,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   physics: const AlwaysScrollableScrollPhysics(),
                   children: [
                     Padding(
-                      padding: const EdgeInsets.only(top: 20),
+                      padding: EdgeInsets.only(top: 20.h),
                       child: HomeSearchBar(onChanged: cubit.search),
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(top: 16),
+                      padding: EdgeInsets.only(top: 16.h),
                       child: CategoryChips(
                         categories: state.categories,
                         selectedId: state.selectedCategoryId,
@@ -137,7 +138,7 @@ class _MessageBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 20),
+      padding: EdgeInsets.symmetric(vertical: 40.h, horizontal: 20.w),
       child: Column(
         children: [
           Text(
@@ -148,7 +149,7 @@ class _MessageBlock extends StatelessWidget {
             ),
           ),
           if (actionLabel != null) ...[
-            const SizedBox(height: 12),
+            SizedBox(height: 12.h),
             TextButton(onPressed: onAction, child: Text(actionLabel!)),
           ],
         ],

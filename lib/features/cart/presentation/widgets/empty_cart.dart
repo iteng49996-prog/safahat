@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/resources/colors_and_styles.dart';
 import '../../../../core/widget/gradient_button.dart';
@@ -15,36 +16,36 @@ class EmptyCart extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 170,
-            height: 170,
+            width: 170.r,
+            height: 170.r,
             alignment: Alignment.center,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: colors.softTop,
             ),
             child: Icon(Icons.menu_book_rounded,
-                size: 72, color: colors.primary),
+                size: 72.r, color: colors.primary),
           ),
-          const SizedBox(height: 28),
+          SizedBox(height: 28.h),
           Text(
             'طلبيتك فارغة',
             style: mainTextStyle.copyWith(
-              fontSize: 20,
+              fontSize: 20.sp,
               color: colors.textPrimary,
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8.h),
           Text(
             'أضف كتباً إلى طلبيتك لتبدأ رحلة قراءة جديدة',
             textAlign: TextAlign.center,
             style: smallTextStyle.copyWith(
-              fontSize: 13,
+              fontSize: 13.sp,
               color: colors.textGrey,
             ),
           ),
-          const SizedBox(height: 24),
+          SizedBox(height: 24.h),
           SizedBox(
-            width: 200,
+            width: 200.w,
             child: GradientButton(
               text: 'تصفح الكتب',
               onPressed: () => Navigator.pop(context),
