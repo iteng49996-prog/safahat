@@ -9,10 +9,12 @@ class ProfileHeaderSection extends StatelessWidget {
     required this.phone,
     required this.onEditTap,
     this.onCameraTap,
+    this.avatarUrl,
   });
 
   final String name;
   final String phone;
+  final String? avatarUrl;
   final VoidCallback onEditTap;
   final VoidCallback? onCameraTap;
 
@@ -44,10 +46,21 @@ class ProfileHeaderSection extends StatelessWidget {
                   ),
                 ],
               ),
-              child: Text(
-                initial,
-                style: mainTextStyle.copyWith(fontSize: 36.sp, color: appNavyColor),
-              ),
+              child: avatarUrl == null
+                  ? Text(
+                      initial,
+                      style: mainTextStyle.copyWith(fontSize: 36.sp, color: appNavyColor),
+                    )
+                  : ClipOval(
+                      child: Image.network(
+                        avatarUrl!,
+                        width: 88.r,
+                        height: 88.r,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) =>
+                            Icon(Icons.broken_image_outlined, size: 32.r),
+                      ),
+                    ),
             ),
             PositionedDirectional(
               bottom: 0,

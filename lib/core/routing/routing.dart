@@ -1,3 +1,4 @@
+import 'package:safahat/features/auth/presentation/otp/screens/otp_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safahat/features/cart/presentation/screens/cart_screen.dart';
@@ -11,6 +12,7 @@ import '../../features/home/presentation/screens/book_details_screen.dart';
 import '../../features/mainlayout/presentation/screens/main_layout_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
 import '../di/injection.dart';
+import '../../features/profile/presentation/bloc/profile_cubit.dart';
 
 
 abstract class Routes
@@ -68,6 +70,7 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
           providers: [
             BlocProvider(create: (_) => sl<HomeCubit>()..load(),),
             BlocProvider(create: (_) => sl<AuthCubit>()),
+            BlocProvider(create: (_) => sl<ProfileCubit>()),
           ],
           child: const MainLayoutScreen(),
         ),
@@ -103,7 +106,16 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
         ),
         settings: settings,
       );
-      case Routes.cart:
+      case Routes.verifyOtpScreen:
+      return MaterialPageRoute(
+        builder: (_) => BlocProvider(
+          create: (_) => sl<AuthCubit>(),
+          child: OtpScreen(phone: settings.arguments as String),
+        ),
+        settings: settings,
+      );
+
+    case Routes.cart:
   return MaterialPageRoute(
     builder: (_) => const CartScreen(),
     settings: settings,

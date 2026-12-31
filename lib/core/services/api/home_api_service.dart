@@ -17,8 +17,11 @@ class HomeApiService {
 
   Future<User> getMe() async {
     try {
-      final res = await _dio.get(AuthEndpoints.me, options: _auth);
-      return UserModel.fromJson(res.data as Map<String, dynamic>);
+      final res = await _dio.get(AuthEndpoints.profile, options: _auth);
+      final data = res.data as Map<String, dynamic>;
+      // بيشتغل سواء الرد مغلّف بـ user أو data أو بدون تغليف
+      final json = data['user'] ?? data['data'] ?? data;
+      return UserModel.fromJson(json as Map<String, dynamic>);
     } catch (e) {
       throw ErrorHandler.handle(e);
     }

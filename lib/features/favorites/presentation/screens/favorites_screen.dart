@@ -44,7 +44,7 @@ class _FavoritesView extends StatelessWidget {
           color: colors.background,
           child: Column(
             children: [
-              CartAwareUserHeader(userName: home.user?.name ?? ''),
+              CartAwareUserHeader(userName: home.user?.name ?? '', avatarUrl: home.user?.avatarUrl),
               Padding(
                 padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 0),
                 child: _SearchField(onChanged: cubit.search),
@@ -52,7 +52,6 @@ class _FavoritesView extends StatelessWidget {
               Expanded(
                 child: BlocBuilder<FavoritesCubit, FavoritesState>(
                   builder: (context, state) {
-                    // ما في كتب أصلاً -> الحالة الفاضية
                     if (state.books.isEmpty) {
                       return Padding(
                         padding: EdgeInsets.all(24.r),
@@ -129,7 +128,7 @@ class _FavoritesView extends StatelessWidget {
   }
 }
 
-/// حقل "ابحث في المفضلة"
+
 class _SearchField extends StatelessWidget {
   const _SearchField({required this.onChanged});
 

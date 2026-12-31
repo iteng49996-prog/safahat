@@ -9,13 +9,13 @@ class AuthRepositoryImpl implements AuthRepository {
   final AuthApiService _remote;
 
   @override
-  Future<User> login({required String phone, required String password}) async {
+  Future<User?> login({required String phone, required String password}) async {
     final res = await _remote.login(phone: phone, password: password);
-    return res.user;
+    return res.token == null ? null : res.user;
   }
 
   @override
-  Future<User> register({
+  Future<User?> register({
     required String name,
     required String phone,
     required String password,
@@ -27,8 +27,17 @@ class AuthRepositoryImpl implements AuthRepository {
       password: password,
       passwordConfirmation: passwordConfirmation,
     );
-    return res.user;
+    return res.token == null ? null : res.user;
   }
+
+  @override
+  Future<User?> verifyOtp({required String phone, required String code}) async {
+    final res = await _remote.verifyOtp(phone: phone, code: code);
+    return res.token == null ? null : res.user;
+  }
+
+  @override
+  Future<void> resendOtp(String phone) => _remote.resendOtp(phone);
 
   @override
   Future<void> logout() => _remote.logout();

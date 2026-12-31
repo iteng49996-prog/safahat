@@ -71,12 +71,24 @@ class _LoginScreenState extends State<LoginScreen> {
                   BlocConsumer<AuthCubit, AuthState>(
                     listenWhen: (p, c) => p.loginState != c.loginState,
                     listener: (context, state) {
-                      if (state.loginState == StateValue.loaded) {
+                      if (state.loginState == StateValue.loaded &&
+                          state.user == null) {
+                        Navigator.pushNamed(context, Routes.verifyOtpScreen,
+                            arguments: phoneWithZero(_phoneController.text));
+                      } else if (state.loginState == StateValue.loaded) {
                         Navigator.pushNamedAndRemoveUntil(
                             context, Routes.mainLayout, (_) => false);
                       } else if (state.loginState == StateValue.error) {
+                        final msg = state.loginMessage;
+                        final phone = phoneWithZero(_phoneController.text);
+
+                        if (msg.contains('مؤكد') || msg.toLowerCase().contains('verif')) {
+                          context.read<AuthCubit>().resendOtp(phone);
+                          Navigator.pushNamed(context, Routes.verifyOtpScreen, arguments: phone);
+                        }
+
                         ScaffoldMessenger.of(context)
-                            .showSnackBar(SnackBar(content: Text(state.loginMessage)));
+                            .showSnackBar(SnackBar(content: Text(msg)));
                       }
                     },
                     buildWhen: (p, c) => p.loginState != c.loginState,

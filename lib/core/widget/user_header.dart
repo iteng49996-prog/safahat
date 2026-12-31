@@ -7,6 +7,7 @@ class UserHeader extends StatelessWidget {
   const UserHeader({
     super.key,
     required this.userName,
+    this.avatarUrl,
     this.cartCount = 0,
     this.hasUnreadNotifications = false,
     this.onCartTap,
@@ -14,6 +15,7 @@ class UserHeader extends StatelessWidget {
   });
 
   final String userName;
+  final String? avatarUrl;
   final int cartCount;
   final bool hasUnreadNotifications;
   final VoidCallback? onCartTap;
@@ -38,7 +40,7 @@ class UserHeader extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 18.h),
           child: Row(
             children: [
-              _Avatar(initial: initial),
+              _Avatar(initial: initial, avatarUrl: avatarUrl),
               SizedBox(width: 12.w),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -126,9 +128,10 @@ class UserHeader extends StatelessWidget {
 }
 
 class _Avatar extends StatelessWidget {
-  const _Avatar({required this.initial});
+  const _Avatar({required this.initial, this.avatarUrl});
 
   final String initial;
+  final String? avatarUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -147,6 +150,15 @@ class _Avatar extends StatelessWidget {
           ),
         ],
       ),
+      foregroundDecoration: avatarUrl == null
+          ? null
+          : BoxDecoration(
+              shape: BoxShape.circle,
+              image: DecorationImage(
+                image: NetworkImage(avatarUrl!),
+                fit: BoxFit.cover,
+              ),
+            ),
       child: Text(
         initial,
         style: mainTextStyle.copyWith(fontSize: 22.sp, color: appNavyColor),

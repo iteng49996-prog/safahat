@@ -1,4 +1,6 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:safahat/core/errors/error_handler.dart'; 
 import 'package:safahat/core/secure_storage/secure_storage_interface.dart';
 import 'package:safahat/features/auth/data/datasources/auth_endpoints.dart';
@@ -23,8 +25,7 @@ class AuthApiService {
         data: {'phone': phone, 'password': password},
       );
       final auth = AuthResponseModel.fromJson(res.data);
-      await _local.clearUser();
-      await _tokenStorage.saveAccessToken(auth.token);
+      await _saveSession(auth);
       return auth;
     } catch (e) {
       throw ErrorHandler.handle(e);
@@ -47,13 +48,48 @@ class AuthApiService {
           'password_confirmation': passwordConfirmation,
         },
       );
+      _showDebugCode(res.data);
       final auth = AuthResponseModel.fromJson(res.data);
-      await _local.clearUser();
-      await _tokenStorage.saveAccessToken(auth.token);
+      await _saveSession(auth);
       return auth;
     } catch (e) {
       throw ErrorHandler.handle(e);
     }
+  }
+
+  Future<AuthResponseModel> verifyOtp({
+    required String phone,
+    required String code,
+  }) async {
+    try {
+      final res = await _dio.post(
+        AuthEndpoints.verifyOtp,
+        data: {'phone': phone, 'code': code},
+      );
+      final auth = AuthResponseModel.fromJson(res.data);
+      await _saveSession(auth);
+      return auth;
+    } catch (e) {
+      throw ErrorHandler.handle(e);
+    }
+  }
+
+  Future<void> resendOtp(String phone) async {
+    try {
+      final res =
+      await _dio.post(AuthEndpoints.resendOtp, data: {'phone': phone});
+      debugPrint('OTP: ${res.data}');
+      _showDebugCode(res.data);
+    } catch (e) {
+      throw ErrorHandler.handle(e);
+    }
+  }
+
+  Future<void> _saveSession(AuthResponseModel auth) async {
+    final token = auth.token;
+    if (token == null) return;
+    await _local.clearUser();
+    await _tokenStorage.saveAccessToken(token);
   }
 
   Future<void> logout() async {
@@ -74,4 +110,13 @@ class AuthApiService {
       throw error;
     }
   }
+
+  void _showDebugCode(dynamic data) {
+    if (!kDebugMode) return;
+    final code = data is Map ? data['debug_code'] : null;
+    if (code != null) {
+      Fluttertoast.showToast(msg: 'كود التحقق: $code');
+    }
+  }
+
 }

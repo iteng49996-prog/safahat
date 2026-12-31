@@ -89,7 +89,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   BlocConsumer<AuthCubit, AuthState>(
                     listenWhen: (p, c) => p.registerState != c.registerState,
                     listener: (context, state) {
-                      if (state.registerState == StateValue.loaded) {
+                      if (state.registerState == StateValue.loaded &&
+                          state.user == null) {
+                        Navigator.pushNamed(context, Routes.verifyOtpScreen,
+                            arguments: phoneWithZero(_phoneController.text));
+                      } else if (state.registerState == StateValue.loaded) {
                         Navigator.pushNamedAndRemoveUntil(
                             context, Routes.mainLayout, (_) => false);
                       } else if (state.registerState == StateValue.error) {

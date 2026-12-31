@@ -91,6 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             CartAwareUserHeader(
               userName: state.user?.name ?? '',
+              avatarUrl: state.user?.avatarUrl,
               onNotificationsTap: () {},
             ),
             Expanded(

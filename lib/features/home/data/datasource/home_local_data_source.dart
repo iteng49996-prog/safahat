@@ -15,7 +15,9 @@ class HomeLocalDataSource {
   static const _categoriesKey = 'cached_categories';
 
   Future<void> saveUser(User user) => _save(_userKey, [
-        {'id': user.id, 'name': user.name, 'phone': user.phone, 'role': user.role},
+        {'id': user.id, 'name': user.name, 'phone': user.phone, 'role': user.role,
+         'rating': user.rating,
+         'avatar_url': user.avatarUrl},
       ]);
 
   Future<User?> getUser() async {

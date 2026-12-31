@@ -11,10 +11,12 @@ class CartAwareUserHeader extends StatelessWidget {
   const CartAwareUserHeader({
     super.key,
     required this.userName,
+    this.avatarUrl,
     this.onNotificationsTap,
   });
 
   final String userName;
+  final String? avatarUrl;
   final VoidCallback? onNotificationsTap;
 
   @override
@@ -25,6 +27,7 @@ class CartAwareUserHeader extends StatelessWidget {
         builder: (context, state) {
           return UserHeader(
             userName: userName,
+            avatarUrl: avatarUrl,
             cartCount: state.count,
          onCartTap: () {
             Navigator.pushNamed(context, '/cart');},

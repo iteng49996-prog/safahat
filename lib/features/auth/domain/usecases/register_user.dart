@@ -7,7 +7,7 @@ class RegisterUser {
 
   final AuthRepository _repository;
 
-  Future<User> call({
+  Future<User?> call({
     required String name,
     required String phone,
     required String password,

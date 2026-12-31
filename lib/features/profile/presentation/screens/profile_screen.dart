@@ -14,6 +14,8 @@ import '../../../favorites/presentation/bloc/favorites_store.dart';
 import '../../../home/presentation/bloc/home_cubit.dart';
 import '../../../home/presentation/bloc/home_states.dart';
 import '../utils/phone_display.dart';
+import '../bloc/profile_cubit.dart';
+import '../widgets/profile_dialogs.dart';
 import '../widgets/theme_mode_sheet.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -51,9 +53,26 @@ class ProfileScreen extends StatelessWidget {
         final name = state.user?.name ?? '';
         final phone = formatPhoneForDisplay(state.user?.phone ?? '');
 
+        final avatarUrl = state.user?.avatarUrl;
+
         return Column(
           children: [
-            UserHeader(userName: name),
+            UserHeader(userName: name, avatarUrl: avatarUrl),
+            BlocConsumer<ProfileCubit, ProfileState>(
+              listener: (context, profile) {
+                if (profile.status == StateValue.loaded) {
+                  context.read<HomeCubit>().loadUser();
+                } else if (profile.status == StateValue.error) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(profile.message)),
+                  );
+                }
+              },
+              builder: (context, profile) =>
+                  profile.status == StateValue.loading
+                      ? const LinearProgressIndicator()
+                      : const SizedBox.shrink(),
+            ),
             Expanded(
               child: ListView(
                 padding: EdgeInsets.all(20.r),
@@ -62,8 +81,10 @@ class ProfileScreen extends StatelessWidget {
                   ProfileHeaderSection(
                     name: name,
                     phone: phone,
-                    onEditTap: () {},
-                    onCameraTap: () {},
+                    avatarUrl: avatarUrl,
+                    onEditTap: () => showEditNameDialog(context, name),
+                    onCameraTap: () =>
+                        showAvatarSheet(context, hasAvatar: avatarUrl != null),
                   ),
                   SizedBox(height: 24.h),
                   ProfileMenuCard(

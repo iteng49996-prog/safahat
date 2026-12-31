@@ -1,3 +1,4 @@
+import 'package:safahat/features/auth/domain/usecases/otp_usecases.dart';
 import 'package:get_it/get_it.dart';
 import 'package:safahat/core/network/api_client.dart';
 import 'package:safahat/core/secure_storage/secure_storage_interface.dart';
@@ -29,6 +30,9 @@ import 'package:safahat/features/orders/domain/usecases/create_order.dart';
 import 'package:safahat/features/orders/domain/usecases/update_order_status.dart';
 import 'package:safahat/features/orders/domain/usecases/update_payment_status.dart';
 
+import '../../features/profile/data/datasources/profile_api_service.dart';
+import '../../features/profile/presentation/bloc/profile_cubit.dart';
+
 final sl = GetIt.instance;
 
 void setupDI() {
@@ -41,8 +45,16 @@ void setupDI() {
   sl.registerLazySingleton(() => LoginUser(sl()));
   sl.registerLazySingleton(() => RegisterUser(sl()));
   sl.registerLazySingleton(() => LogoutUser(sl()));
+  sl.registerLazySingleton(() => VerifyOtp(sl()));
+  sl.registerLazySingleton(() => ResendOtp(sl()));
   sl.registerFactory(
-        () => AuthCubit(loginUser: sl(), registerUser: sl(), logoutUser: sl()),
+        () => AuthCubit(
+          loginUser: sl(),
+          registerUser: sl(),
+          logoutUser: sl(),
+          verifyOtp: sl(),
+          resendOtp: sl(),
+        ),
   );
 
   sl.registerLazySingleton(() => HomeApiService(sl<ApiClient>().dio));
@@ -56,6 +68,9 @@ void setupDI() {
   sl.registerFactory(
         () => HomeCubit(getMe: sl(), getBooks: sl(), getCategories: sl()),
   );
+
+  sl.registerLazySingleton(() => ProfileApiService(sl<ApiClient>().dio));
+  sl.registerFactory(() => ProfileCubit(sl()));
 
   sl.registerLazySingleton(() => OrdersApiService(sl<ApiClient>().dio));
 
