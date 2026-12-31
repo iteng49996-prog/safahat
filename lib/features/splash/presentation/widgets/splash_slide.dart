@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
 
@@ -25,12 +26,12 @@ class SplashSlide extends StatelessWidget {
       children: [
         Image.asset(imagePath, width: 280),
         Text(
-          'صفحات',
+          tr.appName,
           style: mainTextStyle.copyWith(fontSize: 44, color: textColor),
         ),
         const SizedBox(height: 8),
         Text(
-          'استعر كتابك بسهولة',
+          tr.slogan,
           style: smallTextStyle.copyWith(color: textColor.withAlpha(204)),
         ),
       ],

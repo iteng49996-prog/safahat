@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -43,7 +44,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         backgroundColor: AppColors.of(context).background,
         body: SafeArea(
@@ -53,10 +54,10 @@ class _LoginScreenState extends State<LoginScreen> {
               key: _formKey,
               child: Column(
                 children: [
-                  const AuthHeader(
+                  AuthHeader(
                     imagePath: 'assets/images/book.png',
-                    title: 'تسجيل الدخول',
-                    subtitle: 'مرحباً بعودتك إلى مكتبتك',
+                    title: tr.login,
+                    subtitle: tr.loginSubtitle,
                     showBackButton: false,
                   ),
                   SizedBox(height: 28.h),
@@ -94,12 +95,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     buildWhen: (p, c) => p.loginState != c.loginState,
                     builder: (context, state) => state.loginState == StateValue.loading
                         ? const CircularProgressIndicator()
-                        : GradientButton(text: 'تسجيل الدخول', onPressed: _submit),
+                        : GradientButton(text: tr.login, onPressed: _submit),
                   ),
                   SizedBox(height: 20.h),
                   AuthRedirectLink(
-                    message: 'ليس لديك حساب؟',
-                    actionText: 'سجل الآن',
+                    message: tr.noAccount,
+                    actionText: tr.signUpNow,
                     onTap: () => Navigator.pushReplacementNamed(
                       context,
                       Routes.register,

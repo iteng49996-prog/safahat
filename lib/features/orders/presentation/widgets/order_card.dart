@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -47,7 +48,7 @@ class OrderCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'طلب رقم ${order.displayNumber}',
+                        tr.orderTitle(order.displayNumber),
                         style: smallTextStyle.copyWith(
                           fontSize: 15.sp,
                           fontWeight: FontWeight.w800,
@@ -56,7 +57,7 @@ class OrderCard extends StatelessWidget {
                       ),
                       SizedBox(height: 4.h),
                       Text(
-                        '${formatArabicDate(order.createdAt)} · ${order.booksCount} كتب',
+                        tr.orderSummary(formatArabicDate(order.createdAt), order.booksCount),
                         style: smallTextStyle.copyWith(
                           fontSize: 12.sp,
                           color: colors.textGrey,

@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
@@ -10,7 +11,7 @@ Future<void> showEditNameDialog(BuildContext context, String current) async {
   final name = await showDialog<String>(
     context: context,
     builder: (dialogContext) => AlertDialog(
-      title: const Text('تعديل الاسم'),
+      title: Text(tr.editName),
       content: TextFormField(
         initialValue: current,
         autofocus: true,
@@ -20,7 +21,7 @@ Future<void> showEditNameDialog(BuildContext context, String current) async {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dialogContext),
-          child: const Text('إلغاء'),
+          child: Text(tr.cancel),
         ),
         TextButton(
           onPressed: () {
@@ -28,7 +29,7 @@ Future<void> showEditNameDialog(BuildContext context, String current) async {
               Navigator.pop(dialogContext, value.trim());
             }
           },
-          child: const Text('حفظ'),
+          child: Text(tr.save),
         ),
       ],
     ),
@@ -51,13 +52,13 @@ Future<void> showAvatarSheet(
         children: [
           ListTile(
             leading: const Icon(Icons.photo_library_outlined),
-            title: const Text('اختيار صورة من المعرض'),
+            title: Text(tr.pickFromGallery),
             onTap: () => Navigator.pop(sheetContext, 'pick'),
           ),
           if (hasAvatar)
             ListTile(
               leading: const Icon(Icons.delete_outline),
-              title: const Text('حذف الصورة'),
+              title: Text(tr.deletePhoto),
               onTap: () => Navigator.pop(sheetContext, 'remove'),
             ),
         ],

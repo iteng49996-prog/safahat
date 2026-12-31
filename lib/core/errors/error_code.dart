@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'error_messages.dart';
 
 enum ErrorCode {
@@ -33,7 +34,7 @@ enum ErrorCode {
 
 extension ErrorCodeLocalization on ErrorCode {
   String getLocalizedMessage() {
-    final languageMessages = errorMessages['ar']!;
+    final languageMessages = errorMessages[tr.localeName]!;
     return languageMessages[this] ?? languageMessages[ErrorCode.UNKNOWN]!;
   }
 }

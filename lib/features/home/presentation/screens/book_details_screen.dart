@@ -34,7 +34,7 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
     final book = widget.book;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         backgroundColor: AppColors.of(context).card,
         body: Column(

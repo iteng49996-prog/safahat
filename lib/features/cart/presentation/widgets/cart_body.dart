@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -66,17 +67,17 @@ class _CartBodyState extends State<CartBody> {
                 SizedBox(height: 12.h),
               ],
               SizedBox(height: 8.h),
-              Text('العنوان',
+              Text(tr.address,
                   style: smallTextStyle.copyWith(
                       fontSize: 14.sp, fontWeight: FontWeight.w700,
                       color: colors.textPrimary)),
               SizedBox(height: 8.h),
               Field(
                 controller: _addressController,
-                hint: 'دمشق، المزة، شارع الجلاء',
+                hint: tr.addressHint,
               ),
               SizedBox(height: 16.h),
-              Text('معلومات الدفع',
+              Text(tr.paymentInfo,
                   style: smallTextStyle.copyWith(
                       fontSize: 14.sp, fontWeight: FontWeight.w700,
                       color: colors.textPrimary)),
@@ -96,12 +97,12 @@ class _CartBodyState extends State<CartBody> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('الدفع عند الاستلام',
+                          Text(tr.cashOnDelivery,
                               style: smallTextStyle.copyWith(
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w700,
                                   color: colors.textPrimary)),
-                          Text('نقداً أو عن طريق بطاقة الدفع',
+                          Text(tr.cashOrCard,
                               style: smallTextStyle.copyWith(
                                   fontSize: 12.sp, color: colors.textGrey)),
                         ],
@@ -111,14 +112,14 @@ class _CartBodyState extends State<CartBody> {
                 ),
               ),
               SizedBox(height: 16.h),
-              Text('ملاحظات',
+              Text(tr.notes,
                   style: smallTextStyle.copyWith(
                       fontSize: 14.sp, fontWeight: FontWeight.w700,
                       color: colors.textPrimary)),
               SizedBox(height: 8.h),
               Field(
                 controller: _notesController,
-                hint: 'أضف أي ملاحظة للمكتبة (اختياري)',
+                hint: tr.notesHint,
                 maxLines: 2,
               ),
             ],
@@ -144,11 +145,11 @@ class _CartBodyState extends State<CartBody> {
               children: [
                 Row(
                   children: [
-                    Text('عدد الكتب ${state.count}',
+                    Text(tr.booksNumber(state.count),
                         style: smallTextStyle.copyWith(
                             color: colors.textGrey)),
                     const Spacer(),
-                    Text('الإجمالي ${formatPrice(state.total)}',
+                    Text(tr.total(formatPrice(state.total)),
                         style: smallTextStyle.copyWith(
                             fontSize: 16.sp,
                             fontWeight: FontWeight.w800,
@@ -157,7 +158,7 @@ class _CartBodyState extends State<CartBody> {
                 ),
                 SizedBox(height: 12.h),
                 GradientButton(
-                  text: 'إرسال الطلب',
+                  text: tr.sendOrder,
                   isLoading: state.isSubmitting,
                   onPressed: () => cubit.submitOrder(
                     address: _addressController.text.trim(),

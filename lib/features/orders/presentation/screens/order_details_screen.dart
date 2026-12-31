@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -47,7 +48,7 @@ class _OrderDetailsView extends StatelessWidget {
     final colors = AppColors.of(context);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         backgroundColor: colors.card,
         body: BlocConsumer<OrdersCubit, OrdersState>(
@@ -83,7 +84,7 @@ class _OrderDetailsView extends StatelessWidget {
                         if (args.isOwner && order.borrowerName != null)
                           _InfoLine(
                             icon: Icons.person_outline_rounded,
-                            title: 'المستعير',
+                            title: tr.borrower,
                             value:
                             '${order.borrowerName} · ${order.borrowerPhone ?? ''}',
                           ),
@@ -124,7 +125,7 @@ class _TopBar extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'تاريخ الطلب',
+                tr.orderDate,
                 style: smallTextStyle.copyWith(
                   fontSize: 12.sp,
                   color: colors.textGrey,
@@ -163,7 +164,7 @@ class _BooksSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'الكتب (${order.booksCount})',
+            tr.booksTitle(order.booksCount),
             style: smallTextStyle.copyWith(
               fontSize: 17.sp,
               fontWeight: FontWeight.w800,
@@ -202,7 +203,7 @@ class _BooksSection extends StatelessWidget {
                         ),
                         SizedBox(height: 6.h),
                         Text(
-                          'موعد الإرجاع ${formatArabicDate(item.returnDate)}',
+                          tr.returnDateValue(formatArabicDate(item.returnDate)),
                           style: smallTextStyle.copyWith(
                             fontSize: 12.sp,
                             color: colors.textPrimary,
@@ -294,10 +295,10 @@ class _LocationRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return _InfoLine(
       icon: Icons.location_on_outlined,
-      title: 'موقع التوصيل',
+      title: tr.deliveryLocation,
       value: order.latitude != null
-          ? 'تم تحديد الموقع على الخريطة'
-          : 'لم يتم تحديد موقع التوصيل',
+          ? tr.locationSet
+          : tr.locationNotSet,
     );
   }
 }
@@ -325,8 +326,8 @@ class _PaymentRow extends StatelessWidget {
               Expanded(
                 child: _InfoLine(
                   icon: Icons.credit_card_outlined,
-                  title: 'الدفع',
-                  value: order.paymentInfo ?? 'الدفع عند الاستلام',
+                  title: tr.payment,
+                  value: order.paymentInfo ?? tr.cashOnDelivery,
                 ),
               ),
               Padding(
@@ -349,8 +350,8 @@ class _PaymentRow extends StatelessWidget {
                     .updatePaymentStatus(order, nextPayment),
                 child: Text(
                   nextPayment == PaymentStatus.paid
-                      ? 'تحديد كمدفوع'
-                      : 'تحديد كغير مدفوع',
+                      ? tr.markPaid
+                      : tr.markUnpaid,
                   style: smallTextStyle.copyWith(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w700,
@@ -385,12 +386,12 @@ class _TotalRow extends StatelessWidget {
         child: Row(
           children: [
             Text(
-              'عدد الكتب ${order.booksCount}',
+              tr.booksNumber(order.booksCount),
               style: smallTextStyle.copyWith(color: colors.textGrey),
             ),
             const Spacer(),
             Text(
-              'الإجمالي ${formatPrice(order.totalPrice)}',
+              tr.total(formatPrice(order.totalPrice)),
               style: smallTextStyle.copyWith(
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w800,
@@ -444,26 +445,28 @@ class _ActionBar extends StatelessWidget {
   Widget _ownerButton(Order order, bool isUpdating, OrdersCubit cubit) {
     final next = order.status.next;
     if (next == null) {
-      return const _DisabledButton(text: 'تم تسليم الطلب');
+      return _DisabledButton(text: tr.orderDelivered);
     }
-    return _GradientActionButton(
-      text: 'تحديث الحالة إلى: ${next.label}',
-      isLoading: isUpdating,
-      onPressed: () => cubit.advanceStatus(order),
+    return Builder(
+      builder: (context) => _GradientActionButton(
+        text: tr.updateStatusTo(next.label),
+        isLoading: isUpdating,
+        onPressed: () => cubit.advanceStatus(order),
+      ),
     );
   }
 
   Widget _borrowerButton(Order order, bool isUpdating, OrdersCubit cubit) {
     return switch (order.status) {
       OrderStatus.shipped => _GradientActionButton(
-        text: 'تأكيد الاستلام',
+        text: tr.confirmReceipt,
         isLoading: isUpdating,
         onPressed: () => cubit.markAsReceived(order),
       ),
       OrderStatus.preparing =>
-      const _DisabledButton(text: 'بانتظار إرسال الطلب'),
+      _DisabledButton(text: tr.awaitingShipment),
       OrderStatus.received =>
-      const _DisabledButton(text: 'تم استلام الطلب'),
+      _DisabledButton(text: tr.orderReceived),
     };
   }
 }

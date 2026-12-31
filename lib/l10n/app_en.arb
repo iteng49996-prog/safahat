@@ -1,0 +1,420 @@
+{
+  "@@locale": "en",
+  "statusPreparing": "Preparing",
+  "statusShipped": "Shipped",
+  "statusReceived": "Received",
+  "paymentUnpaid": "Unpaid",
+  "paymentPaid": "Paid",
+  "authRegistered": "Registered successfully.",
+  "authInvalidCredentials": "Invalid phone number or password.",
+  "authLoggedIn": "Logged in successfully.",
+  "authLoggedOut": "Logged out successfully.",
+  "authorizationDenied": "You are not authorized to perform this action.",
+  "errorUnauthenticated": "You are not logged in.",
+  "errorNotFound": "The requested item was not found.",
+  "favoritesAdded": "Book added to favorites successfully.",
+  "favoritesRemoved": "Book removed from favorites successfully.",
+  "notificationsMarkedRead": "Notification marked as read.",
+  "ordersOverdueBooks": "You have overdue books. Please return them before placing a new order.",
+  "ordersAvailableCopies": "Only {available} copies of \"{book}\" are available.",
+  "@ordersAvailableCopies": {
+    "placeholders": {
+      "available": {
+        "type": "int"
+      },
+      "book": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersNotYourOrder": "This is not your order.",
+  "ordersReceiveOnly": "You can only mark an order as received.",
+  "ordersInvalidStatusTransition": "Cannot change status from {from} to {to}.",
+  "@ordersInvalidStatusTransition": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersNotEnoughCopies": "Not enough copies of \"{book}\".",
+  "@ordersNotEnoughCopies": {
+    "placeholders": {
+      "book": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersNewRequestTitle": "New Borrow Request",
+  "ordersNewRequestBody": "{name} placed a new borrow request #{orderId}.",
+  "@ordersNewRequestBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "orderId": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersDueSoonTitle": "Book Return Reminder",
+  "remindersDueSoonBody": "You have 2 days left to return \"{book}\".",
+  "@remindersDueSoonBody": {
+    "placeholders": {
+      "book": {
+        "type": "String"
+      }
+    }
+  },
+  "remindersDueTodayTitle": "Book Return Due Today",
+  "remindersDueTodayBody": "Today is the return date for \"{book}\". Please return it on time.",
+  "@remindersDueTodayBody": {
+    "placeholders": {
+      "book": {
+        "type": "String"
+      }
+    }
+  },
+  "validationRequired": "The {field} is required.",
+  "@validationRequired": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "validationMinLength": "The {field} must be at least {min} characters.",
+  "@validationMinLength": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "validationConfirmed": "The {field} confirmation does not match.",
+  "@validationConfirmed": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "validationNumber": "The {field} must be a number.",
+  "@validationNumber": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "validationMinValue": "The {field} must be at least {min}.",
+  "@validationMinValue": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "validationDateAfterToday": "The {field} must be a date after today.",
+  "@validationDateAfterToday": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "validationNoBooks": "Add at least one book to the order.",
+  "fieldName": "name",
+  "fieldPhone": "phone number",
+  "fieldPassword": "password",
+  "fieldPasswordConfirmation": "password confirmation",
+  "fieldCategory": "category",
+  "fieldTitle": "book title",
+  "fieldAuthor": "author",
+  "fieldDescription": "description",
+  "fieldPrice": "price",
+  "fieldQuantity": "quantity",
+  "fieldReturnDate": "return date",
+  "appName": "Safahat",
+  "welcome": "Hello,",
+  "login": "Log in",
+  "loginSubtitle": "Welcome back to your library",
+  "noAccount": "Don't have an account?",
+  "signUpNow": "Sign up",
+  "phoneLabel": "Phone number",
+  "passwordLabel": "Password",
+  "forgotPassword": "Forgot password?",
+  "enterCode": "Enter the {length}-digit code",
+  "@enterCode": {
+    "placeholders": {
+      "length": {
+        "type": "Object"
+      }
+    }
+  },
+  "codeSent": "A new code was sent",
+  "verifyTitle": "Verify account",
+  "codeSentTo": "Enter the code sent to {phone}",
+  "@codeSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "Object"
+      }
+    }
+  },
+  "confirm": "Confirm",
+  "resendAfter": "Resend in {seconds} seconds",
+  "@resendAfter": {
+    "placeholders": {
+      "seconds": {
+        "type": "Object"
+      }
+    }
+  },
+  "resendCode": "Resend code",
+  "verificationCode": "Verification code: {code}",
+  "@verificationCode": {
+    "placeholders": {
+      "code": {
+        "type": "Object"
+      }
+    }
+  },
+  "enterFullName": "Please enter your full name",
+  "pleaseConfirmPassword": "Please confirm your password",
+  "passwordsMismatch": "Passwords do not match",
+  "createAccount": "Create account",
+  "registerSubtitle": "Create your account and start reading",
+  "haveAccount": "Have an account?",
+  "fullName": "Full name",
+  "nameHint": "Enter your name",
+  "confirmPasswordLabel": "Confirm password",
+  "passwordRequired": "Password is required",
+  "passwordShort": "Password is too short",
+  "phoneRequired": "Please enter your phone number",
+  "phoneInvalid": "Enter a valid phone number (e.g. 0999999999)",
+  "bookUnavailableNow": "This book is currently unavailable",
+  "alreadyInOrder": "This book is already in your order",
+  "addedToOrder": "Book added to your order",
+  "pickDates": "Choose a return date for each book",
+  "cashOnDelivery": "Cash on delivery",
+  "orderSent": "Your order was sent",
+  "awaitingApproval": "Waiting for library approval",
+  "orderNumber": "Order number",
+  "viewMyOrders": "View my orders",
+  "backHome": "Back to home",
+  "address": "Address",
+  "addressHint": "Damascus, Mazzeh, Al Jalaa Street",
+  "paymentInfo": "Payment information",
+  "cashOrCard": "Cash or payment card",
+  "notes": "Notes",
+  "notesHint": "Add a note for the library (optional)",
+  "booksNumber": "Books: {count}",
+  "@booksNumber": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "total": "Total {amount}",
+  "@total": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "sendOrder": "Send order",
+  "returnDate": "Return date",
+  "chooseReturnDate": "Choose a return date",
+  "myCart": "My cart",
+  "booksCount": "{count} books",
+  "@booksCount": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "emptyCart": "Your cart is empty",
+  "emptyCartHint": "Add books to start a new reading journey",
+  "browseBooks": "Browse books",
+  "favorites": "Favorites",
+  "noSearchResults": "No results match your search",
+  "searchFavorites": "Search favorites",
+  "available": "Available",
+  "unavailable": "Unavailable",
+  "noFavorites": "No favorite books yet",
+  "favoritesHint": "Tap the heart to save books you love",
+  "retry": "Retry",
+  "noCategoryBooks": "No books in this category",
+  "currency": "SYP",
+  "addToOrder": "Add to order",
+  "currentlyUnavailable": "Currently unavailable",
+  "noDescription": "No description for this book",
+  "showLess": "Show less",
+  "readMore": "Read more",
+  "bookDescription": "Description",
+  "availableQuantity": "Available copies: {quantity}",
+  "@availableQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "Object"
+      }
+    }
+  },
+  "all": "All",
+  "searchBooks": "Search by title, author or category",
+  "home": "Home",
+  "myOrders": "My orders",
+  "account": "Account",
+  "borrower": "Borrower",
+  "orderDate": "Order date",
+  "booksTitle": "Books ({count})",
+  "@booksTitle": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "returnDateValue": "Return date {date}",
+  "@returnDateValue": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "deliveryLocation": "Delivery location",
+  "locationSet": "Location set on the map",
+  "locationNotSet": "No delivery location set",
+  "payment": "Payment",
+  "markPaid": "Mark as paid",
+  "markUnpaid": "Mark as unpaid",
+  "orderDelivered": "Order delivered",
+  "updateStatusTo": "Update status to: {status}",
+  "@updateStatusTo": {
+    "placeholders": {
+      "status": {
+        "type": "Object"
+      }
+    }
+  },
+  "confirmReceipt": "Confirm receipt",
+  "awaitingShipment": "Waiting for shipment",
+  "orderReceived": "Order received",
+  "archiveEmpty": "The archive is empty",
+  "noCurrentOrders": "No current orders",
+  "overdue": "Overdue",
+  "dueToday": "Due today",
+  "oneDayLeft": "1 day left to return",
+  "twoDaysLeft": "2 days left to return",
+  "daysLeft": "{days} days left to return",
+  "@daysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "receivedOn": "Received {date}",
+  "@receivedOn": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "returnedOn": "Returned {date}",
+  "@returnedOn": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "returned": "Returned",
+  "orderTitle": "Order #{number}",
+  "@orderTitle": {
+    "placeholders": {
+      "number": {
+        "type": "Object"
+      }
+    }
+  },
+  "orderSummary": "{date} · {count} books",
+  "@orderSummary": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      },
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "orderPrepared": "Your order is prepared",
+  "orderOnWay": "Your order is on the way",
+  "awaitingConfirm": "Waiting for receipt confirmation",
+  "searchOrders": "Search by title or author",
+  "currentOrders": "Current orders",
+  "archive": "Archive",
+  "logout": "Log out",
+  "logoutQuestion": "Do you want to log out?",
+  "cancel": "Cancel",
+  "exit": "Log out",
+  "appearance": "Appearance",
+  "language": "Language",
+  "faq": "FAQ",
+  "editName": "Edit name",
+  "save": "Save",
+  "pickFromGallery": "Choose from gallery",
+  "deletePhoto": "Remove photo",
+  "editProfile": "Edit profile",
+  "light": "Light",
+  "dark": "Dark",
+  "system": "System",
+  "slogan": "Borrow books easily",
+  "month1": "January",
+  "month2": "February",
+  "month3": "March",
+  "month4": "April",
+  "month5": "May",
+  "month6": "June",
+  "month7": "July",
+  "month8": "August",
+  "month9": "September",
+  "month10": "October",
+  "month11": "November",
+  "month12": "December",
+  "faqQ1": "How do I borrow a book?",
+  "faqA1": "Open the book page and tap \"Add to order\", then in your cart choose a return date for each book and send the order.",
+  "faqQ2": "How do I track my order?",
+  "faqA2": "In the \"My orders\" tab. An order goes through three statuses: Preparing, Shipped, then Received.",
+  "faqQ3": "What do I do when the books arrive?",
+  "faqA3": "Open the order details and tap \"Confirm receipt\".",
+  "faqQ4": "How do I pay?",
+  "faqA4": "Payment is on delivery.",
+  "faqQ5": "What if I return a book late?",
+  "faqA5": "You cannot place a new order until the overdue books are returned.",
+  "faqQ6": "How do I save a book to favorites?",
+  "faqA6": "Tap the heart icon and you will find it in the \"Favorites\" tab.",
+  "faqQ7": "How do I change my name or photo?",
+  "faqA7": "In the \"Account\" tab: \"Edit profile\" changes your name, and the camera icon changes your photo.",
+  "categoryNovels": "Novels",
+  "categoryScience": "Science",
+  "categoryHistory": "History",
+  "categorySelfHelp": "Self-development",
+  "categoryProgramming": "Programming"
+}

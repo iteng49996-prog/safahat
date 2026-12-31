@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/resources/colors_and_styles.dart';
@@ -30,7 +31,7 @@ class CartHeader extends StatelessWidget {
                     color: Colors.white, size: 20.r),
               ),
               Text(
-                'طلبيتي',
+                tr.myCart,
                 style: mainTextStyle.copyWith(
                   fontSize: 20.sp,
                   color: Colors.white,
@@ -39,7 +40,7 @@ class CartHeader extends StatelessWidget {
               const Spacer(),
               if (count > 0)
                 Text(
-                  '$count كتب',
+                  tr.booksCount(count),
                   style: smallTextStyle.copyWith(color: Colors.white70),
                 ),
             ],

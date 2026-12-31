@@ -1,9 +1,10 @@
+import 'package:safahat/core/localization/tr.dart';
 String? validatePassword(String? value) {
   if (value == null || value.trim().isEmpty) {
-    return "كلمة السر مطلوبة";
+    return tr.passwordRequired;
   }
   if (value.length < 8) {
-    return "كلمة المرور قصيرة";
+    return tr.passwordShort;
   }
   return null;
 }

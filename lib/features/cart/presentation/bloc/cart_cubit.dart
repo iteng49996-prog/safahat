@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:bloc/bloc.dart';
 import 'package:safahat/core/errors/error_code.dart';
 import 'package:safahat/core/errors/remote_excpetions.dart';
@@ -20,12 +21,12 @@ class CartCubit extends Cubit<CartState> {
       : ErrorCode.APP_ERROR.getLocalizedMessage();
 
   String addBook(Book book) {
-    if (!book.isAvailable) return 'هذا الكتاب غير متوفر حالياً';
+    if (!book.isAvailable) return tr.bookUnavailableNow;
     if (state.items.any((i) => i.book.id == book.id)) {
-      return 'الكتاب موجود بالطلبية مسبقاً';
+      return tr.alreadyInOrder;
     }
     emit(state.copyWith(items: [...state.items, CartItem(book: book)]));
-    return 'تمت إضافة الكتاب إلى الطلبية';
+    return tr.addedToOrder;
   }
 
   void removeBook(int bookId) {
@@ -49,7 +50,7 @@ class CartCubit extends Cubit<CartState> {
       emit(state.copyWith(submitState: StateValue.init));
       emit(state.copyWith(
         submitState: StateValue.error,
-        submitMessage: 'حدّد موعد الإرجاع لكل كتاب',
+        submitMessage: tr.pickDates,
       ));
       return;
     }
@@ -65,7 +66,7 @@ class CartCubit extends Cubit<CartState> {
               'return_date': toApiDate(item.returnDate!),
             },
         ],
-        paymentInfo: 'الدفع عند الاستلام',
+        paymentInfo: tr.cashOnDelivery,
         address: address,
         notes: notes,
       );

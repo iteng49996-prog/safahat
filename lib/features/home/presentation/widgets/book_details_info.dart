@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -80,7 +81,7 @@ class BookDetailsInfo extends StatelessWidget {
                   SizedBox(width: 8.w),
                 ],
                 BookInfoChip(
-                  text: book.isAvailable ? 'متوفر' : 'غير متوفر',
+                  text: book.isAvailable ? tr.available : tr.unavailable,
                   backgroundColor: book.isAvailable
                       ? colors.successFill
                       : colors.errorChipFill,
@@ -95,7 +96,7 @@ class BookDetailsInfo extends StatelessWidget {
             SizedBox(height: 24.h),
 
             Text(
-              'وصف الكتاب',
+              tr.bookDescription,
               style: mainTextStyle.copyWith(fontSize: 18.sp, color: colors.textPrimary),
             ),
             SizedBox(height: 10.h),

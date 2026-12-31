@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -28,7 +29,7 @@ class EmptyCart extends StatelessWidget {
           ),
           SizedBox(height: 28.h),
           Text(
-            'طلبيتك فارغة',
+            tr.emptyCart,
             style: mainTextStyle.copyWith(
               fontSize: 20.sp,
               color: colors.textPrimary,
@@ -36,7 +37,7 @@ class EmptyCart extends StatelessWidget {
           ),
           SizedBox(height: 8.h),
           Text(
-            'أضف كتباً إلى طلبيتك لتبدأ رحلة قراءة جديدة',
+            tr.emptyCartHint,
             textAlign: TextAlign.center,
             style: smallTextStyle.copyWith(
               fontSize: 13.sp,
@@ -47,7 +48,7 @@ class EmptyCart extends StatelessWidget {
           SizedBox(
             width: 200.w,
             child: GradientButton(
-              text: 'تصفح الكتب',
+              text: tr.browseBooks,
               onPressed: () => Navigator.pop(context),
             ),
           ),

@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -46,7 +47,7 @@ class AddToOrderButton extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  isAvailable ? 'إضافة إلى الطلبية' : 'غير متوفر حالياً',
+                  isAvailable ? tr.addToOrder : tr.currentlyUnavailable,
                   style: smallTextStyle.copyWith(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.w800,

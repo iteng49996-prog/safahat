@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -24,7 +25,7 @@ class _BookDescriptionState extends State<BookDescription> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          text.isEmpty ? 'لا يوجد وصف لهذا الكتاب' : text,
+          text.isEmpty ? tr.noDescription : text,
           maxLines: _showFull ? null : 3,
           overflow: _showFull ? TextOverflow.visible : TextOverflow.ellipsis,
           style: smallTextStyle.copyWith(
@@ -39,7 +40,7 @@ class _BookDescriptionState extends State<BookDescription> {
             child: Padding(
               padding: EdgeInsets.only(top: 6.h),
               child: Text(
-                _showFull ? 'عرض أقل' : 'قراءة المزيد',
+                _showFull ? tr.showLess : tr.readMore,
                 style: smallTextStyle.copyWith(
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w700,

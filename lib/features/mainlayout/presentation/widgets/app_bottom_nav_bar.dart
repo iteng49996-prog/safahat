@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -12,24 +13,24 @@ class AppBottomNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
 
-  static const _items = [
+  static List<_NavItem> get _items => [
     _NavItem(
-      label: 'الرئيسية',
+      label: tr.home,
       icon: Icons.home_outlined,
       activeIcon: Icons.home_rounded,
     ),
     _NavItem(
-      label: 'المفضلة',
+      label: tr.favorites,
       icon: Icons.favorite_border_rounded,
       activeIcon: Icons.favorite_rounded,
     ),
     _NavItem(
-      label: 'طلباتي',
+      label: tr.myOrders,
       icon: Icons.inventory_2_outlined,
       activeIcon: Icons.inventory_2_rounded,
     ),
     _NavItem(
-      label: 'حسابي',
+      label: tr.account,
       icon: Icons.person_outline_rounded,
       activeIcon: Icons.person_rounded,
     ),

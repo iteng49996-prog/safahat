@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -22,7 +23,7 @@ class BookQuantityBox extends StatelessWidget {
       child: Row(
         children: [
           Text(
-            'الكمية المتوفرة: $quantity',
+            tr.availableQuantity(quantity),
             style: smallTextStyle.copyWith(
               fontSize: 13.sp,
               fontWeight: FontWeight.w700,

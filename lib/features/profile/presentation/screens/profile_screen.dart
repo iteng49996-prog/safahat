@@ -1,3 +1,5 @@
+import 'faq_screen.dart';
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,6 +19,7 @@ import '../utils/phone_display.dart';
 import '../bloc/profile_cubit.dart';
 import '../widgets/profile_dialogs.dart';
 import '../widgets/theme_mode_sheet.dart';
+import '../widgets/language_sheet.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -25,16 +28,16 @@ class ProfileScreen extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('تسجيل الخروج'),
-        content: const Text('هل تريد تسجيل الخروج؟'),
+        title: Text(tr.logout),
+        content: Text(tr.logoutQuestion),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('إلغاء'),
+            child: Text(tr.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('خروج'),
+            child: Text(tr.exit),
           ),
         ],
       ),
@@ -89,29 +92,28 @@ class ProfileScreen extends StatelessWidget {
                   SizedBox(height: 24.h),
                   ProfileMenuCard(
                     children: [
-                      ProfileMenuItem(
-                        icon: Icons.bar_chart_rounded,
-                        title: 'التقارير',
-                        onTap: () {},
-                      ),
                       BlocBuilder<ThemeCubit, ThemeMode>(
                         builder: (context, mode) => ProfileMenuItem(
                           icon: Icons.palette_outlined,
-                          title: 'المظهر',
+                          title: tr.appearance,
                           trailingText: themeModeLabel(mode),
                           onTap: () => showThemeModeSheet(context),
                         ),
                       ),
                       ProfileMenuItem(
                         icon: Icons.language_rounded,
-                        title: 'اللغة',
-                        trailingText: 'العربية',
-                        onTap: () {},
+                        title: tr.language,
+                        trailingText: languageNames[
+                            Localizations.localeOf(context).languageCode],
+                        onTap: () => showLanguageSheet(context),
                       ),
                       ProfileMenuItem(
                         icon: Icons.help_outline_rounded,
-                        title: 'الأسئلة الشائعة',
-                        onTap: () {},
+                        title: tr.faq,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const FaqScreen()),
+                        ),
                       ),
                     ],
                   ),

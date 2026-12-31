@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -114,7 +115,7 @@ class ProfileHeaderSection extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'تعديل الملف الشخصي',
+                tr.editProfile,
                 style: smallTextStyle.copyWith(
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w700,

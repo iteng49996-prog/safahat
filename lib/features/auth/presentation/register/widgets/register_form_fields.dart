@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/services.dart';
@@ -30,14 +31,14 @@ class RegisterFormFields extends StatelessWidget {
     return Column(
       children: [
         AppTextField(
-          label: 'الاسم الكامل',
-          hint: 'أدخل اسمك هنا',
+          label: tr.fullName,
+          hint: tr.nameHint,
           controller: nameController,
           validator: nameValidator,
         ),
         SizedBox(height: 5.h),
         AppTextField(
-          label: 'رقم الموبايل',
+          label: tr.phoneLabel,
           hint: '9XX XXX XXX',
           controller: phoneController,
           keyboardType: TextInputType.phone,
@@ -50,7 +51,7 @@ class RegisterFormFields extends StatelessWidget {
         ),
         SizedBox(height: 5.h),
         AppTextField(
-          label: 'كلمة المرور',
+          label: tr.passwordLabel,
           hint: '••••••••',
           controller: passwordController,
           isPassword: true,
@@ -58,7 +59,7 @@ class RegisterFormFields extends StatelessWidget {
         ),
         SizedBox(height: 5.h),
         AppTextField(
-          label: 'تأكيد كلمة المرور',
+          label: tr.confirmPasswordLabel,
           hint: '••••••••',
           controller: confirmController,
           isPassword: true,

@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -47,14 +48,14 @@ class _HomeScreenState extends State<HomeScreen> {
         } else if (showError) {
           booksContent = _MessageBlock(
             message: state.booksMessage,
-            actionLabel: 'إعادة المحاولة',
+            actionLabel: tr.retry,
             onAction: cubit.loadBooks,
           );
         } else if (books.isEmpty) {
           booksContent = _MessageBlock(
             message: isSearching
-                ? 'لا توجد نتائج مطابقة للبحث'
-                : 'لا توجد كتب في هذا التصنيف',
+                ? tr.noSearchResults
+                : tr.noCategoryBooks,
           );
         } else {
           booksContent = GridView.builder(

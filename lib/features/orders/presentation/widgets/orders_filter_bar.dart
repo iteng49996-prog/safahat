@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -39,7 +40,7 @@ class OrdersSearchField extends StatelessWidget {
                 color: colors.textPrimary,
               ),
               decoration: InputDecoration(
-                hintText: 'ابحث باسم الكتاب أو المؤلف',
+                hintText: tr.searchOrders,
                 hintStyle: smallTextStyle.copyWith(
                   fontSize: 14.sp,
                   color: colors.textGrey,
@@ -69,9 +70,9 @@ class OrdersTabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-    const tabs = <(OrdersTab, String)>[
-      (OrdersTab.current, 'الطلبات الحالية'),
-      (OrdersTab.archive, 'الأرشيف'),
+    final tabs = <(OrdersTab, String)>[
+      (OrdersTab.current, tr.currentOrders),
+      (OrdersTab.archive, tr.archive),
     ];
 
     return Container(

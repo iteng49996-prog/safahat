@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/services.dart';
@@ -24,7 +25,7 @@ class LoginFormFields extends StatelessWidget {
     return Column(
       children: [
         AppTextField(
-          label: 'رقم الموبايل',
+          label: tr.phoneLabel,
           hint: '9XX XXX XXX',
           controller: phoneController,
           keyboardType: TextInputType.phone,
@@ -37,7 +38,7 @@ class LoginFormFields extends StatelessWidget {
         ),
         SizedBox(height: 16.h),
         AppTextField(
-          label: 'كلمة المرور',
+          label: tr.passwordLabel,
           hint: '••••••••',
           controller: passwordController,
           isPassword: true,
@@ -50,7 +51,7 @@ class LoginFormFields extends StatelessWidget {
           child: GestureDetector(
             onTap: onForgotPassword,
             child: Text(
-              'نسيت كلمة المرور؟',
+              tr.forgotPassword,
               style: smallTextStyle.copyWith(
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w700,

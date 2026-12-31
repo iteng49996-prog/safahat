@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -35,13 +36,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   String? _validateName(String? v) {
-    if (v == null || v.trim().length < 2) return 'الرجاء إدخال الاسم الكامل';
+    if (v == null || v.trim().length < 2) return tr.enterFullName;
     return null;
   }
 
   String? _validateConfirm(String? v) {
-    if (v == null || v.isEmpty) return 'يرجى تأكيد كلمة المرور';
-    if (v != _passwordController.text) return 'كلمتا المرور غير متطابقتين';
+    if (v == null || v.isEmpty) return tr.pleaseConfirmPassword;
+    if (v != _passwordController.text) return tr.passwordsMismatch;
     return null;
   }
 
@@ -60,7 +61,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         backgroundColor: AppColors.of(context).background,
         body: SafeArea(
@@ -70,10 +71,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
               key: _formKey,
               child: Column(
                 children: [
-                  const AuthHeader(
+                  AuthHeader(
                     imagePath: 'assets/images/book.png',
-                    title: 'إنشاء حساب',
-                    subtitle: 'أنشئ حسابك وابدأ رحلتك مع الكتب',
+                    title: tr.createAccount,
+                    subtitle: tr.registerSubtitle,
                   ),
                   SizedBox(height: 28.h),
                   RegisterFormFields(
@@ -106,12 +107,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     state.registerState == StateValue.loading
                         ? const CircularProgressIndicator()
                         : GradientButton(
-                        text: 'إنشاء حساب', onPressed: _submit),
+                        text: tr.createAccount, onPressed: _submit),
                   ),
                   SizedBox(height: 20.h),
                   AuthRedirectLink(
-                    message: 'لديك حساب؟',
-                    actionText: 'تسجيل الدخول',
+                    message: tr.haveAccount,
+                    actionText: tr.login,
                     onTap: () => Navigator.pushReplacementNamed(
                       context,
                       Routes.login,

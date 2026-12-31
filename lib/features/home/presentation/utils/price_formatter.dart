@@ -1,4 +1,5 @@
-const String kCurrencyLabel = 'ل.س';
+import 'package:safahat/core/localization/tr.dart';
+String get kCurrencyLabel => tr.currency;
 
 String formatPrice(num price) {
   final digits = price.round().toString();

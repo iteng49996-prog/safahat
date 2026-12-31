@@ -36,7 +36,7 @@ class _CartView extends StatelessWidget {
     final colors = AppColors.of(context);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         backgroundColor: colors.background,
         body: BlocConsumer<CartCubit, CartState>(

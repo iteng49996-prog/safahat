@@ -1,11 +1,12 @@
+import 'package:safahat/core/localization/tr.dart';
 String? validatePhone(String? value) {
   if (value == null || (value = value.trim()).isEmpty) {
-    return "يرجى إدخال رقم هاتفك";
+    return tr.phoneRequired;
   }
 
   final phoneRegex = RegExp(r'^09\d{8}$');
   if (!phoneRegex.hasMatch(value)) {
-    return "يرجى إدخال رقم هاتف صحيح (مثال: 0999999999)";
+    return tr.phoneInvalid;
   }
 
   return null;

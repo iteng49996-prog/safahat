@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -47,7 +48,7 @@ class FavoritesEmptyState extends StatelessWidget {
           ),
           SizedBox(height: 24.h),
           Text(
-            'لم تضف أي كتاب للمفضلة بعد',
+            tr.noFavorites,
             textAlign: TextAlign.center,
             style: mainTextStyle.copyWith(
               fontSize: 18.sp,
@@ -56,7 +57,7 @@ class FavoritesEmptyState extends StatelessWidget {
           ),
           SizedBox(height: 8.h),
           Text(
-            'اضغط على رمز القلب لحفظ الكتب التي تحبها',
+            tr.favoritesHint,
             textAlign: TextAlign.center,
             style: smallTextStyle.copyWith(
               fontSize: 13.sp,
@@ -79,7 +80,7 @@ class FavoritesEmptyState extends StatelessWidget {
                   onTap: onBrowseTap,
                   child: Center(
                     child: Text(
-                      'تصفح الكتب',
+                      tr.browseBooks,
                       style: smallTextStyle.copyWith(
                         fontSize: 15.sp,
                         fontWeight: FontWeight.w800,

@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -53,7 +54,7 @@ class _OtpScreenState extends State<OtpScreen> {
 
   void _verify() {
     if (_controller.text.length != _length) {
-      _show('أدخل الرمز المكوّن من $_length أرقام');
+      _show(tr.enterCode(_length));
       return;
     }
     FocusScope.of(context).unfocus();
@@ -68,7 +69,7 @@ class _OtpScreenState extends State<OtpScreen> {
     final colors = AppColors.of(context);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         backgroundColor: colors.background,
         body: SafeArea(
@@ -92,7 +93,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 listenWhen: (p, c) => p.resendState != c.resendState,
                 listener: (context, state) {
                   if (state.resendState == StateValue.loaded) {
-                    _show('تم إرسال رمز جديد');
+                    _show(tr.codeSent);
                     _startTimer();
                   } else if (state.resendState == StateValue.error) {
                     _show(state.otpMessage);
@@ -107,8 +108,8 @@ class _OtpScreenState extends State<OtpScreen> {
                 children: [
                   AuthHeader(
                     imagePath: 'assets/images/book.png',
-                    title: 'تأكيد الحساب',
-                    subtitle: 'أدخل الرمز المرسل إلى ${widget.phone}',
+                    title: tr.verifyTitle,
+                    subtitle: tr.codeSentTo(widget.phone),
                   ),
                   SizedBox(height: 28.h),
                   TextField(
@@ -144,7 +145,7 @@ class _OtpScreenState extends State<OtpScreen> {
                   SizedBox(height: 24.h),
                   BlocBuilder<AuthCubit, AuthState>(
                     builder: (context, state) => GradientButton(
-                      text: 'تأكيد',
+                      text: tr.confirm,
                       isLoading: state.otpState == StateValue.loading,
                       onPressed: _verify,
                     ),
@@ -160,8 +161,8 @@ class _OtpScreenState extends State<OtpScreen> {
                               .resendOtp(widget.phone),
                       child: Text(
                         _seconds > 0
-                            ? 'إعادة الإرسال بعد $_seconds ثانية'
-                            : 'إعادة إرسال الرمز',
+                            ? tr.resendAfter(_seconds)
+                            : tr.resendCode,
                         style: smallTextStyle.copyWith(fontSize: 14.sp),
                       ),
                     ),

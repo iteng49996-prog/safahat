@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -52,6 +53,7 @@ class _FavoritesView extends StatelessWidget {
               Expanded(
                 child: BlocBuilder<FavoritesCubit, FavoritesState>(
                   builder: (context, state) {
+                    // ما في كتب أصلاً -> الحالة الفاضية
                     if (state.books.isEmpty) {
                       return Padding(
                         padding: EdgeInsets.all(24.r),
@@ -68,7 +70,7 @@ class _FavoritesView extends StatelessWidget {
                           child: Row(
                             children: [
                               Text(
-                                'المفضلة',
+                                tr.favorites,
                                 style: smallTextStyle.copyWith(
                                   fontSize: 17.sp,
                                   fontWeight: FontWeight.w800,
@@ -77,7 +79,7 @@ class _FavoritesView extends StatelessWidget {
                               ),
                               const Spacer(),
                               Text(
-                                '${state.books.length} كتب',
+                                tr.booksCount(state.books.length),
                                 style: smallTextStyle.copyWith(
                                   fontSize: 13.sp,
                                   color: colors.textGrey,
@@ -90,7 +92,7 @@ class _FavoritesView extends StatelessWidget {
                           child: books.isEmpty
                               ? Center(
                             child: Text(
-                              'لا توجد نتائج مطابقة للبحث',
+                              tr.noSearchResults,
                               style: smallTextStyle.copyWith(
                                 color: colors.textGrey,
                               ),
@@ -128,7 +130,7 @@ class _FavoritesView extends StatelessWidget {
   }
 }
 
-
+/// حقل tr.searchFavorites
 class _SearchField extends StatelessWidget {
   const _SearchField({required this.onChanged});
 
@@ -164,7 +166,7 @@ class _SearchField extends StatelessWidget {
                 color: colors.textPrimary,
               ),
               decoration: InputDecoration(
-                hintText: 'ابحث في المفضلة',
+                hintText: tr.searchFavorites,
                 hintStyle: smallTextStyle.copyWith(
                   fontSize: 14.sp,
                   color: colors.textGrey,

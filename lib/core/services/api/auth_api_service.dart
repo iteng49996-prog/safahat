@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -115,7 +116,7 @@ class AuthApiService {
     if (!kDebugMode) return;
     final code = data is Map ? data['debug_code'] : null;
     if (code != null) {
-      Fluttertoast.showToast(msg: 'كود التحقق: $code');
+      Fluttertoast.showToast(msg: tr.verificationCode('$code'));
     }
   }
 

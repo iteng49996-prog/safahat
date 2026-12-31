@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -60,7 +61,7 @@ class FavoriteBookCard extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                book.isAvailable ? 'متوفر' : 'غير متوفر',
+                book.isAvailable ? tr.available : tr.unavailable,
                 style: smallTextStyle.copyWith(
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w700,

@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/di/injection.dart';
@@ -24,7 +25,7 @@ class OrderSuccessScreen extends StatelessWidget {
     final colors = AppColors.of(context);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         backgroundColor: colors.background,
         body: SafeArea(
@@ -58,7 +59,7 @@ class OrderSuccessScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 28.h),
                 Text(
-                  'تم إرسال طلبك بنجاح',
+                  tr.orderSent,
                   style: mainTextStyle.copyWith(
                     fontSize: 24.sp,
                     color: colors.textPrimary,
@@ -66,7 +67,7 @@ class OrderSuccessScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 8.h),
                 Text(
-                  'بانتظار موافقة المكتبة',
+                  tr.awaitingApproval,
                   style: smallTextStyle.copyWith(
                     fontSize: 14.sp,
                     color: colors.textGrey,
@@ -82,7 +83,7 @@ class OrderSuccessScreen extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        'رقم الطلب',
+                        tr.orderNumber,
                         style: smallTextStyle.copyWith(
                           fontSize: 14.sp,
                           color: colors.textGrey,
@@ -102,14 +103,14 @@ class OrderSuccessScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 28.h),
                 GradientButton(
-                  text: 'عرض طلباتي',
+                  text: tr.viewMyOrders,
                   onPressed: () => _backToRoot(context, tab: 2),
                 ),
                 SizedBox(height: 12.h),
                 TextButton(
                   onPressed: () => _backToRoot(context),
                   child: Text(
-                    'العودة إلى الرئيسية',
+                    tr.backHome,
                     style: smallTextStyle.copyWith(
                       fontSize: 14.sp,
                       color: colors.textGrey,

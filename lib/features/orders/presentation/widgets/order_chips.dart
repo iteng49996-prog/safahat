@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -76,7 +77,9 @@ class PaymentStatusChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     return _Pill(
-      label: paid ? 'مدفوع' : 'غير مدفوع',
+      label: paid
+          ? tr.paymentPaid
+          : tr.paymentUnpaid,
       background: paid ? colors.successFill : colors.errorChipFill,
       foreground: paid ? colors.success : colors.error,
     );

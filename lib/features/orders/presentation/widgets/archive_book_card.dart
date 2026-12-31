@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -66,14 +67,14 @@ class ArchiveBookCard extends StatelessWidget {
                   ),
                   SizedBox(height: 8.h),
                   Text(
-                    'استلام ${formatArabicDate(order.createdAt)}',
+                    tr.receivedOn(formatArabicDate(order.createdAt)),
                     style: smallTextStyle.copyWith(
                       fontSize: 12.sp,
                       color: colors.textGrey,
                     ),
                   ),
                   Text(
-                    'إرجاع ${formatArabicDate(item.returnDate)}',
+                    tr.returnedOn(formatArabicDate(item.returnDate)),
                     style: smallTextStyle.copyWith(
                       fontSize: 12.sp,
                       color: colors.textGrey,
@@ -82,7 +83,7 @@ class ArchiveBookCard extends StatelessWidget {
                   SizedBox(height: 10.h),
                   OrderStatusChip(
                     status: order.status,
-                    label: 'تم الإرجاع',
+                    label: tr.returned,
                   ),
                 ],
               ),

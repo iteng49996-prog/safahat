@@ -1,0 +1,321 @@
+{
+  "@@locale": "ar",
+  "statusPreparing": "قيد التحضير",
+  "statusShipped": "تم الإرسال",
+  "statusReceived": "مستلمة",
+  "paymentUnpaid": "غير مدفوع",
+  "paymentPaid": "مدفوع",
+  "authRegistered": "تم إنشاء الحساب بنجاح.",
+  "authInvalidCredentials": "رقم الموبايل أو كلمة المرور غير صحيحة.",
+  "authLoggedIn": "تم تسجيل الدخول بنجاح.",
+  "authLoggedOut": "تم تسجيل الخروج بنجاح.",
+  "authorizationDenied": "غير مصرح لك بتنفيذ هذا الإجراء.",
+  "errorUnauthenticated": "يجب تسجيل الدخول أولاً.",
+  "errorNotFound": "العنصر المطلوب غير موجود.",
+  "favoritesAdded": "تمت إضافة الكتاب إلى المفضلة بنجاح.",
+  "favoritesRemoved": "تمت إزالة الكتاب من المفضلة بنجاح.",
+  "notificationsMarkedRead": "تم تحديد الإشعار كمقروء.",
+  "ordersOverdueBooks": "لديك كتب تجاوزت موعد الإرجاع. يُرجى إعادتها قبل إنشاء طلب جديد.",
+  "ordersAvailableCopies": "لا يتوفر سوى {available} نسخة من كتاب «{book}».",
+  "ordersNotYourOrder": "هذا الطلب ليس تابعاً لك.",
+  "ordersReceiveOnly": "يمكنك فقط تحديد الطلب على أنه مستلَم.",
+  "ordersInvalidStatusTransition": "لا يمكن تغيير حالة الطلب من {from} إلى {to}.",
+  "ordersNotEnoughCopies": "لا توجد نسخ كافية من كتاب «{book}».",
+  "ordersNewRequestTitle": "طلب استعارة جديد",
+  "ordersNewRequestBody": "قدّم {name} طلب استعارة جديداً برقم {orderId}.",
+  "remindersDueSoonTitle": "تذكير بموعد إعادة الكتاب",
+  "remindersDueSoonBody": "تبقّى يومان على موعد إعادة كتاب «{book}».",
+  "remindersDueTodayTitle": "موعد إعادة الكتاب اليوم",
+  "remindersDueTodayBody": "اليوم هو موعد إعادة كتاب «{book}». يُرجى إعادته في الوقت المحدد.",
+  "validationRequired": "حقل {field} مطلوب.",
+  "validationMinLength": "يجب ألا يقل طول {field} عن {min} أحرف.",
+  "validationConfirmed": "تأكيد {field} غير متطابق.",
+  "validationNumber": "يجب أن يكون {field} رقماً.",
+  "validationMinValue": "يجب ألا تقل قيمة {field} عن {min}.",
+  "validationDateAfterToday": "يجب أن يكون {field} تاريخاً بعد اليوم.",
+  "validationNoBooks": "أضف كتاباً واحداً على الأقل إلى الطلب.",
+  "fieldName": "الاسم",
+  "fieldPhone": "رقم الموبايل",
+  "fieldPassword": "كلمة المرور",
+  "fieldPasswordConfirmation": "تأكيد كلمة المرور",
+  "fieldCategory": "التصنيف",
+  "fieldTitle": "عنوان الكتاب",
+  "fieldAuthor": "المؤلف",
+  "fieldDescription": "الوصف",
+  "fieldPrice": "السعر",
+  "fieldQuantity": "الكمية",
+  "fieldReturnDate": "موعد الإرجاع",
+  "appName": "صفحات",
+  "welcome": "أهلاً،",
+  "login": "تسجيل الدخول",
+  "loginSubtitle": "مرحباً بعودتك إلى مكتبتك",
+  "noAccount": "ليس لديك حساب؟",
+  "signUpNow": "سجل الآن",
+  "phoneLabel": "رقم الموبايل",
+  "passwordLabel": "كلمة المرور",
+  "forgotPassword": "نسيت كلمة المرور؟",
+  "enterCode": "أدخل الرمز المكوّن من {length} أرقام",
+  "@enterCode": {
+    "placeholders": {
+      "length": {
+        "type": "Object"
+      }
+    }
+  },
+  "codeSent": "تم إرسال رمز جديد",
+  "verifyTitle": "تأكيد الحساب",
+  "codeSentTo": "أدخل الرمز المرسل إلى {phone}",
+  "@codeSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "Object"
+      }
+    }
+  },
+  "confirm": "تأكيد",
+  "resendAfter": "إعادة الإرسال بعد {seconds} ثانية",
+  "@resendAfter": {
+    "placeholders": {
+      "seconds": {
+        "type": "Object"
+      }
+    }
+  },
+  "resendCode": "إعادة إرسال الرمز",
+  "verificationCode": "كود التحقق: {code}",
+  "@verificationCode": {
+    "placeholders": {
+      "code": {
+        "type": "Object"
+      }
+    }
+  },
+  "enterFullName": "الرجاء إدخال الاسم الكامل",
+  "pleaseConfirmPassword": "يرجى تأكيد كلمة المرور",
+  "passwordsMismatch": "كلمتا المرور غير متطابقتين",
+  "createAccount": "إنشاء حساب",
+  "registerSubtitle": "أنشئ حسابك وابدأ رحلتك مع الكتب",
+  "haveAccount": "لديك حساب؟",
+  "fullName": "الاسم الكامل",
+  "nameHint": "أدخل اسمك هنا",
+  "confirmPasswordLabel": "تأكيد كلمة المرور",
+  "passwordRequired": "كلمة السر مطلوبة",
+  "passwordShort": "كلمة المرور قصيرة",
+  "phoneRequired": "يرجى إدخال رقم هاتفك",
+  "phoneInvalid": "يرجى إدخال رقم هاتف صحيح (مثال: 0999999999)",
+  "bookUnavailableNow": "هذا الكتاب غير متوفر حالياً",
+  "alreadyInOrder": "الكتاب موجود بالطلبية مسبقاً",
+  "addedToOrder": "تمت إضافة الكتاب إلى الطلبية",
+  "pickDates": "حدّد موعد الإرجاع لكل كتاب",
+  "cashOnDelivery": "الدفع عند الاستلام",
+  "orderSent": "تم إرسال طلبك بنجاح",
+  "awaitingApproval": "بانتظار موافقة المكتبة",
+  "orderNumber": "رقم الطلب",
+  "viewMyOrders": "عرض طلباتي",
+  "backHome": "العودة إلى الرئيسية",
+  "address": "العنوان",
+  "addressHint": "دمشق، المزة، شارع الجلاء",
+  "paymentInfo": "معلومات الدفع",
+  "cashOrCard": "نقداً أو عن طريق بطاقة الدفع",
+  "notes": "ملاحظات",
+  "notesHint": "أضف أي ملاحظة للمكتبة (اختياري)",
+  "booksNumber": "عدد الكتب {count}",
+  "@booksNumber": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "total": "الإجمالي {amount}",
+  "@total": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "sendOrder": "إرسال الطلب",
+  "returnDate": "موعد الإرجاع",
+  "chooseReturnDate": "اختر موعد الإرجاع",
+  "myCart": "طلبيتي",
+  "booksCount": "{count} كتب",
+  "@booksCount": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "emptyCart": "طلبيتك فارغة",
+  "emptyCartHint": "أضف كتباً إلى طلبيتك لتبدأ رحلة قراءة جديدة",
+  "browseBooks": "تصفح الكتب",
+  "favorites": "المفضلة",
+  "noSearchResults": "لا توجد نتائج مطابقة للبحث",
+  "searchFavorites": "ابحث في المفضلة",
+  "available": "متوفر",
+  "unavailable": "غير متوفر",
+  "noFavorites": "لم تضف أي كتاب للمفضلة بعد",
+  "favoritesHint": "اضغط على رمز القلب لحفظ الكتب التي تحبها",
+  "retry": "إعادة المحاولة",
+  "noCategoryBooks": "لا توجد كتب في هذا التصنيف",
+  "currency": "ل.س",
+  "addToOrder": "إضافة إلى الطلبية",
+  "currentlyUnavailable": "غير متوفر حالياً",
+  "noDescription": "لا يوجد وصف لهذا الكتاب",
+  "showLess": "عرض أقل",
+  "readMore": "قراءة المزيد",
+  "bookDescription": "وصف الكتاب",
+  "availableQuantity": "الكمية المتوفرة: {quantity}",
+  "@availableQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "Object"
+      }
+    }
+  },
+  "all": "الكل",
+  "searchBooks": "ابحث باسم الكتاب أو المؤلف أو التصنيف",
+  "home": "الرئيسية",
+  "myOrders": "طلباتي",
+  "account": "حسابي",
+  "borrower": "المستعير",
+  "orderDate": "تاريخ الطلب",
+  "booksTitle": "الكتب ({count})",
+  "@booksTitle": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "returnDateValue": "موعد الإرجاع {date}",
+  "@returnDateValue": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "deliveryLocation": "موقع التوصيل",
+  "locationSet": "تم تحديد الموقع على الخريطة",
+  "locationNotSet": "لم يتم تحديد موقع التوصيل",
+  "payment": "الدفع",
+  "markPaid": "تحديد كمدفوع",
+  "markUnpaid": "تحديد كغير مدفوع",
+  "orderDelivered": "تم تسليم الطلب",
+  "updateStatusTo": "تحديث الحالة إلى: {status}",
+  "@updateStatusTo": {
+    "placeholders": {
+      "status": {
+        "type": "Object"
+      }
+    }
+  },
+  "confirmReceipt": "تأكيد الاستلام",
+  "awaitingShipment": "بانتظار إرسال الطلب",
+  "orderReceived": "تم استلام الطلب",
+  "archiveEmpty": "الأرشيف فاضي حالياً",
+  "noCurrentOrders": "لا توجد طلبات حالية",
+  "overdue": "متأخر عن موعد الإرجاع",
+  "dueToday": "موعد الإرجاع اليوم",
+  "oneDayLeft": "تبقى يوم واحد للإرجاع",
+  "twoDaysLeft": "تبقى يومان للإرجاع",
+  "daysLeft": "تبقى {days} أيام للإرجاع",
+  "@daysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "receivedOn": "استلام {date}",
+  "@receivedOn": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "returnedOn": "إرجاع {date}",
+  "@returnedOn": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "returned": "تم الإرجاع",
+  "orderTitle": "طلب رقم {number}",
+  "@orderTitle": {
+    "placeholders": {
+      "number": {
+        "type": "Object"
+      }
+    }
+  },
+  "orderSummary": "{date} · {count} كتب",
+  "@orderSummary": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      },
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "orderPrepared": "تم تجهيز طلبك",
+  "orderOnWay": "الطلب في طريقه إليك",
+  "awaitingConfirm": "بانتظار تأكيد الاستلام",
+  "searchOrders": "ابحث باسم الكتاب أو المؤلف",
+  "currentOrders": "الطلبات الحالية",
+  "archive": "الأرشيف",
+  "logout": "تسجيل الخروج",
+  "logoutQuestion": "هل تريد تسجيل الخروج؟",
+  "cancel": "إلغاء",
+  "exit": "خروج",
+  "appearance": "المظهر",
+  "language": "اللغة",
+  "faq": "الأسئلة الشائعة",
+  "editName": "تعديل الاسم",
+  "save": "حفظ",
+  "pickFromGallery": "اختيار صورة من المعرض",
+  "deletePhoto": "حذف الصورة",
+  "editProfile": "تعديل الملف الشخصي",
+  "light": "فاتح",
+  "dark": "داكن",
+  "system": "حسب النظام",
+  "slogan": "استعر كتابك بسهولة",
+  "month1": "كانون الثاني",
+  "month2": "شباط",
+  "month3": "آذار",
+  "month4": "نيسان",
+  "month5": "أيار",
+  "month6": "حزيران",
+  "month7": "تموز",
+  "month8": "آب",
+  "month9": "أيلول",
+  "month10": "تشرين الأول",
+  "month11": "تشرين الثاني",
+  "month12": "كانون الأول",
+  "faqQ1": "كيف أستعير كتاباً؟",
+  "faqA1": "افتح صفحة الكتاب واضغط «إضافة إلى الطلبية»، ثم من طلبيتك حدّد موعد الإرجاع لكل كتاب وأرسل الطلب.",
+  "faqQ2": "كيف أتابع طلبي؟",
+  "faqA2": "من تاب «طلباتي». يمر الطلب بثلاث حالات: قيد التحضير، ثم تم الإرسال، ثم مستلمة.",
+  "faqQ3": "ماذا أفعل عند وصول الكتب؟",
+  "faqA3": "افتح تفاصيل الطلب واضغط «تأكيد الاستلام».",
+  "faqQ4": "كيف أدفع؟",
+  "faqA4": "الدفع عند الاستلام.",
+  "faqQ5": "ماذا يحدث إذا تأخرت في إرجاع كتاب؟",
+  "faqA5": "لا يمكنك إنشاء طلب جديد قبل إعادة الكتب المتأخرة.",
+  "faqQ6": "كيف أحفظ كتاباً في المفضلة؟",
+  "faqA6": "اضغط على رمز القلب، وستجده في تاب «المفضلة».",
+  "faqQ7": "كيف أعدّل اسمي أو صورتي؟",
+  "faqA7": "من تاب «حسابي»: زر «تعديل الملف الشخصي» للاسم، وأيقونة الكاميرا للصورة.",
+  "categoryNovels": "روايات",
+  "categoryScience": "علوم",
+  "categoryHistory": "تاريخ",
+  "categorySelfHelp": "تطوير الذات",
+  "categoryProgramming": "برمجة"
+}

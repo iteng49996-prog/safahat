@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -94,7 +95,7 @@ class CartBookCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'موعد الإرجاع',
+                          tr.returnDate,
                           style: smallTextStyle.copyWith(
                             fontSize: 11.sp,
                             color: colors.textGrey,
@@ -103,7 +104,7 @@ class CartBookCard extends StatelessWidget {
                         Text(
                           hasDate
                               ? formatArabicDate(item.returnDate!)
-                              : 'اختر موعد الإرجاع',
+                              : tr.chooseReturnDate,
                           style: smallTextStyle.copyWith(
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w700,

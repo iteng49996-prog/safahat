@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,11 +8,11 @@ import 'package:safahat/core/theme/theme_cubit.dart';
 String themeModeLabel(ThemeMode mode) {
   switch (mode) {
     case ThemeMode.light:
-      return 'فاتح';
+      return tr.light;
     case ThemeMode.dark:
-      return 'داكن';
+      return tr.dark;
     case ThemeMode.system:
-      return 'حسب النظام';
+      return tr.system;
   }
 }
 
@@ -28,7 +29,7 @@ Future<void> showThemeModeSheet(BuildContext context) {
           children: [
             SizedBox(height: 16.h),
             Text(
-              'المظهر',
+              tr.appearance,
               style: mainTextStyle.copyWith(
                 fontSize: 18.sp,
                 color: colors.textPrimary,

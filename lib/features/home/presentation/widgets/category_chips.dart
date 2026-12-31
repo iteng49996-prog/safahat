@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -54,7 +55,7 @@ class CategoryChips extends StatelessWidget {
         itemBuilder: (context, index) {
           if (index == 0) {
             return _CategoryChip(
-              label: 'الكل',
+              label: tr.all,
               icon: Icons.auto_awesome,
               palette: palettes.last,
               selected: selectedId == null,

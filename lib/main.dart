@@ -1,9 +1,14 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/prefs/splash_prefs.dart';
 import 'core/di/injection.dart';
+import 'core/widget/app_frame.dart';
+import 'core/prefs/locale_prefs.dart';
+import 'core/theme/locale_cubit.dart';
+import 'l10n/app_localizations.dart';
 import 'core/prefs/theme_prefs.dart';
 import 'core/resources/colors_and_styles.dart';
 import 'core/routing/routing.dart';
@@ -17,6 +22,8 @@ Future<void> main() async {
   final seen = await SplashPrefs.hasSeenOnboarding();
   final loggedIn = await tokenStorage.hasAccessToken();
   final themeMode = await ThemePrefs.getMode();
+  final localeCode = await LocalePrefs.getCode();
+  setAppLanguage(localeCode);
 
   final String initialRoute = !seen
       ? Routes.splashScreen
@@ -24,9 +31,12 @@ Future<void> main() async {
   setupDI();
 
   runApp(
-    BlocProvider(
-      create: (_) => ThemeCubit(themeMode),
-      child: MyApp(initialRoute: initialRoute),
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => ThemeCubit(themeMode)),
+        BlocProvider(create: (_) => LocaleCubit(Locale(localeCode))),
+      ],
+      child: AppFrame(child: MyApp(initialRoute: initialRoute)),
     ),
   );
 }
@@ -69,13 +79,24 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: const Size(390, 844),
-      minTextAdapt: true,
-      builder: (_, __) => BlocBuilder<ThemeCubit, ThemeMode>(
+    return Builder(
+      builder: (_) => BlocListener<LocaleCubit, Locale>(
+        // منعيد رسم كل الشاشات لما تتغيّر اللغة
+        listener: (context, _) {
+          void rebuild(Element element) {
+            element.markNeedsBuild();
+            element.visitChildren(rebuild);
+          }
+
+          (context as Element).visitChildren(rebuild);
+        },
+        child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (context, themeMode) {
           return MaterialApp(
-            title: 'صفحات',
+            locale: context.watch<LocaleCubit>().state,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            title: tr.appName,
             debugShowCheckedModeBanner: false,
             theme: _buildTheme(Brightness.light),
             darkTheme: _buildTheme(Brightness.dark),
@@ -98,6 +119,7 @@ class MyApp extends StatelessWidget {
             },
           );
         },
+        ),
       ),
     );
   }

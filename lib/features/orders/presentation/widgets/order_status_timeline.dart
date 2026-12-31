@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -12,10 +13,10 @@ class OrderStatusTimeline extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final current = status.index;
-    const steps = <(IconData, String, String)>[
-      (Icons.check_rounded, 'قيد التحضير', 'تم تجهيز طلبك'),
-      (Icons.inventory_2_outlined, 'تم الإرسال', 'الطلب في طريقه إليك'),
-      (Icons.check_circle_outline_rounded, 'مستلمة', 'بانتظار تأكيد الاستلام'),
+    final steps = <(IconData, String, String)>[
+      (Icons.check_rounded, tr.statusPreparing, tr.orderPrepared),
+      (Icons.inventory_2_outlined, tr.statusShipped, tr.orderOnWay),
+      (Icons.check_circle_outline_rounded, tr.statusReceived, tr.awaitingConfirm),
     ];
 
     return Column(

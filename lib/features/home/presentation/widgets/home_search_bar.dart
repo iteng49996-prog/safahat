@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:safahat/core/resources/colors_and_styles.dart';
@@ -34,7 +35,7 @@ class HomeSearchBar extends StatelessWidget {
           ),
           decoration: InputDecoration(
             border: InputBorder.none,
-            hintText: 'ابحث باسم الكتاب أو المؤلف أو التصنيف',
+            hintText: tr.searchBooks,
             hintStyle: hintTextStyle.copyWith(
               fontSize: 14.sp,
               color: colors.textGrey,

@@ -1,3 +1,4 @@
+import 'package:safahat/core/localization/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -55,7 +56,7 @@ class _OrdersListViewState extends State<_OrdersListView> {
           color: colors.background,
           child: Column(
             children: [
-              CartAwareUserHeader(userName: user?.name ?? ''),
+              CartAwareUserHeader(userName: user?.name ?? '', avatarUrl: user?.avatarUrl),
               Padding(
                 padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 0),
                 child: Column(
@@ -109,7 +110,7 @@ class _OrdersBody extends StatelessWidget {
     if (noOrdersYet && state.loadState == StateValue.error) {
       return _Message(
         text: state.loadMessage,
-        actionLabel: 'إعادة المحاولة',
+        actionLabel: tr.retry,
         onAction: cubit.load,
       );
     }
@@ -118,8 +119,8 @@ class _OrdersBody extends StatelessWidget {
     if (visible.isEmpty) {
       return _Message(
         text: state.tab == OrdersTab.archive
-            ? 'الأرشيف فاضي حالياً'
-            : 'لا توجد طلبات حالية',
+            ? tr.archiveEmpty
+            : tr.noCurrentOrders,
       );
     }
 
